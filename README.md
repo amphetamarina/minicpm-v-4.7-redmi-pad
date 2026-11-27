@@ -1,0 +1,139 @@
+# Reproducing the MiniCPM poker benchmark on a Redmi Pad 2
+
+![How we reached seven seconds per card](docs/seven-seconds.jpg)
+
+## What the seven seconds measures
+
+Given one tightly cropped, synthetic playing-card corner and a resident
+MiniCPM-V 4.7 1B server, measure the time to receive the complete rank
+and suit over USB. On a Redmi Pad 2 (25040RP0AG, Android 16, arm64,
+8 GB RAM), eight of eight corners were correct in 7.42 to 7.93 seconds.
+Six five-card rows took 7.30 to 7.76 seconds each, but only two were
+fully correct in reading order. A one-suit error can reverse a poker
+decision. Ask the player to confirm the cards before scoring.
+
+Model loading, camera capture, corner detection, retries and any
+verification model are outside that latency boundary. The sample is
+small. Record the exact answers as well as the times on your hardware.
+
+## Run on your tablet
+
+Use a Linux host with Bash, curl, GNU sha256sum, tar, Python 3.9 or
+newer and Android platform-tools (adb) on PATH. Allow about 4 GB free
+on both host and tablet for the vision suite. Budget an additional
+3 GB on each for OCR and 2 GB for the optional baseline. All model
+inference and GGUF conversion run on the tablet CPU. Model downloads
+go to the host first. No Android app or root access is required.
+
+In Android Developer options, enable USB debugging. Connect the
+tablet, unlock it and approve the computer's RSA fingerprint.
+Run adb devices -l and check that the tablet state is device.
+If multiple devices appear, set ANDROID_SERIAL to the tablet serial.
+
+From the repository root, prepare the pinned runtime and model.
+The first run downloads approximately 1.9 GB. Subsequent runs verify
+and reuse the downloads, then copy and prepare the files on the device.
+
+```bash
+./prepare.sh
+```
+
+Run the two acceptance scenarios. Keep the tablet idle, record battery
+and temperature, and avoid running suites concurrently. The script
+starts a loopback server on device port 19284, creates a temporary ADB
+forward, waits for the model, and stops its server and removes the
+forward when finished. Leave this port free. Each JSON line includes
+the fixture, label, answer, wall time, correctness and server timings.
+
+```bash
+python3 benchmark.py all > vision-results.jsonl
+```
+
+Run corners or rows in place of all to isolate one scenario. The first
+measured request is included. Each image is distinct, prompt caching
+is disabled, and the setup uses temperature zero. Inspect timings.cache_n
+to confirm zero reused input tokens. Wall time includes the USB HTTP
+request, image encoding, prompt processing and complete response.
+A run may complete successfully while accuracy or latency misses the
+target. Inspect correct and correct_under_8s per fixture.
+
+## Reproduce the optimization stages
+
+The optional baseline downloads the matching 4x projector, converts a
+copy to mixed Q8 and runs both copies sequentially with four threads.
+Both receive the same baseline.png and prompt and use a fresh process.
+Allow up to three minutes per invocation. A timeout is a censored
+measurement. For a successful run read the image-encoding duration
+from the mtmd batch log and the complete wall time from the wrapper.
+
+```bash
+./baseline.sh > baseline.log 2>&1
+```
+
+Originally the stock 4x projector timed out after 180 seconds. The
+mixed-Q8 4x projector encoded that image in 32.89 seconds and took
+about 46 seconds through the output cap. The optimized scenario
+changes the input, prompt, projector, vision resolution, thread count
+and server lifetime. Dividing these numbers does not measure a
+controlled speedup.
+
+Preparation verifies the content hashes of the b12818 Android arm64
+release, the Q4_K_M language model and its official 16x vision
+projector. The source filename for the latter is mmproj-model-f16.gguf.
+The tablet quantizer retains the F32 positional embedding, converts
+eligible matrices to Q8_0 and falls back for unsupported shapes.
+Preparation changes the GGUF clip.vision.image_size field from 448
+to 336 in the converted copy. The stored source file stays available
+for comparison. Six generation and batch threads, a 1024-token
+context, one server slot and CPU-only vision reproduce the final trial.
+
+## Compare OCR
+
+Use the same fixtures, six threads, resident server and 336-pixel
+base with MiniCPM-OCR 1.0. This model uses its own 4x projector and
+OCR transcription prompt. The comparison evaluates each configured
+pipeline on the same task. It does not isolate model architecture.
+
+```bash
+./prepare.sh ocr
+python3 benchmark.py corners --ocr > ocr-results.jsonl
+```
+
+For corner scoring, accept a standard suit symbol or its English name
+and the matching rank. Whitespace and capitalization do not matter.
+A generic filled diamond is recorded separately from an exact printed
+diamond suit. For rows the output grammar allows every rank and suit
+and checks the entire ordered row against the fixture. The model never
+receives the label. The output grammar can produce well-formed wrong
+answers.
+
+The measured Mali Vulkan path took 61.01 and 57.83 seconds on two
+reduced OCR inputs and produced errors. The CPU suite is the verified
+path shipped here. OCR-Jev is an optional research direction: it
+scores a crop and candidate OCR result, using a rendering of that
+candidate. Measure card-specific false accepts and total latency
+before using it to trigger one retry.
+
+## Artifacts and storage
+
+The concise forum summary is [seven-seconds.jpg](docs/seven-seconds.jpg), with a [timing breakdown](docs/optimization.jpg). Reference device
+outputs are under results/. The fixtures are the exact PNG inputs.
+The launch scripts pin source versions and SHA-256 values. No weights,
+user credentials or Android serial numbers are stored in Git.
+
+Downloads are cached under XDG_CACHE_HOME/minicpm-v-poker (default
+~/.cache/minicpm-v-poker). The two device directories are
+/data/local/tmp/minicpm-v-poker-b12818 and its -ocr sibling.
+Removing these benchmark directories after the server stops reclaims
+the device copies. If preparation is interrupted, inspect setup.lock
+in the affected directory and remove the empty lock directory once
+you confirm that no preparation is active.
+
+Upstream sources: github.com/ggml-org/llama.cpp/releases/tag/b12818,
+huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf,
+huggingface.co/openbmb/MiniCPM-OCR-1.0-gguf and
+huggingface.co/openbmb/MiniCPM-OCR-Jev.
+
+## One-round verification experiment
+
+A proposed OCR-Jev workflow and the matched CPU comparison are in the [session notes](docs/notes/2026-11-27.md). The benchmark runs the recognizers. Jev quality and latency on the tablet remain unmeasured.

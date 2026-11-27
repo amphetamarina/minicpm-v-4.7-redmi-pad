@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Measure warm requests against an Android CPU server started for this run."""
+import argparse
+import base64
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import time
+from urllib.error import URLError
+from urllib.request import Request, urlopen
+from uuid import uuid4
+
+ROOT = Path(__file__).resolve().parent
+DEVICE = '/data/local/tmp/minicpm-v-poker-b12818'
+CORNERS = dict(zip(
+    ['corner1','corner2','corner3','corner4','extra1','extra2','extra3','extra4'],
+    ['A♠','7♦','K♥','9♣','10♥','7♣','Q♦','A♥']))
+ROWS = dict(zip([f'row{i}' for i in range(1,7)], [
+    'A♠ K♠ Q♠ J♠ 9♠','2♥ 2♣ 7♦ 9♠ K♥','3♦ 5♣ 6♥ 8♠ Q♦',
+    'A♠ K♠ Q♠ J♠ 9♥','2♥ 2♣ 7♦ 9♠ K♦','3♦ 5♣ 6♥ 8♠ Q♣']))
+RANKS = dict(zip('ace two three four five six seven eight nine ten jack queen king'.split(),
+                 ['A','2','3','4','5','6','7','8','9','10','J','Q','K']))
+SUITS = dict(zip(['spade','heart','diamond','club'], '♠♥♦♣'))
+
+def matches_corner(text, expected):
+    parts = re.fullmatch(r"([a-z]+|10|[2-9])[\s,]*(?:of\s+)?(spades?|hearts?|diamonds?|clubs?|[♠♥♦♣])\.?", text.lower())
+    if not parts:
+        return False
+    rank, suit = parts.groups()
+    return RANKS.get(rank, rank.upper()) + SUITS.get(suit.rstrip('s'), suit) == expected
+
+def measure(url, name, expected, row, ocr):
+    image = (ROOT/'fixtures'/(name+'.png')).read_bytes()
+    prompt = ('Transcribe the image exactly.' if row else
+              'Identify this playing card. Answer with just the rank and suit in words.')
+    if ocr:
+        prompt = 'OCR:'
+    parts = [{'type':'image_url','image_url':{'url':'data:image/png;base64,' +
+              base64.b64encode(image).decode()}}, {'type':'text','text':prompt}]
+    body = {'messages':[{'role':'user','content':parts}], 'temperature':0,
+            'max_tokens':48,'cache_prompt':False,'chat_template_kwargs':{'enable_thinking':False}}
+    if row:
+        body['grammar'] = 'root ::= card (" " card){4}\ncard ::= ("10" | [2-9AJQK]) [♠♥♦♣]\n'
+    request = Request(url+'/v1/chat/completions', json.dumps(body).encode(),
+                      {'Content-Type':'application/json'})
+    start = time.monotonic()
+    with urlopen(request, timeout=180) as reply:
+        response = json.load(reply)
+    elapsed = time.monotonic()-start
+    text = response['choices'][0]['message']['content'].strip()
+    correct = text == expected if row else matches_corner(text, expected)
+    return dict(fixture=name, expected=expected, answer=text, seconds=round(elapsed,3),
+                correct=correct, correct_under_8s=correct and elapsed < 8,
+                timings=response.get('timings'))
+
+def adb(*args):
+    return subprocess.check_output(['adb',*args], text=True).strip()
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('suite', choices=['corners','rows','all'], default='all', nargs='?')
+    parser.add_argument('--ocr', action='store_true', help='Compare OCR on the same card corners')
+    args = parser.parse_args()
+    if args.ocr and args.suite != 'corners':
+        parser.error('--ocr requires the corners suite')
+    directory = DEVICE + ('-ocr' if args.ocr else '')
+    alias = 'poker-'+uuid4().hex
+    pidfile = directory+'/'+alias+'.pid'
+    port = adb('forward','tcp:0','tcp:19284')
+    url = 'http://127.0.0.1:'+port
+    try:
+        with tempfile.TemporaryFile() as log:
+            command = (f'cd {directory}/llama-b12818 && export LD_LIBRARY_PATH=. && '
+                       f'echo $$ > {pidfile} && exec ./llama-server --alias {alias} -m ../model.gguf '
+                       '--mmproj ../vision-336.gguf --host 127.0.0.1 --port 19284 '
+                       '-ngl 0 --no-mmproj-offload -t 6 -tb 6 -np 1 -c 1024 --no-warmup')
+            proc = subprocess.Popen(['adb','shell',command], stdout=log, stderr=subprocess.STDOUT)
+            try:
+                for _ in range(90):
+                    if proc.poll() is not None:
+                        log.seek(0)
+                        raise RuntimeError(log.read().decode(errors='replace')[-2000:])
+                    try:
+                        with urlopen(url+'/v1/models',timeout=1) as reply:
+                            if any(m['id']==alias for m in json.load(reply)['data']):
+                                break
+                    except (URLError, OSError):
+                        pass
+                    time.sleep(1)
+                else:
+                    raise RuntimeError('Timed out waiting for this run’s model')
+                for suite, cases in [('corners',CORNERS),('rows',ROWS)]:
+                    if args.suite not in (suite,'all'):
+                        continue
+                    results = []
+                    for name, expected in cases.items():
+                        result = measure(url,name,expected,suite=='rows',args.ocr)
+                        print(json.dumps(result, ensure_ascii=False),flush=True)
+                        results.append(result)
+                    print(f'{suite}: {sum(r["correct"] for r in results)}/{len(results)} correct; '
+                          f'{sum(r["correct_under_8s"] for r in results)} correct under 8 s',file=sys.stderr)
+            finally:
+                if proc.poll() is None:
+                    adb('shell',f'p=$(cat {pidfile}); if [ "$(cat /proc/$p/comm 2>/dev/null)" = llama-server ]; then kill $p; fi')
+                proc.wait(timeout=15)
+                adb('shell','rm -f '+pidfile)
+    finally:
+        adb('forward','--remove','tcp:'+port)
+
+if __name__ == '__main__':
+    main()
