@@ -145,3 +145,56 @@ def compare_frames(url, fixtures, labels, request_image, corner_code):
                 result["fresh_split_correct"] = [s["card"] for s in fresh] == expected
                 result["fresh_split_answers"] = [s["answer"] for s in fresh]
             print(json.dumps(result, ensure_ascii=False), flush=True)
+
+
+def compare_grid(url, fixtures, labels, request_image):
+    for frame in [
+        ("corner1", "corner2", "corner3", "corner4"),
+        ("extra4", "corner2", "corner3", "corner4"),
+        ("extra1", "extra2", "extra3", "extra4"),
+        ("extra1", "extra2", "extra3", "corner1"),
+    ]:
+        args = ["ffmpeg", "-v", "error", "-filter_complex_threads", "1"]
+        for name in frame:
+            args += ["-threads", "1", "-i", str(fixtures / (name + ".png"))]
+        filters = ";".join(
+            f"[{i}:v]scale=80:108,pad=112:112:16:2:white,drawbox=x=0:y=0:w=iw:h=ih:color=gray:t=1[c{i}]"
+            for i in range(4)
+        )
+        filters += ";[c0][c1][c2][c3]xstack=inputs=4:layout=0_0|112_0|0_112|112_112"
+        image = subprocess.check_output(
+            args
+            + [
+                "-filter_complex",
+                filters,
+                "-frames:v",
+                "1",
+                "-threads",
+                "1",
+                "-c:v",
+                "png",
+                "-f",
+                "image2pipe",
+                "-",
+            ]
+        )
+        answer, elapsed, _ = request_image(
+            url,
+            image,
+            "Read the four cards across the top row, then across the bottom row. Transcribe the ranks and suits.",
+            4,
+        )
+        expected = [labels[n] for n in frame]
+        print(
+            json.dumps(
+                dict(
+                    frame=frame,
+                    expected=expected,
+                    answer=answer,
+                    seconds=round(elapsed, 3),
+                    correct=answer.split() == expected,
+                ),
+                ensure_ascii=False,
+            ),
+            flush=True,
+        )

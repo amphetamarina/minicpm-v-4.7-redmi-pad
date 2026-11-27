@@ -1,0 +1,4 @@
+{"frame": ["corner1", "corner2", "corner3", "corner4"], "expected": ["A♠", "7♦", "K♥", "9♣"], "answer": "A♠ A♠ 7♦ K♥", "seconds": 8.995, "correct": false}
+{"frame": ["extra4", "corner2", "corner3", "corner4"], "expected": ["A♥", "7♦", "K♥", "9♣"], "answer": "A♥ 7♦ K♠ 9♣", "seconds": 8.649, "correct": false}
+{"frame": ["extra1", "extra2", "extra3", "extra4"], "expected": ["10♥", "7♣", "Q♦", "A♥"], "answer": "A♠ 7♣ Q♦ A♥", "seconds": 8.879, "correct": false}
+{"frame": ["extra1", "extra2", "extra3", "corner1"], "expected": ["10♥", "7♣", "Q♦", "A♠"], "answer": "A♠ 7♣ A♦ Q♦", "seconds": 8.866, "correct": false}

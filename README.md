@@ -156,3 +156,7 @@ These clean fixtures have known slot boundaries. A live camera needs a way to lo
 | 4 after a suit change | 0/2 | 2/2 |
 
 Fresh four-card split scans took 30.19 and 30.27 s. Reusing unchanged slots yielded one model call per frame, including both suit changes, and all ten incremental answers completed in 7.50–7.64 s. See [the measured frames](results/growing.jsonl).
+
+## Packed-corner control
+
+Run `python3 benchmark.py grid` to test agy-2's single-pass collage idea on the same four-card hands and their suit changes. Each corner is scaled to 80 × 108 pixels and centered in a 112-pixel square with a thin divider. The model reads the top row, then the bottom row. This 2 × 2 layout produced **0/4 exact hands** in 8.65–9.00 s. The [raw answers](results/grid.jsonl) show rank, suit and ordering errors. Keep this as a control when testing further layouts.

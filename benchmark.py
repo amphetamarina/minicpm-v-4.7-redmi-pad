@@ -127,7 +127,10 @@ def adb(*args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "suite", choices=["corners", "rows", "all", "growing"], default="all", nargs="?"
+        "suite",
+        choices=["corners", "rows", "all", "growing", "grid"],
+        default="all",
+        nargs="?",
     )
     parser.add_argument(
         "--ocr", action="store_true", help="Compare OCR on the same card corners"
@@ -165,6 +168,11 @@ def main():
                     time.sleep(1)
                 else:
                     raise RuntimeError("Timed out waiting for this run’s model")
+                if args.suite == "grid":
+                    from growing import compare_grid
+
+                    compare_grid(url, ROOT / "fixtures", CORNERS, request_image)
+                    return
                 if args.suite == "growing":
                     from growing import compare_frames
 
