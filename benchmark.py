@@ -128,16 +128,41 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "suite",
-        choices=["corners", "rows", "all", "growing", "grid", "selective"],
+        choices=[
+            "corners",
+            "rows",
+            "all",
+            "growing",
+            "grid",
+            "selective",
+            "hand-prompts",
+            "hand-holdout",
+        ],
         default="all",
         nargs="?",
     )
     parser.add_argument(
         "--ocr", action="store_true", help="Compare OCR on the same card corners"
     )
-    parser.add_argument("--q8", action="store_true", help="Use the Q8 language model with the same vision projector")
-    parser.add_argument("--fourfold", action="store_true", help="Use the 224-pixel 4x projector")
+    parser.add_argument(
+        "--q8",
+        action="store_true",
+        help="Use the Q8 language model with the same vision projector",
+    )
+    parser.add_argument(
+        "--fourfold", action="store_true", help="Use the 224-pixel 4x projector"
+    )
+    from hand_prompts import PROMPTS
+
+    parser.add_argument(
+        "--prompts",
+        nargs="+",
+        choices=list(PROMPTS),
+        help="Prompt variants for hand-prompts or hand-holdout",
+    )
     args = parser.parse_args()
+    if args.prompts and args.suite not in ("hand-prompts", "hand-holdout"):
+        parser.error("--prompts requires a five-card prompt suite")
     if args.fourfold and args.ocr:
         parser.error("--fourfold requires MiniCPM-V")
     projector = "vision-4x-224.gguf" if args.fourfold else "vision-336.gguf"
@@ -177,10 +202,23 @@ def main():
                     time.sleep(1)
                 else:
                     raise RuntimeError("Timed out waiting for this run’s model")
+                if args.suite in ("hand-prompts", "hand-holdout"):
+                    from hand_prompts import compare, HOLDOUT
+
+                    compare(
+                        url,
+                        ROOT / "fixtures",
+                        ROWS if args.suite == "hand-prompts" else HOLDOUT,
+                        request_image,
+                        args.prompts,
+                    )
+                    return
                 if args.suite == "selective":
                     from selective import compare_rescan
 
-                    compare_rescan(url, ROOT / "fixtures", CORNERS, request_image, corner_code)
+                    compare_rescan(
+                        url, ROOT / "fixtures", CORNERS, request_image, corner_code
+                    )
                     return
                 if args.suite == "grid":
                     from growing import compare_grid

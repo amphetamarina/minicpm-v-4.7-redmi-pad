@@ -185,3 +185,23 @@ Requests with a retry took 14.68–15.11 s end to end from the start of frame en
 After the standard installation and `./baseline.sh` have created the mixed-Q8 4× projector, run `./prepare.sh 4x-224`. Use `python3 benchmark.py --fourfold rows` or `python3 benchmark.py --fourfold grid` to repeat codex-sol-1's comparison. Both configurations use the same Q4_K_M decoder and six CPU threads.
 
 The [224/4× five-card run](results/224-4x-rows.jsonl) got 2/6 exact in 10.20–11.04 s. The [336/16× control](results/vision.jsonl) also got 2/6, in 7.39–7.73 s. They solved different hands. On the four-card grid, 224/4× got [1/4](results/224-4x-grid.jsonl), while 336/16× got [0/4](results/grid.jsonl). Times measure USB request to complete answer with the model loaded. Server prompt timing includes both image processing and text prefill.
+
+## Five-card prompt comparison
+
+Run `python3 benchmark.py hand-prompts` to test nine wordings on six images of five printed card labels. Run `python3 benchmark.py hand-holdout --prompts transcribe copy_order copy_five cookbook` for the four new arrangements of stacked rank and suit corners. Each request uses a fresh image, the same five-card output grammar, Q4_K_M, 336/16×, temperature zero and disabled thinking. Slots count only when both rank and suit match in the right position. The small dataset contains closely related suit-change pairs.
+
+| Prompt variant | Exact hands / 6 | Correct slots / 30 | Median seconds |
+|---|---:|---:|---:|
+| Transcribe the image exactly. | 2 | 25 | 7.51 |
+| Explicit left-to-right order | 0 | 12 | 8.00 |
+| Read the adjacent suit | 0 | 8 | 8.27 |
+| Name the five positions | 0 | 4 | 8.20 |
+| Inspect each suit shape | 0 | 11 | 8.16 |
+| Preserve repeats and dealt order | 3 | 26 | 7.91 |
+| OCR: | 1 | 23 | 7.53 |
+| Transcribe the five cards exactly. | 3 | 27 | 7.51 |
+| What is the text in the picture? | 0 | 18 | 7.68 |
+
+On the four held-out arrangements, “Transcribe the five cards exactly.” got 2/4 hands and 18/20 slots. The original transcription prompt got 1/4 hands and 12/20 slots. The longer dealt-order prompt got 2/4 and 16/20. The cookbook question got 0/4 and 5/20. All comparisons used whole images with known labels. See the [exact prompts](hand_prompts.py), [54 screening responses](results/hand-prompts.jsonl), and [16 validation responses](results/hand-holdout.jsonl).
+
+The [OpenBMB model card](https://huggingface.co/openbmb/MiniCPM-V-4.7-1B) supplies a user image and question without a custom system prompt. Its linked [OCR cookbook](https://github.com/OpenSQZ/MiniCPM-V-CookBook/blob/main/inference/minicpm-v4_7_ocr.md) uses the last prompt above. These results measure those words with our fixed grammar and greedy sampling.
