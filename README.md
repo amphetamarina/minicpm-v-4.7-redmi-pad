@@ -160,3 +160,14 @@ Fresh four-card split scans took 30.19 and 30.27 s. Reusing unchanged slots yiel
 ## Packed-corner control
 
 Run `python3 benchmark.py grid` to test agy-2's single-pass collage idea on the same four-card hands and their suit changes. Each corner is scaled to 80 × 108 pixels and centered in a 112-pixel square with a thin divider. The model reads the top row, then the bottom row. This 2 × 2 layout produced **0/4 exact hands** in 8.65–9.00 s. The [raw answers](results/grid.jsonl) show rank, suit and ordering errors. Keep this as a control when testing further layouts.
+
+## Q8 language model
+
+After the standard vision setup, run `./prepare.sh q8` and `python3 benchmark.py --q8 all`. This installs the pinned 1,081,517,920-byte Q8_0 decoder alongside Q4_K_M. Both runs used the same CPU server configuration, 336-pixel mixed-Q8 vision projector, prompts and fixtures.
+
+| Decoder | Correct corners | Median corner time | Exact five-card rows | Median row time |
+|---|---:|---:|---:|---:|
+| Q4_K_M | 8/8 | 7.55 s | 2/6 | 7.54 s |
+| Q8_0 | 8/8 | 7.40 s | 2/6 | 7.68 s |
+
+Q8 recovered row 5 and lost row 6. Both decoders read row 3 correctly. These are single passes per fixture from separate sessions, so the small timing differences do not establish a speed advantage. Compare the [Q4 measurements](results/vision.jsonl) and [Q8 measurements](results/decoder-q8.jsonl).

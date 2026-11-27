@@ -135,7 +135,12 @@ def main():
     parser.add_argument(
         "--ocr", action="store_true", help="Compare OCR on the same card corners"
     )
+    parser.add_argument("--q8", action="store_true", help="Use the Q8 language model with the same vision projector")
     args = parser.parse_args()
+    if args.q8 and args.ocr:
+        parser.error("--q8 applies to MiniCPM-V")
+    decoder = "decoder-q8.gguf" if args.q8 else "model.gguf"
+
     if args.ocr and args.suite != "corners":
         parser.error("--ocr requires the corners suite")
     directory = DEVICE + ("-ocr" if args.ocr else "")
@@ -147,7 +152,7 @@ def main():
         with tempfile.TemporaryFile() as log:
             command = (
                 f"cd {directory}/llama-b12818 && export LD_LIBRARY_PATH=. && "
-                f"echo $$ > {pidfile} && exec ./llama-server --alias {alias} -m ../model.gguf "
+                f"echo $$ > {pidfile} && exec ./llama-server --alias {alias} -m ../{decoder} "
                 "--mmproj ../vision-336.gguf --host 127.0.0.1 --port 19284 "
                 "-ngl 0 --no-mmproj-offload -t 6 -tb 6 -np 1 -c 1024 --no-warmup"
             )
