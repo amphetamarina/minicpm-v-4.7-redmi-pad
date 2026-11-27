@@ -73,7 +73,7 @@ def scan_changes(url, pixels, count, previous, request_image, corner_code):
     return state
 
 
-def compare_frames(url, fixtures, labels, request_image, corner_code):
+def load_pixels(fixtures, labels):
     pixels = {}
     for name in labels:
         pixels[name] = subprocess.check_output(
@@ -98,6 +98,11 @@ def compare_frames(url, fixtures, labels, request_image, corner_code):
         )
         if len(pixels[name]) != WIDTH * HEIGHT * 3:
             raise ValueError(f"Unexpected pixel dimensions for {name}")
+    return pixels
+
+
+def compare_frames(url, fixtures, labels, request_image, corner_code):
+    pixels = load_pixels(fixtures, labels)
     for sequence, names, replacement in [
         ("A", ["corner1", "corner2", "corner3", "corner4"], "extra4"),
         ("B", ["extra1", "extra2", "extra3", "extra4"], "corner1"),

@@ -128,7 +128,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "suite",
-        choices=["corners", "rows", "all", "growing", "grid"],
+        choices=["corners", "rows", "all", "growing", "grid", "selective"],
         default="all",
         nargs="?",
     )
@@ -173,6 +173,11 @@ def main():
                     time.sleep(1)
                 else:
                     raise RuntimeError("Timed out waiting for this run’s model")
+                if args.suite == "selective":
+                    from selective import compare_rescan
+
+                    compare_rescan(url, ROOT / "fixtures", CORNERS, request_image, corner_code)
+                    return
                 if args.suite == "grid":
                     from growing import compare_grid
 

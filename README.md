@@ -171,3 +171,11 @@ After the standard vision setup, run `./prepare.sh q8` and `python3 benchmark.py
 | Q8_0 | 8/8 | 7.40 s | 2/6 | 7.68 s |
 
 Q8 recovered row 5 and lost row 6. Both decoders read row 3 correctly. These are single passes per fixture from separate sessions, so the small timing differences do not establish a speed advantage. Compare the [Q4 measurements](results/vision.jsonl) and [Q8 measurements](results/decoder-q8.jsonl).
+
+## One selective rescan
+
+Run `python3 benchmark.py selective` with the default Q4 language model. The first pass reads a row. The checker looks for a predicted suit that disagrees with the ink color in its known slot, then for duplicate cards. At most one flagged crop goes back to the same model. The checker uses only predictions and pixels. This experiment covers clean synthetic two-color cards in fixed slots.
+
+Across eight frames, three retries corrected three cards. Correct slots rose from 19/26 to 22/26. Exact hands stayed at 4/8. All two- and three-card frames were correct on the first pass, and all four four-card frames still had an error. A club read as a spade passed the color check. One correction exposed a duplicate king of hearts. A hand with no color conflict can still need player confirmation.
+
+Requests with a retry took 14.68–15.11 s end to end from the start of frame encoding. This tests one color-triggered retry. It does not measure a token-confidence trigger, camera localization or OCR-Jev. See the [per-frame results](results/selective.jsonl).
