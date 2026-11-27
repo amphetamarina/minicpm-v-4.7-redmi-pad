@@ -136,7 +136,11 @@ def main():
         "--ocr", action="store_true", help="Compare OCR on the same card corners"
     )
     parser.add_argument("--q8", action="store_true", help="Use the Q8 language model with the same vision projector")
+    parser.add_argument("--fourfold", action="store_true", help="Use the 224-pixel 4x projector")
     args = parser.parse_args()
+    if args.fourfold and args.ocr:
+        parser.error("--fourfold requires MiniCPM-V")
+    projector = "vision-4x-224.gguf" if args.fourfold else "vision-336.gguf"
     if args.q8 and args.ocr:
         parser.error("--q8 applies to MiniCPM-V")
     decoder = "decoder-q8.gguf" if args.q8 else "model.gguf"
@@ -153,7 +157,7 @@ def main():
             command = (
                 f"cd {directory}/llama-b12818 && export LD_LIBRARY_PATH=. && "
                 f"echo $$ > {pidfile} && exec ./llama-server --alias {alias} -m ../{decoder} "
-                "--mmproj ../vision-336.gguf --host 127.0.0.1 --port 19284 "
+                f"--mmproj ../{projector} --host 127.0.0.1 --port 19284 "
                 "-ngl 0 --no-mmproj-offload -t 6 -tb 6 -np 1 -c 1024 --no-warmup"
             )
             proc = subprocess.Popen(

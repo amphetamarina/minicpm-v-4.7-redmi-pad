@@ -179,3 +179,9 @@ Run `python3 benchmark.py selective` with the default Q4 language model. The fir
 Across eight frames, three retries corrected three cards. Correct slots rose from 19/26 to 22/26. Exact hands stayed at 4/8. All two- and three-card frames were correct on the first pass, and all four four-card frames still had an error. A club read as a spade passed the color check. One correction exposed a duplicate king of hearts. A hand with no color conflict can still need player confirmation.
 
 Requests with a retry took 14.68–15.11 s end to end from the start of frame encoding. This tests one color-triggered retry. It does not measure a token-confidence trigger, camera localization or OCR-Jev. See the [per-frame results](results/selective.jsonl).
+
+## Lower resolution with lighter token compression
+
+After the standard installation and `./baseline.sh` have created the mixed-Q8 4× projector, run `./prepare.sh 4x-224`. Use `python3 benchmark.py --fourfold rows` or `python3 benchmark.py --fourfold grid` to repeat codex-sol-1's comparison. Both configurations use the same Q4_K_M decoder and six CPU threads.
+
+The [224/4× five-card run](results/224-4x-rows.jsonl) got 2/6 exact in 10.20–11.04 s. The [336/16× control](results/vision.jsonl) also got 2/6, in 7.39–7.73 s. They solved different hands. On the four-card grid, 224/4× got [1/4](results/224-4x-grid.jsonl), while 336/16× got [0/4](results/grid.jsonl). Times measure USB request to complete answer with the model loaded. Server prompt timing includes both image processing and text prefill.

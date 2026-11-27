@@ -15,6 +15,21 @@ fetch() {
         mv "$file.part" "$file"
     fi
 }
+set_image_size() {
+python3 - "$device" "$1" "$2" <<'PY'
+import struct
+import subprocess
+import sys
+folder, size, destination = sys.argv[1:]
+header = subprocess.check_output(['adb', 'exec-out', 'head', '-c', '8192', folder+'/vision.tmp'])
+key = b'clip.vision.image_size'
+field = struct.pack('<Q', len(key)) + key + struct.pack('<II', 4, 448)
+if not header.startswith(b'GGUF') or header.count(field) != 1:
+    raise SystemExit('Unexpected projector metadata. Check the model revision.')
+offset = header.index(field) + len(field) - 4
+subprocess.run(['adb','shell','-T', f'cd {folder} && dd of=vision.tmp bs=1 seek={offset} count=4 conv=notrunc && mv vision.tmp {destination}'], input=struct.pack('<I',int(size)), check=True)
+PY
+}
 variant=${1:-vision}
 case "$variant" in
 vision)
@@ -22,6 +37,13 @@ vision)
     model_sha=f18f594747e5317ab490cff9c06339c9cfb89acbe2f02ebc48a4e167bc23576d
     projector_file=mmproj-model-f16.gguf
     projector_sha=fb9cc047a3cdad5317fd8433a4aeda2d22f00f02ca4bd93b34ad84165b25a900
+    ;;
+4x-224)
+    adb shell "cd $device && test -f model.gguf && test -f vision-4x-q8.gguf && mkdir setup.lock"
+    trap 'adb shell "rmdir $device/setup.lock" >/dev/null' EXIT
+    adb shell "cd $device && cp vision-4x-q8.gguf vision.tmp"
+    set_image_size 224 vision-4x-224.gguf
+    exit 0
     ;;
 q8)
     adb shell "test -f $device/vision-336.gguf"
@@ -38,7 +60,7 @@ ocr)
     projector_sha=ceed82261b3b1380c3165f8b37c10117a50093be1362cbfeeb692fa036444682
     device=$device-ocr
     ;;
-*) echo 'Usage: ./prepare.sh [vision|q8|ocr]' >&2; exit 2 ;;
+*) echo 'Usage: ./prepare.sh [vision|q8|ocr|4x-224]' >&2; exit 2 ;;
 esac
 adb get-state >/dev/null
 fetch runtime.tar.gz https://github.com/ggml-org/llama.cpp/releases/download/b12818/llama-b12818-bin-android-arm64.tar.gz e43759f5180b4c1e61a92799e9963ef2a81f0e10a2cfbf3d9d758a0e7adbfbde
@@ -51,16 +73,4 @@ trap 'adb shell "rmdir $device/setup.lock" >/dev/null' EXIT
 adb push "$cache/llama-b12818" "$device/"
 adb push "$cache/$variant/model.gguf" "$cache/$variant/projector.gguf" "$device/"
 adb shell "cd $device/llama-b12818 && LD_LIBRARY_PATH=. ./llama-quantize --max-buffer-size 32 --tensor-type position_embd=f32 ../projector.gguf ../vision.tmp Q8_0 2"
-python3 - "$device" <<'PY'
-import struct
-import subprocess
-import sys
-folder = sys.argv[1]
-header = subprocess.check_output(['adb', 'exec-out', 'head', '-c', '8192', folder+'/vision.tmp'])
-key = b'clip.vision.image_size'
-field = struct.pack('<Q', len(key)) + key + struct.pack('<II', 4, 448)
-if not header.startswith(b'GGUF') or header.count(field) != 1:
-    raise SystemExit('Unexpected projector metadata. Check the model revision.')
-offset = header.index(field) + len(field) - 4
-subprocess.run(['adb','shell','-T', f'cd {folder} && dd of=vision.tmp bs=1 seek={offset} count=4 conv=notrunc && mv vision.tmp vision-336.gguf'], input=struct.pack('<I',336), check=True)
-PY
+set_image_size 336 vision-336.gguf
