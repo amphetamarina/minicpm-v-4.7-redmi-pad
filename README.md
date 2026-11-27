@@ -129,11 +129,18 @@ the device copies. If preparation is interrupted, inspect setup.lock
 in the affected directory and remove the empty lock directory once
 you confirm that no preparation is active.
 
-Upstream sources: github.com/ggml-org/llama.cpp/releases/tag/b12818,
-huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf,
-huggingface.co/openbmb/MiniCPM-OCR-1.0-gguf and
-huggingface.co/openbmb/MiniCPM-OCR-Jev.
+Sources: [llama.cpp b12818](https://github.com/ggml-org/llama.cpp/releases/tag/b12818), [MiniCPM-V 4.7 1B](https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf), [MiniCPM-OCR 1.0](https://huggingface.co/openbmb/MiniCPM-OCR-1.0-gguf) and [MiniCPM-OCR-Jev](https://huggingface.co/openbmb/MiniCPM-OCR-Jev).
 
 ## One-round verification experiment
 
 A proposed OCR-Jev workflow and the matched CPU comparison are in the [session notes](docs/notes/2026-11-27.md). The benchmark runs the recognizers. Jev quality and latency on the tablet remain unmeasured.
+
+## Read a growing hand
+
+Install FFmpeg on the host for this suite. The host uses it to decode the small input PNGs. The tablet runs MiniCPM-V.
+
+```bash
+python3 benchmark.py growing > growing-results.jsonl
+```
+
+The suite compares reading a full frame with reading separate rank/suit crops. Two sequences grow from one to four cards, with a final suit change in an existing slot. The synthetic frames have known boundaries, and each corner is read directly from the frame. Labels are used only for evaluating the result.
