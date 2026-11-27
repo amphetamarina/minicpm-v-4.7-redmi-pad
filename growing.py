@@ -1,5 +1,6 @@
-"""Compare whole-frame reading and separate card-corner scans."""
+"""Compare whole-frame reading and reuse of exactly unchanged card regions."""
 
+import hashlib
 import json
 import struct
 import subprocess
@@ -40,7 +41,7 @@ def render_frame(cards):
     )
 
 
-def scan_corners(url, pixels, count, request_image, corner_code):
+def scan_changes(url, pixels, count, previous, request_image, corner_code):
     state = []
     width = count * WIDTH
     prompt = "Identify this playing card. Answer with just the rank and suit in words."
@@ -51,12 +52,22 @@ def scan_corners(url, pixels, count, request_image, corner_code):
             ]
             for y in range(HEIGHT)
         )
+        digest = hashlib.sha256(crop).hexdigest()
+        if (
+            slot < len(previous)
+            and previous[slot]["card"]
+            and previous[slot]["digest"] == digest
+        ):
+            state.append(dict(previous[slot], reused=True))
+            continue
         answer, elapsed, _ = request_image(url, png(WIDTH, crop), prompt)
         state.append(
             dict(
+                digest=digest,
                 answer=answer,
                 card=corner_code(answer),
                 seconds=round(elapsed, 3),
+                reused=False,
             )
         )
     return state
@@ -91,6 +102,7 @@ def compare_frames(url, fixtures, labels, request_image, corner_code):
         ("A", ["corner1", "corner2", "corner3", "corner4"], "extra4"),
         ("B", ["extra1", "extra2", "extra3", "extra4"], "corner1"),
     ]:
+        previous = []
         frames = [names[:n] for n in range(1, 5)]
         changed = names.copy()
         changed[0 if sequence == "A" else 3] = replacement
@@ -109,7 +121,9 @@ def compare_frames(url, fixtures, labels, request_image, corner_code):
             )
             whole = answer.split() if count > 1 else [corner_code(answer)]
             start = time.monotonic()
-            slots = scan_corners(url, image, count, request_image, corner_code)
+            previous = scan_changes(
+                url, image, count, previous, request_image, corner_code
+            )
             seconds = time.monotonic() - start
             result = dict(
                 sequence=sequence,
@@ -120,8 +134,14 @@ def compare_frames(url, fixtures, labels, request_image, corner_code):
                 whole_seconds=round(elapsed, 3),
                 whole_correct=whole == expected,
                 split_seconds=round(seconds, 3),
-                split_correct=[s["card"] for s in slots] == expected,
-                calls=len(slots),
-                slots=slots,
+                split_correct=[s["card"] for s in previous] == expected,
+                calls=sum(not s["reused"] for s in previous),
+                slots=previous,
             )
+            if index == 3:
+                start = time.monotonic()
+                fresh = scan_changes(url, image, count, [], request_image, corner_code)
+                result["fresh_split_seconds"] = round(time.monotonic() - start, 3)
+                result["fresh_split_correct"] = [s["card"] for s in fresh] == expected
+                result["fresh_split_answers"] = [s["answer"] for s in fresh]
             print(json.dumps(result, ensure_ascii=False), flush=True)

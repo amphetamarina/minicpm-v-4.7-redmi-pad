@@ -143,4 +143,16 @@ Install FFmpeg on the host for this suite. The host uses it to decode the small 
 python3 benchmark.py growing > growing-results.jsonl
 ```
 
-The suite compares reading a full frame with reading separate rank/suit crops. Two sequences grow from one to four cards, with a final suit change in an existing slot. The synthetic frames have known boundaries, and each corner is read directly from the frame. Labels are used only for evaluating the result.
+The suite builds two sequences with one, two, three and four visible cards, followed by a suit change at an existing position. Both approaches see the same frame. The whole-frame reader answers once. The split reader crops each 100 × 135 pixel slot, asks for its rank and suit, and reuses a previous answer only when the decoded pixels at that slot are identical. Labels are used for evaluation only. Each four-card frame also gets a fresh split run with no saved answers. JSON records include actual model calls, individual replies and correctness of the entire ordered hand.
+
+These clean fixtures have known slot boundaries. A live camera needs a way to locate corners, handle movement and invalidate stale readings. Pixel-exact reuse will miss on noisy images; treating two similar-looking cards as identical can hide a suit change.
+
+| Visible cards | Whole frame, exact hands | Separate corners, exact hands |
+|---|---:|---:|
+| 1 | 2/2 | 2/2 |
+| 2 | 2/2 | 2/2 |
+| 3 | 2/2 | 2/2 |
+| 4 on the initial deal | 0/2 | 2/2 |
+| 4 after a suit change | 0/2 | 2/2 |
+
+Fresh four-card split scans took 30.19 and 30.27 s. Reusing unchanged slots yielded one model call per frame, including both suit changes, and all ten incremental answers completed in 7.50–7.64 s. See [the measured frames](results/growing.jsonl).
