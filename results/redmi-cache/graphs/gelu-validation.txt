@@ -1,0 +1,5 @@
+28 GELU expressions replaced; model weights unchanged
+d248e0d9044756f052bc5593cde93d73e24eacece9216909f8dbc8ae8c5064ab  visual-gelu.mnn
+cadf097f887c3cb61352cbe632718630aeb879e86acd80131dd1a3f3831c5f74  visual-q4.mnn
+f53184701d84a2724a9cc6c23040e675cb2ae111f4d43c3f284ab812ff2ada01  visual-qkv.mnn
+fe88829e2c4fa0c4ff1686ae0b0a2c4e7c5683f94d1621c1fb5924dc5946b959  visual.mnn

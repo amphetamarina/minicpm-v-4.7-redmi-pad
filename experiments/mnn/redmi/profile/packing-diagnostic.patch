@@ -1,0 +1,80 @@
+--- a/source/backend/cpu/compute/ConvInt8TiledExecutor.cpp
++++ b/source/backend/cpu/compute/ConvInt8TiledExecutor.cpp
+@@ -1,3 +1,4 @@
++#include <chrono>
+ //  ConvInt8TiledExecutor.cpp
+ //  MNN
+ //
+@@ -2226,7 +2227,27 @@
+     int UNIT = mGemmUnits[0];
+     int SRC_UNIT = mGemmUnits[1];
+     int DST_XUNIT = mGemmUnits[2];
+-    auto blitProc = mRelatedFunctions.MNNPackC4Int8ForMatMul_A;
++    struct TimedCall {
++        std::atomic<long long>& nanos;
++        std::atomic<int>& calls;
++        const std::chrono::steady_clock::time_point begin = std::chrono::steady_clock::now();
++        TimedCall(std::atomic<long long>& ns, std::atomic<int>& count) : nanos(ns), calls(count) {}
++        ~TimedCall() {
++            const auto elapsed = std::chrono::steady_clock::now() - begin;
++            nanos.fetch_add(std::chrono::duration_cast<std::chrono::nanoseconds>(elapsed).count(), std::memory_order_relaxed);
++            calls.fetch_add(1, std::memory_order_relaxed);
++        }
++    };
++    std::atomic<long long> packNanos{0}, quantNanos{0};
++    std::atomic<int> packCount{0}, quantCount{0};
++    auto blitProc = [&](int8_t* dst, const int8_t** src, const int32_t* info, const int32_t* el) {
++        TimedCall clock{packNanos, packCount};
++        mRelatedFunctions.MNNPackC4Int8ForMatMul_A(dst, src, info, el);
++    };
++    auto generalIm2Col = [&](float* dst, const float** src, const int32_t* info, const int32_t* el, int unit, int pack) {
++        TimedCall clock{packNanos, packCount};
++        mRelatedFunctions.MNNGeneralIm2Col(dst, src, info, el, unit, pack);
++    };
+     const int plane = output->batch() * mIm2ColParamter.oh * mIm2ColParamter.ow;
+     const int batch = input->batch();
+     const int PackUnit = gcore->pack;
+@@ -2298,6 +2319,7 @@
+     auto BatchAsyDynamicQuant = [&](uint8_t* floatPtr, int32_t& inputZero, uint8_t* inputDequantScale, int LDiv4,
+                                     int eCount, int innerSide, int32_t availableThreads, int8_t* dstInt8,
+                                     uint8_t* inputDequantBias, int tId, bool deferBiasUpdate = false) {
++        TimedCall clock{quantNanos, quantCount};
+         // if mIm2ColBasedInt8=false, input shape: [kernelsize,mBlockNum,blocklu,EP,LP]
+         // if mIm2ColBasedInt8=true,  input shape: [ic/pack,EP,pack]
+         auto scalePtr = (float*)inputDequantScale;
+@@ -2369,6 +2391,7 @@
+ 
+     auto BatchSymDynamicQuant = [&](uint8_t* floatPtr, int32_t& inputZero, uint8_t* inputDequantScale, int LU, int EP,
+                                     int LP, int32_t availableThreads, int8_t* dstInt8, int tId) {
++        TimedCall clock{quantNanos, quantCount};
+         auto quantPtr = mQScaleZero.ptr() + tId * mSizeInputBlockQuant * sizeof(float);
+         auto maxPtr = mTempMaxMinValueBuffer.ptr() + tId * mSizeInputBlockQuant * gcore->bytes;
+ 
+@@ -2626,7 +2649,7 @@
+                         memset(im2colDst, 0, mTempIm2ColBuffer->stride(0));
+                     }
+                     info[2] = realDstCount;
+-                    mRelatedFunctions.MNNGeneralIm2Col((float*)im2colDst, (float const**)srcPtr, info, el, SRC_UNIT,
++                    generalIm2Col((float*)im2colDst, (float const**)srcPtr, info, el, SRC_UNIT,
+                                                        PackUnit); // im2colDst: [lu, realDstCount, lp]
+                 }
+                 ptrInputScale = mBatchQuantInfo->host<uint8_t>() + tId * mBatchQuantInfo->stride(0);
+@@ -2756,7 +2779,7 @@
+                 info[0] = number;
+                 info[2] = work;
+                 if (number > 0) { // im2col
+-                    mRelatedFunctions.MNNGeneralIm2Col((float*)im2colDstTmp, (float const**)srcPtr, info, el, SRC_UNIT,
++                    generalIm2Col((float*)im2colDstTmp, (float const**)srcPtr, info, el, SRC_UNIT,
+                                                        PackUnit); // im2colDst: [lu, realDstCount, lp]
+                 }
+                 if (mUseBatchQuan || dynamicOption == 2) {
+@@ -2981,6 +3004,9 @@
+     } else {
+         ocSplitFunction(threads);
+     }
++    fprintf(stderr, "input_prep %d %d %d %d %d %d %lld %d %lld\n",
++            inputchannel, oc, plane, blockL, mBlockNum, packCount.load(), packNanos.load(),
++            quantCount.load(), quantNanos.load());
+     if (compactWorkerFailed.load(std::memory_order_relaxed)) {
+         return NOT_SUPPORT;
+     }

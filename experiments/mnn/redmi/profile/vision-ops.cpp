@@ -1,6 +1,7 @@
 // Time operations during the real image encoder call on a resident Android CPU model.
 #include <llm/llm.hpp>
 #include <chrono>
+#include <cstdlib>
 #include <iomanip>
 #include <iostream>
 #include <memory>
@@ -26,6 +27,7 @@ int main(int argc, char** argv) {
     rows.reserve(4096);
     Clock::time_point start;
     bool recording = false;
+    const bool tagConvolutions = std::getenv("REDMI_PACK_LOG") != nullptr;
     model->setDebugCallback(
         [&](const std::vector<MNN::Tensor*>&, const MNN::OperatorInfo*) {
             if (recording) start = Clock::now();
@@ -35,6 +37,8 @@ int main(int argc, char** argv) {
             if (recording) {
                 auto ns = std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now() - start).count();
                 rows.push_back({op->name(), op->type(), ns});
+                if (tagConvolutions && op->type() == "Convolution")
+                    std::cerr << "conv_result " << op->name() << '\n';
             }
             return true;
         });
@@ -44,6 +48,7 @@ int main(int argc, char** argv) {
         model->reset();
         rows.clear();
         recording = i > 0;
+        if (tagConvolutions) std::cerr << "begin_repeat " << i << '\n';
         auto ids = model->tokenizer_encode(model->apply_chat_template(prompt));
         recording = false;
         if (ids.empty() || (i && rows.empty())) return 1;

@@ -1,0 +1,19 @@
+profile	operation_group	calls_per_pass	median_ms
+ops.tsv.gz	all While + Softmax + Raster	405	1133.92
+ops.tsv.gz	all Raster	320	241.46
+ops.tsv.gz	QKV convolution	84	792.20
+ops.tsv.gz	matmul input Raster	84	84.05
+ops.tsv.gz	attention score and value matmuls	56	605.41
+ops.tsv.gz	attention softmax	28	287.02
+packing-base.ops.gz	all While + Softmax + Raster	405	904.89
+packing-base.ops.gz	all Raster	320	176.65
+packing-base.ops.gz	QKV convolution	84	677.92
+packing-base.ops.gz	matmul input Raster	84	56.06
+packing-base.ops.gz	attention score and value matmuls	56	496.01
+packing-base.ops.gz	attention softmax	28	231.21
+packing-qkv.ops.gz	all While + Softmax + Raster	407	922.76
+packing-qkv.ops.gz	all Raster	322	196.71
+packing-qkv.ops.gz	QKV convolution	28	627.33
+packing-qkv.ops.gz	matmul input Raster	86	76.80
+packing-qkv.ops.gz	attention score and value matmuls	56	495.30
+packing-qkv.ops.gz	attention softmax	28	229.59

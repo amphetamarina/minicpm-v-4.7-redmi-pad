@@ -1,0 +1,23 @@
+[
+  {
+    "name": "base",
+    "libs": "cache0",
+    "env": {}
+  },
+  {
+    "name": "qkv",
+    "libs": "cache0",
+    "env": {},
+    "config": {
+      "visual_model": "visual-qkv.mnn"
+    }
+  },
+  {
+    "name": "gelu",
+    "libs": "cache0",
+    "env": {},
+    "config": {
+      "visual_model": "visual-gelu.mnn"
+    }
+  }
+]
