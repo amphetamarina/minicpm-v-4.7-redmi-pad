@@ -43,6 +43,12 @@ The rocket already took one view at native 448, so a view cap barely changed its
 
 In the strict-grammar controls, the 3-by-2 square improved neither exact-hand count nor speed over the row. At 392 it scored 6/10 in 5.72 s against the row's 7/10 in 5.75 s. At 336 the grid scored 3/10 in 3.56 s against 4/10 in 3.56 s. Both layouts used the same five previously marked corners. [Raw responses, timings and thermal observations](../results/redmi-policy/runs) · [Caption judgments keyed to the response text](../results/redmi-policy/caption-audit.tsv)
 
+## Single-view 448 with the successful five-line grammar
+
+Capping the natural-list reader at one view preserved **10/10 exact marked hands and 50/50 cards**. All ten were under eight seconds, with a **5.96 s median and 6.25 s maximum**. On untouched photos it preserved 8/10 hands and 48/50 cards in 6.11 s median. The detector and fallback kept all four angle hands correct in 5.72 s median. Across the six paired repeats on the previously rambling photo07, the natural grammar finished in 5.74 s median. On ten consecutive photo01 requests it took 6.08 s median.
+
+The ten marked row images already fit in one native view. The faster times compared with the earlier 7.31 s session therefore do not establish a cap-induced speedup on those rows. The cap's measurable advantage is on images such as the whole portrait, which otherwise cross the slicing threshold. [All 24 answers for single-view 448](../results/redmi-policy/followup/033-natural448-quality.jsonl)
+
 ## All 18 scene inputs
 
 The exposure pair extends the suite to 18 inputs from 17 source photographs. The native and capped 448 policies each identified 16/18 main subjects, with five captions containing a material error. At 392 the model identified 15/18, also with five captions containing an error. At 364 and 336, 11/18 captions had a material error. A darkened daytime street became an evening street at both small sizes. The lighting treatment makes the time-of-day claim unsupported.
