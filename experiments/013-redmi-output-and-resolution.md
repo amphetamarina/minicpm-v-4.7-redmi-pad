@@ -1,8 +1,23 @@
 # 013 — Bound a five-card reply and test the camera input
 
+**The natural-list grammar read 10/10 marked hands correctly, with every hand under eight seconds.** It accepts face-card initials, capitals and optional list numbering or bullets, and still stops after exactly five card names. The automatic scorer gave full credit to 50/50 cards in a median of 7.31 s, with a 7.75 s maximum. Each hand was one uploaded image and one model request.
+
+| Native 448 input, natural-list grammar | Parsed | Exact hands | Correct cards | Median | Maximum | Exact under 8 s |
+|---|---:|---:|---:|---:|---:|---:|
+| Five marked corners packed together | 10/10 | 10/10 | 50/50 | 7.31 s | 7.75 s | 10/10 |
+| Untouched marked-hand photos | 10/10 | 8/10 | 48/50 | 7.65 s | 8.07 s | 7/10 |
+| Four angles with detection and fallback | 4/4 | 4/4 | 20/20 | 7.17 s | 7.37 s | 4/4 |
+| Same four angles, always use the whole photo | 4/4 | 2/4 | 15/20 | 7.58 s | 19.51 s | 2/4 |
+
+The host detector returned five corners for the overhead, oblique and portrait photos and zero for the overlapping fan. The fan took the whole-photo route and all five cards were correct. Model inference ran on the tablet. This test measures fixture-to-answer time over USB. [Raw answers, routes and individual timings](../results/redmi-policy/followup/005-natural-quality.jsonl)
+
+With the general caption prompt, a one-view 448 cap reduced the Hopper portrait from 18.11 s to 7.12 s. Vision time fell from 13.18 s to 4.34 s and prompt length fell from 217 to 92 tokens. Both answers identified the uniform and flag. Across the initial 16 images, both policies recognized 14 main subjects and each produced six captions with a material unsupported or incorrect detail. [Native captions](../results/redmi-policy/runs/002-native-captions.jsonl) · [One-view captions](../results/redmi-policy/runs/004-cap448-captions.jsonl)
+
+## What changed during the experiment
+
 A native-448, two-A76 MNN run on marked corners produced five parseable rank-and-suit pairs for all ten hands with a constrained sampler. Only five of those hands were correct. The same inputs with ordinary greedy decoding gave seven automatically parsed and correct hands. The wide row includes all five corners in one model request. Experiment 012 awarded ten exact hands after a person interpreted longer free-form replies. This experiment awards only automatic exact matches.
 
-The constrained sampler masks the next token against the tokenizer's real encodings of 52 legal card names. It allows repeat predictions and stops after the fifth newline. The model sees no card labels. The narrowest spelling policy writes each line as `Queen of hearts`. It reduced photo07 from 358 generated tokens to 22 but answered with the wrong cards. Several mistaken hands start with a ten followed by ascending ranks. A second candidate lets the model use its usual list numbering, bullet points, face-card initials and capitalized suits. The experiment tests whether that freedom helps it read the image.
+The constrained sampler masks the next token against the tokenizer's real encodings of 52 legal card names. It allows repeat predictions and stops after the fifth newline. The model sees no card labels. The narrowest spelling policy writes each line as `Queen of hearts`. It reduced photo07 from 358 generated tokens to 22 but answered with the wrong cards. Several mistaken hands start with a ten followed by ascending ranks. A second candidate lets the model use its usual list numbering, bullet points, face-card initials and capitalized suits. Those extra spellings let the model identify all five cards in each of the same ten inputs.
 
 ## Inputs and measurements
 
@@ -38,4 +53,4 @@ python3 experiments/mnn/redmi/study.py "$model" "$work/scenes" "$work/followup.j
 python3 experiments/mnn/redmi/report.py poker "$work/runs" "$work/followup"
 ```
 
-One warmup is discarded per new resident process. The model resets its context for every image. The first study collected 16 caption scenes in the main runs and the street exposure pair in the follow-up. A reproduction with all 18 scene files present at the start should run the exposure pair just once.
+One warmup is discarded per new resident process. The model resets its context for every image. The first study collected 16 caption scenes in the main runs and the street exposure pair in the follow-up. The follow-up generator skips both street inputs when the main run already includes them.

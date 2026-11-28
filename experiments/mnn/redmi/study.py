@@ -95,6 +95,9 @@ def config(model, variant, cards):
     workers = spec.get("workers", 2)
     config["mllm"]["thread_num"] = config["thread_num"] = workers
     config.update(spec.get("config", {}))
+    config["natural_card_grammar"] = cards and spec.get(
+        "natural_grammar", config.get("natural_card_grammar", False)
+    )
     if spec.get("power"):
         config["power"] = config["mllm"]["power"] = spec["power"]
     f, m = model / (name + ".json"), model / (name + "-metadata.json")
@@ -215,12 +218,15 @@ def main():
     p.add_argument("fixtures", type=Path)
     p.add_argument("plan", type=Path)
     p.add_argument("output", type=Path)
+    p.add_argument("--only-block", type=int, help="run one numbered process block")
     args = p.parse_args()
     plan = json.loads(args.plan.read_text())
     variants = {v["name"]: v for v in plan["variants"]}
     # A completed process block is an atomic unit. An interrupted block can be rerun.
     args.output.mkdir(exist_ok=True, parents=True)
     for i, block in enumerate(plan["blocks"]):
+        if args.only_block is not None and i != args.only_block:
+            continue
         dest = args.output / (
             f"{i:03d}-" + block["variant"] + "-" + block["series"] + ".jsonl"
         )

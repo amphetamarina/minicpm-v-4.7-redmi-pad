@@ -22,12 +22,18 @@ def add(name, series, items):
 
 
 for v in variants:
-    if v["name"] not in ("free", "natural"):
-        add(
-            v["name"],
-            "captions-extra",
-            [(name, "scene") for name in ("street", "street-dark")],
-        )
+    present = {
+        fixture
+        for block in base["blocks"]
+        if block["variant"] == v["name"] and block["series"] == "captions"
+        for fixture, _ in block["items"]
+    }
+    missing = [
+        (name, "scene") for name in ("street", "street-dark") if name not in present
+    ]
+    if v["name"] not in ("free", "natural") and missing:
+        add(v["name"], "captions-extra", missing)
+
 add(
     "natural",
     "quality",
@@ -43,4 +49,30 @@ for i in range(6):
 add("natural", "sustained", [("photo01", "packed")] * 10)
 for layout in ("auto", "whole"):
     add("natural", "sustained", [("oblique", layout)] * 10)
+# The canonical grammar lost recognition even when every prediction parsed.
+# Repeat the resolution/layout comparison using the more permissive five-line grammar.
+sizes = (448, 392, 364, 336)
+for size in sizes:
+    name = f"natural{size}"
+    variants.append(dict(natural, name=name, size=size, slices=1))
+    layouts = ["packed", "whole"] + (["grid"] if size in (392, 336) else [])
+    add(
+        name,
+        "quality",
+        [
+            (f"photo{i:02}", layout)
+            for i in range(1, 11)
+            for layout in (layouts if i % 2 else layouts[::-1])
+        ]
+        + [(a, "auto") for a in angles],
+    )
+for repeat in range(2):
+    for size in sizes if repeat == 0 else sizes[::-1]:
+        name = f"natural{size}"
+        layouts = ["packed", "grid"] if size in (392, 336) else ["packed"]
+        for layout in layouts if repeat == 0 else layouts[::-1]:
+            add(name, "paired-layout", [("photo01", layout)] * 3)
+for size in sizes:
+    for layout in ["packed", "grid"] if size in (392, 336) else ["packed"]:
+        add(f"natural{size}", "sustained", [("photo01", layout)] * 10)
 print(json.dumps(dict(variants=variants, blocks=blocks), indent=2))

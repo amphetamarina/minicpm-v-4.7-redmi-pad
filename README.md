@@ -2,7 +2,9 @@
 
 We give MiniCPM-V 4.7 1B one picture and ask it to identify the five cards. It runs on the tablet’s CPU. Our target is **all five cards correct in under eight seconds**, starting with a fresh hand.
 
-**MNN named all 50 cards in 6.09 seconds per hand (median)** when it saw all five enlarged corners together in one image. Eight of ten hands finished under eight seconds. We supplied the corner coordinates and checked what the answers actually said. The existing list parser accepted seven of the ten replies. With the untouched five-card photo, MNN named seven complete hands correctly in 6.21 seconds median. [Poker comparison, raw replies and reproduction](experiments/012-mnn-poker.md)
+**The tablet read 10/10 five-card hands automatically in under eight seconds each.** We packed the five marked corners into one image and allowed the model to use its usual card names, list numbers and bullets. Median end-to-end time was **7.31 s**, with a slowest hand of **7.75 s**. Untouched five-card photos gave **8/10** exact hands. The automatic detector and whole-photo fallback also read **4/4** additional angle fixtures correctly. These 14 labeled images are a small research set. [Experiment and reproduction](experiments/013-redmi-output-and-resolution.md)
+
+In the earlier free-form MNN run, a human identified all 50 cards from the replies at 6.09 seconds median. Only seven replies passed the list parser and two exceeded eight seconds. [Earlier poker comparison](experiments/012-mnn-poker.md)
 
 The earlier llama.cpp run needed five separate corner requests to reach 10/10 hands, taking 38.19 seconds median. With the five corners together it reached 6/10 in 8.30 seconds. Both runtimes saw the same ten photographs.
 

@@ -4,7 +4,7 @@ Ask about the main subject and its surroundings in one short sentence. Record tw
 
 | Input | Visible facts for review |
 |---|---|
-| astronaut | Astronaut in a light-colored spacesuit, US flag behind her. |
+| astronaut | Astronaut in a orange spacesuit, a helmet, a US flag and shuttle behind her. |
 | basketball | Two people with a ball in a grayscale indoor scene. |
 | box | Several packages among other objects on a chair. |
 | camera | A man operating a camera on a tripod outdoors. |
