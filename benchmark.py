@@ -143,6 +143,7 @@ def main():
             "hand-holdout",
             "decoding",
             "photos",
+            "describe",
         ],
         default="all",
         nargs="?",
@@ -254,6 +255,11 @@ def main():
                     time.sleep(1)
                 else:
                     raise RuntimeError("Timed out waiting for this run’s model")
+                if args.suite == "describe":
+                    from describe_hands import compare_descriptions
+
+                    compare_descriptions(url, ROOT / "fixtures" / "photos", request_image)
+                    return
                 if args.suite == "photos":
                     from photo_hands import compare_photos
 
