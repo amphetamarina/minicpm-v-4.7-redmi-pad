@@ -30,6 +30,12 @@ def main():
         action="store_true",
         help="Use the experimental visual-q4.mnn weights",
     )
+    parser.add_argument(
+        "--little-core-rate",
+        type=int,
+        choices=(33, 50, 100),
+        help="Use the capacity hint in the rebuilt scheduling frontend",
+    )
     args = parser.parse_args()
     if args.threads < 1 or (
         args.vision_threads is not None and args.vision_threads < 1
@@ -59,6 +65,9 @@ def main():
     if args.q4_vision:
         case += "-q4"
         config["visual_model"] = "visual-q4.mnn"
+    if args.little_core_rate is not None:
+        case += f"-rate{args.little_core_rate}"
+        config["little_core_rate"] = args.little_core_rate
     metadata_name = f"metadata-{case}.json"
     config.update(
         llm_config=metadata_name,

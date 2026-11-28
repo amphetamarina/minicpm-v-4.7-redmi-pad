@@ -1,0 +1,5 @@
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	3.0469	1.7670	1.2548	53	25	A central rocket stands illuminated by artificial lights, flanked by support structures and glowing edges, set against a twilight sky.
+1	2.9449	1.7044	1.2151	53	25	A central rocket stands illuminated by artificial lights, flanked by support structures and glowing edges, set against a twilight sky.
+2	2.8993	1.7200	1.2215	53	25	A central rocket stands illuminated by artificial lights, flanked by support structures and glowing edges, set against a twilight sky.
+3	2.8674	1.6906	1.1946	53	25	A central rocket stands illuminated by artificial lights, flanked by support structures and glowing edges, set against a twilight sky.
