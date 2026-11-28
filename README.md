@@ -75,3 +75,15 @@ For that reference command, each timer starts when the computer sends a prepared
 | 14. Require five compact codes | Sent the five enlarged corners together and constrained the answer to five rank-and-suit codes. | 4/10 hands and 42/50 cards in 8.18 s median. Two hands were correct in under eight seconds. [Answers and timings](results/packed-codes.jsonl) |
 
 The seven-second single-card result and the original 180-second timeout involved different tasks. Steps 1 and 2 are the matched comparison. For exact commands, runtime settings and known limits, see the [reproduction details](docs/reproduction-details.md).
+
+### Automatic corner detection on new camera angles
+
+Four generated photos show four different hands. The host detector found all five card outlines in the overhead, oblique and portrait scenes. It found zero in the overlapping fan. The [visual results](docs/angle-detections.jpg) show every detected outline beside its crop. One oblique seven has a broken printed stroke in the generated photo.
+
+Install the optional host dependency with `python3 -m pip install opencv-python-headless==5.1.0.95` in a virtual environment. To inspect the crops without a tablet, run:
+
+```sh
+python3 auto_corners.py fixtures/angles/*.png --out /tmp/poker-angle-crops
+```
+
+With the prepared tablet connected, run `python3 benchmark.py angle-hands`. It compares the whole photo with one request per detected corner, scores the hand in any order, and counts missed cards when detection fails. Tablet recognition and latency for this suite are pending.

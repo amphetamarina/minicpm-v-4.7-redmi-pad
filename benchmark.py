@@ -155,6 +155,7 @@ def main():
             "photos",
             "describe",
             "describe-long",
+            "angle-hands",
             "describe-short",
             "describe-list",
             *INDEX_SUITES,
@@ -245,6 +246,7 @@ def main():
         if args.suite
         in (
             "describe-long",
+            "angle-hands",
             "describe-short",
             "describe-list",
             *INDEX_SUITES,
@@ -280,6 +282,11 @@ def main():
                     time.sleep(1)
                 else:
                     raise RuntimeError("Timed out waiting for this run’s model")
+                if args.suite == "angle-hands":
+                    from angle_hands import compare
+
+                    compare(url, ROOT / "fixtures" / "angles", request_image, corner_code)
+                    return
                 if args.suite in INDEX_SUITES:
                     from unordered_hands import compare
 
