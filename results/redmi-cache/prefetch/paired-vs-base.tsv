@@ -1,0 +1,6 @@
+variant	rounds	faster_rounds	median_total_gain_pct	smallest_total_gain_pct	largest_total_gain_pct	median_vision_gain_pct
+base	2	0	0.0	0.0	0.0	0.0
+keep128	2	2	3.73	1.22	6.24	0.61
+weightStream	2	2	3.62	1.3	5.93	0.38
+weightL2	2	0	-4.1	-6.71	-1.49	-11.0
+activationNext	2	1	0.42	-2.35	3.19	-3.59
