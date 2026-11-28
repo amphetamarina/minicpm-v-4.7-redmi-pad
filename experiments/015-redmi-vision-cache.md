@@ -44,3 +44,9 @@ To reproduce, use an independent copy of the experiment 014 source/build and bui
 bash experiments/mnn/redmi/cache/build.sh "$src" "$build" "$work/candidates"
 bash experiments/mnn/redmi/cache/run.sh "$model" "$scenes" experiments/mnn/redmi/cache/blocking.json "$work/blocking"
 ```
+
+## Sustained blocking and acceptance
+
+The 210-request acceptance suite reproduced the timing result. Across ten consecutive rocket captions, the source control took 4.644 s in vision and 7.566 s end to end. The fastest blocked range took 4.968 s and 7.907 s. All five configurations read the 14 packed/camera hand fixtures exactly. They returned the same 18 scene captions, identifying 16 subjects and making five material errors. The source control finished all 14 hands within eight seconds. All 50 post-request thermal-status readings were zero. Keep the unmodified partition and profile the fastest measured blocked range to decide whether to attempt dedicated kernels. [Sustained measurements](../results/redmi-cache/blocking/sustained-vs-source.tsv) · [Caption audit](../results/redmi-cache/blocking/caption-audit.tsv) · [Raw quality and timing](../results/redmi-cache/blocking/gates)
+
+With the fastest blocked range, the complete dot kernel still accounted for 57.12% of sampled vision cycles. IPC was 1.535 and backend stalls were 49.11 per 100 cycles. Compared with the unblocked build, last-level read-miss events increased from 289 million to 338 million per image. Smaller output panels repeat the spatial loop for each worker's output range. For 1,152 output channels divided evenly over two workers, panels of 128, 64 and 32 channels require about 5, 9 and 18 sweeps per worker. Other layers have different dimensions. These measurements support retaining spatial partitioning. They do not identify how many activation bytes reached DRAM or isolate the cost of repeats from packing and thread overhead. [Blocked counters](../results/redmi-cache/profile/blocked-counters.txt)

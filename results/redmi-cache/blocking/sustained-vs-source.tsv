@@ -1,0 +1,6 @@
+variant	n	vision_s	end_to_end_s	decode_ms_per_token	vision_gain_pct	total_gain_pct	thermal_status_max	speed_gate
+source2	10	4.644	7.566	55.02	0.0	0.0	0	False
+ocWhole	10	4.968	7.907	55.19	-7.0	-4.5	0	False
+oc32	10	5.540	8.454	54.65	-19.3	-11.7	0	False
+oc64	10	5.263	8.196	55.00	-13.3	-8.3	0	False
+oc128	10	5.054	7.983	54.91	-8.8	-5.5	0	False

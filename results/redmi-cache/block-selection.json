@@ -1,0 +1,12 @@
+{
+  "profile": {
+    "name": "ocWhole",
+    "libs": "cache0",
+    "env": {
+      "REDMI_OC_BLOCK": -1
+    }
+  },
+  "base": {
+    "name": "source2"
+  }
+}
