@@ -17,11 +17,21 @@ restore() {
     cp "$saved/kernel.S" "$src/$asm"
 }
 trap 'restore; rm -r "$saved"' EXIT
-for distance in 0 128 512; do
+variants=(cache0 cache128 cache512)
+if [[ ${4:-} == --review-prefetch ]]; then
+    variants=(cache0 cache128 weightStream weightL2 activationNext)
+fi
+for variant in "${variants[@]}"; do
+    case "$variant" in
+        cache*) args=(--prefetch "${variant#cache}");;
+        weightStream) args=(--prefetch 128 --hint pldl1strm);;
+        weightL2) args=(--prefetch 128 --hint pldl2keep);;
+        activationNext) args=(--next-activation);;
+    esac
     restore
-    python3 "$here/patch-cache.py" "$src" --prefetch "$distance"
+    python3 "$here/patch-cache.py" "$src" "${args[@]}"
     nice -n 12 cmake --build "$build" --target MNN --parallel 2
-    dir="$out/cache$distance"
+    dir="$out/$variant"
     mkdir -p "$dir"
     cp "$build/OFF/arm64-v8a/libMNN.so" "$dir/libMNN.debug.so"
     cp "$build/CMakeFiles/MNN_Arm82.dir/$asm.o" "$dir/kernel.o"

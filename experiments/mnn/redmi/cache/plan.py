@@ -17,7 +17,10 @@ p.add_argument(
     action="store_true",
     help="also verify all ten uncropped hand photos",
 )
+p.add_argument("--rounds", type=int, default=6, help="number of alternating timing rounds")
 args = p.parse_args()
+if args.rounds < 1:
+    p.error("--rounds must be positive")
 variants = []
 for spec in json.loads(args.variants.read_text()):
     v = dict(
@@ -61,7 +64,7 @@ if args.gates:
 else:
     blocks = [
         block(n, "paired", [("rocket", "scene")])
-        for i in range(6)
+        for i in range(args.rounds)
         for n in (names if i % 2 == 0 else reversed(names))
     ]
 print(json.dumps(dict(variants=variants, blocks=blocks), indent=2))

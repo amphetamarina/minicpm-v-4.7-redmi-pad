@@ -1,0 +1,22 @@
+[
+  {
+    "name": "base",
+    "libs": "cache0"
+  },
+  {
+    "name": "keep128",
+    "libs": "cache128"
+  },
+  {
+    "name": "weightStream",
+    "libs": "weightStream"
+  },
+  {
+    "name": "weightL2",
+    "libs": "weightL2"
+  },
+  {
+    "name": "activationNext",
+    "libs": "activationNext"
+  }
+]
