@@ -43,6 +43,20 @@ The rocket already took one view at native 448, so a view cap barely changed its
 
 In the strict-grammar controls, the 3-by-2 square improved neither exact-hand count nor speed over the row. At 392 it scored 6/10 in 5.72 s against the row's 7/10 in 5.75 s. At 336 the grid scored 3/10 in 3.56 s against 4/10 in 3.56 s. Both layouts used the same five previously marked corners. [Raw responses, timings and thermal observations](../results/redmi-policy/runs) · [Caption judgments keyed to the response text](../results/redmi-policy/caption-audit.tsv)
 
+## All 18 scene inputs
+
+The exposure pair extends the suite to 18 inputs from 17 source photographs. The native and capped 448 policies each identified 16/18 main subjects, with five captions containing a material error. At 392 the model identified 15/18, also with five captions containing an error. At 364 and 336, 11/18 captions had a material error. A darkened daytime street became an evening street at both small sizes. The lighting treatment makes the time-of-day claim unsupported.
+
+| Policy | Main subjects | Captions with an error | Median across 18 inputs | Slowest |
+|---|---:|---:|---:|---:|
+| Native 448 | 16/18 | 5 | 7.04 s | 18.11 s |
+| 448, one view | 16/18 | 5 | 6.94 s | 7.73 s |
+| 392, one view | 15/18 | 5 | 4.55 s | 4.91 s |
+| 364, one view | 14/18 | 11 | 3.68 s | 4.40 s |
+| 336, one view | 15/18 | 11 | 3.43 s | 4.03 s |
+
+Each image is a different workload observed once per setting. The sustained rocket series above supplies the repeatability control. [Exposure-pair replies](../results/redmi-policy/followup) · [Input hashes](../results/redmi-policy/scene-images.sha256)
+
 ## Reproduce
 
 Use the Android NDK, MNN SDK, published model and two-thread high-power configuration from [008](008-mnn.md) and [009](009-mnn-cpu.md). Install OpenCV with Python bindings, NumPy and FFmpeg on the host. Set `repo` to this checkout, `src` to a fresh complete MNN 3.6.2 source checkout, `sdk` to the published Android arm64-v8a library directory, `model` to the host copy of the model configuration directory, `ndkbin` to the NDK LLVM bin directory, and `work` to a scratch directory.

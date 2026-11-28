@@ -56,3 +56,9 @@ motorcycle	32fd6703628bd5ce	1	1	The motorcycle is correct; the RVs and yellow fl
 page	3588017dc5093551	1	0	Recognizes the printed excerpt, without reading the subject.
 rocket	c1015263bb3b649d	1	0	Matches the rocket, metal towers and artificial lights.
 sign	9269a3587fd8d9db	1	0	Recognizes the text about course exercises and student projects.
+street	bc3305503307fd32	1	0	Street, pedestrian, cars and houses match.
+street	5c6697a3e07c0547	1	1	Identifies the traffic and buildings; only one pedestrian is clearly visible, rather than people standing.
+street	a34a3c9f77b6ebce	1	0	Street, pedestrian, car and buildings are visible.
+street-dark	9498ba1a6119ace7	1	0	Darkened street, pedestrian, car and houses match.
+street-dark	b858e676b4ea1a1f	1	1	The roadway is recognized but the scene was darkened digitally; the asserted time of day is unsupported.
+street-dark	ec8209055ec25984	1	0	The darkened image still shows the pedestrian, car, buildings and road markings.
