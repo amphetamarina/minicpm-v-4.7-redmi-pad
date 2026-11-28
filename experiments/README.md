@@ -5,5 +5,6 @@ Use one Markdown note per experiment. Start with the hypothesis and control. Aft
 | Experiment | Status |
 |---|---|
 | [001 — Profile the image request on the Redmi](001-profile-image-request.md) | Measured. One repeated vision-layer multiply took 2.81 s in the traced photo. |
+| [002 — Widen and multiply in Arm registers](002-neon-dot.md) | Measured. Small whole-request gain on ten photos. |
 
 Earlier work is indexed in the [experiment timeline](../README.md) and [reproduction details](../docs/reproduction-details.md). Raw runs live in [results](../results/).

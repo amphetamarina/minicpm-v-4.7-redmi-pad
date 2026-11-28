@@ -1,0 +1,22 @@
+Cmdline: /system/bin/simpleperf record -e cpu-clock:u -f 200 -p 12341 --duration 15 -o /data/local/tmp/poker-002.perf
+Arch: arm64
+Event: cpu-clock:u (type 1, config 0)
+Samples: 16483
+Event count: 82415000000
+
+Overhead  Shared Object                                                                         Symbol
+31.51%    /data/local/tmp/poker-001-neon.so                                                     ggml_vec_dot_f16_f32
+22.90%    /data/local/tmp/minicpm-v-poker-b12818/llama-b12818/libggml-cpu-android_armv8.2_2.so  void (anonymous namespace)::tinyBLAS_Q0_ARM<block_q8_0>::gemm<3, 3>(long, long, long, long)
+13.06%    /data/local/tmp/minicpm-v-poker-b12818/llama-b12818/libggml-cpu-android_armv8.2_2.so  ggml_graph_compute_thread
+4.45%     /data/local/tmp/minicpm-v-poker-b12818/llama-b12818/libggml-cpu-android_armv8.2_2.so  ggml_gemv_q4_K_8x4_q8_K
+4.26%     /data/local/tmp/minicpm-v-poker-b12818/llama-b12818/libggml-cpu-android_armv8.2_2.so  ggml_vec_dot_q6_K_q8_K
+3.43%     /data/local/tmp/minicpm-v-poker-b12818/llama-b12818/libggml-cpu-android_armv8.2_2.so  ggml_gemm_q4_K_8x4_q8_K
+3.06%     /data/local/tmp/minicpm-v-poker-b12818/llama-b12818/libggml-cpu-android_armv8.2_2.so  ggml_graph_compute_secondary_thread
+2.53%     /data/local/tmp/minicpm-v-poker-b12818/llama-b12818/libggml-cpu-android_armv8.2_2.so  ggml_compute_forward_flash_attn_ext
+1.83%     /data/local/tmp/minicpm-v-poker-b12818/llama-b12818/libggml-cpu-android_armv8.2_2.so  ggml_gemv_q6_K_8x4_q8_K
+1.45%     /data/local/tmp/minicpm-v-poker-b12818/llama-b12818/libggml-cpu-android_armv8.2_2.so  ggml_gemm_q6_K_8x4_q8_K
+1.35%     /apex/com.android.runtime/lib64/bionic/libc.so                                        __memcpy_aarch64_simd
+1.29%     /data/local/tmp/minicpm-v-poker-b12818/llama-b12818/libggml-cpu-android_armv8.2_2.so  ggml_barrier
+0.92%     /data/local/tmp/minicpm-v-poker-b12818/llama-b12818/libggml-cpu-android_armv8.2_2.so  ggml_compute_forward_add_non_quantized
+0.86%     /data/local/tmp/minicpm-v-poker-b12818/llama-b12818/libggml-cpu-android_armv8.2_2.so  ggml_compute_forward_gated_delta_net
+0.72%     /data/local/tmp/minicpm-v-poker-b12818/llama-b12818/libggml-cpu-android_armv8.2_2.so  ggml_vec_dot_f32

@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Build one optional library for the pinned stock Android server.
 set -eu
-variant=${1:?Specify stages or trace}
+variant=${1:?Specify a profiling or kernel variant}
 case "$variant" in
     stages|trace) source_file=$variant.c ;;
+    neon) source_file=neon-dot.c ;;
     *) echo "Unknown profiling library: $variant" >&2; exit 2 ;;
 esac
 

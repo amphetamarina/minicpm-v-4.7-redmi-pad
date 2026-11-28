@@ -201,7 +201,7 @@ def main():
     )
     parser.add_argument(
         "--experiment-backend",
-        choices=("stages", "trace"),
+        choices=("stages", "trace", "neon"),
         help="Load a b12818 Redmi profiling library from experiments/arm-kernel",
     )
     args = parser.parse_args()
