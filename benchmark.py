@@ -205,7 +205,15 @@ def main():
         choices=("stages", "trace", "neon", "tile", "check"),
         help="Load a b12818 Redmi profiling library from experiments/arm-kernel",
     )
+    parser.add_argument(
+        "--overview-size",
+        type=int,
+        choices=(112, 168, 224, 252, 280, 336),
+        help="Use one aspect-preserving vision overview for captioning",
+    )
     args = parser.parse_args()
+    if args.overview_size and (args.suite != "image-description" or args.ocr):
+        parser.error("--overview-size requires image-description with MiniCPM-V")
     if args.experiment_backend and (
         args.suite
         not in ("photos", "single-indices", "pack-indices", "image-description")
@@ -216,11 +224,16 @@ def main():
         parser.error(
             "experiment backends require the reference model and an image suite"
         )
-    preload = ""
+    libraries = []
+    settings = []
+    if args.overview_size:
+        libraries.append("/data/local/tmp/poker-overview.so")
+        settings.append(f"MINICPM_OVERVIEW_SIZE={args.overview_size}")
     if args.experiment_backend:
-        preload = (
-            f"env LD_PRELOAD=/data/local/tmp/poker-001-{args.experiment_backend}.so "
-        )
+        libraries.append(f"/data/local/tmp/poker-001-{args.experiment_backend}.so")
+    if libraries:
+        settings.append("LD_PRELOAD=" + ":".join(libraries))
+    preload = "env " + " ".join(settings) + " " if settings else ""
 
     if args.photo_width is not None and (
         args.suite not in ("photos", "image-description") or args.photo_width <= 0
@@ -323,6 +336,9 @@ def main():
                             json.dumps(
                                 dict(
                                     fixture="rocket.jpg",
+                                    overview_size=args.overview_size,
+                                    compression=4 if args.fourfold else 16,
+                                    backend=args.experiment_backend,
                                     width=width,
                                     repeat=repeat,
                                     prompt=prompt,
