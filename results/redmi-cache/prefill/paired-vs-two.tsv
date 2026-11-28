@@ -1,0 +1,4 @@
+variant	rounds	faster_rounds	median_total_gain_pct	smallest_total_gain_pct	largest_total_gain_pct	median_vision_gain_pct
+two	6	0	0.0	0.0	0.0	0.0
+queue	6	6	20.93	16.88	30.3	21.27
+prefill	6	6	7.68	6.06	19.12	1.24

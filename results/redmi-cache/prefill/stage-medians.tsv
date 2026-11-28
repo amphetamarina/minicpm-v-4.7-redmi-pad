@@ -1,0 +1,4 @@
+placement	requests	vision_s	language_prefill_s	decode_s	end_to_end_s	distinct_captions
+two	6	3.891	1.224	0.968	6.145	1
+queue	6	3.076	0.789	0.981	4.879	1
+prefill	6	3.843	0.790	0.987	5.652	1

@@ -3,7 +3,7 @@
 set -eu
 config=${1:?relative JSON for a pinned eight-worker configuration}
 out=${2:?output prefix on the tablet}
-export LD_LIBRARY_PATH=./phase2-lib:./lib REDMI_PIN=1 REDMI_AFFINITY_LOG=1
+export LD_LIBRARY_PATH=./"${REDMI_BACKEND:-phase2-lib}":./lib REDMI_PIN=1 REDMI_AFFINITY_LOG=1
 export CAPTION_STAGES=1 CAPTION_RUNS=3
 # Regenerate reports from an intact recording after an interrupted export.
 case ${3:-record} in

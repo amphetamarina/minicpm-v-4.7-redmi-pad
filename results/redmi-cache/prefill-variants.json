@@ -1,0 +1,45 @@
+[
+  {
+    "name": "two",
+    "libs": "prefill-lib"
+  },
+  {
+    "name": "queue",
+    "size": 448,
+    "slices": 9,
+    "grammar": true,
+    "natural_grammar": true,
+    "workers": 8,
+    "power": "high",
+    "affinity": "",
+    "libs": "prefill-lib",
+    "env": {
+      "REDMI_PIN": 1,
+      "REDMI_SPLIT": 1,
+      "REDMI_TILE_GRAIN": 1
+    },
+    "config": {
+      "little_core_rate": 100
+    }
+  },
+  {
+    "name": "prefill",
+    "size": 448,
+    "slices": 9,
+    "grammar": true,
+    "natural_grammar": true,
+    "workers": 8,
+    "power": "high",
+    "affinity": "",
+    "libs": "prefill-lib",
+    "env": {
+      "REDMI_PIN": 1,
+      "REDMI_SPLIT": 1,
+      "REDMI_TILE_GRAIN": 1
+    },
+    "config": {
+      "little_core_rate": 100,
+      "redmi_separate_vision": true
+    }
+  }
+]

@@ -1,0 +1,20 @@
+--- a/transformers/llm/engine/src/omni.cpp
++++ b/transformers/llm/engine/src/omni.cpp
+@@ -631,7 +631,16 @@
+             cpuBackendConfig.precision = BackendConfig::Precision_Low;
+         }
+         config.backendConfig = &cpuBackendConfig;
+-        mProcessorRuntimeManager.reset(Executor::RuntimeManager::createRuntimeManager(config));
++        if (config.type == MNN_FORWARD_CPU && mConfig->config_.value("redmi_separate_vision", false)) {
++            // A separate executor gives the visual module its own CPU runtime and tile count.
++            config.numThread = 2;
++            auto visionExecutor = Executor::newExecutor(MNN_FORWARD_CPU, cpuBackendConfig, config.numThread);
++            if (!visionExecutor) return false;
++            ExecutorScope visionScope(visionExecutor);
++            mProcessorRuntimeManager.reset(Executor::RuntimeManager::createRuntimeManager(config));
++        } else {
++            mProcessorRuntimeManager.reset(Executor::RuntimeManager::createRuntimeManager(config));
++        }
+         setRuntimeHint(mProcessorRuntimeManager, true);
+     }
+     Module::Config moduleConfig;
