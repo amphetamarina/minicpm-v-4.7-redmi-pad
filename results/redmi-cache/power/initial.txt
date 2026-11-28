@@ -1,0 +1,1 @@
+initial stay_on=15 wakefulness=Awake

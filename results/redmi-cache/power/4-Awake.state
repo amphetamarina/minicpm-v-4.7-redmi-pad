@@ -1,0 +1,6 @@
+  mWakefulness=Awake
+  mStayOn=true
+  mScreenState=ON
+  level: 20
+  temperature: 316
+Thermal Status: 0
