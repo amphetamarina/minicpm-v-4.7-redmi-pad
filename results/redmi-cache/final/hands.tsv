@@ -1,0 +1,10 @@
+variant	dataset	input	hands	parsed	exact	cards	exact_under8	median_s	max_s
+reference448	marked	packed	10	10	10	50	10	5.919	6.211
+reference448	marked	whole	10	10	8	48	8	6.147	6.239
+reference448	camera	auto	4	4	4	20	4	5.765	5.942
+queue448	marked	packed	10	10	10	50	10	4.772	4.953
+queue448	marked	whole	10	10	8	48	8	4.974	5.206
+queue448	camera	auto	4	4	4	20	4	4.684	4.715
+final448	marked	packed	10	10	10	50	10	4.628	4.821
+final448	marked	whole	10	10	7	46	7	4.712	4.964
+final448	camera	auto	4	4	4	20	4	4.471	4.663

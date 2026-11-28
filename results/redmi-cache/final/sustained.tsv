@@ -1,0 +1,4 @@
+variant	n	vision_s	end_to_end_s	decode_ms_per_token	vision_gain_pct	total_gain_pct	thermal_status_max	speed_gate
+reference448	10	3.864	6.110	38.47	0.0	0.0	0	False
+queue448	10	3.018	4.901	38.97	21.9	19.8	0	False
+final448	10	2.719	4.604	39.41	29.6	24.6	0	False

@@ -23,3 +23,25 @@ python3 "$p/check-hands.py" "$work/final/gates"
 ```
 
 A process block is complete once its expected set of JSONL records is committed by the runner. The matrix verifier checks their fixture order and timings. The two hand scorers evaluate raw answers against the five expected card identities, with multiplicity, in any order. Captions are checked against the image rubric using the fixture and the hash of the returned text. The scene set contains 18 inputs from 17 source photos, including a matched exposure pair. Reported hand accuracy is accuracy on these fixtures.
+
+## Final accuracy and sustained timing
+
+The full matrix contains 156 measured requests after warmups, in addition to the 18 paired timing requests above. Each build processed 18 caption inputs, 10 marked hands packed together, the same 10 original photos untouched, four camera-angle fixtures and 10 consecutive rocket captions. All five-card outputs parsed automatically using two independent scorers. The scene rubric records the fixture and text hash for all 33 distinct caption/fixture pairs.
+
+| Measured outcome | Two A76 cores | Queue, original graph | Queue with GELU |
+|---|---:|---:|---:|
+| Scene main subjects correct | 16/18 | 16/18 | 17/18 |
+| Captions with a material error | 5/18 | 5/18 | 4/18 |
+| Scene caption median / maximum | 5.58 / 6.14 s | 4.48 / 5.81 s | 4.26 / 5.27 s |
+| Packed hands exact / median | 10/10 · 5.92 s | 10/10 · 4.77 s | 10/10 · 4.63 s |
+| Maximum time for a packed hand | 6.21 s | 4.95 s | 4.82 s |
+| Untouched hands exact / median | 8/10 · 6.15 s | 8/10 · 4.97 s | 7/10 · 4.71 s |
+| Angle hands exact / median | 4/4 · 5.77 s | 4/4 · 4.68 s | 4/4 · 4.47 s |
+| Sustained rocket vision / complete | 3.864 / 6.110 s | 3.018 / 4.901 s | 2.719 / 4.604 s |
+| Sustained decode, ms per token after first text | 38.47 | 38.97 | 39.41 |
+
+**For reading hands directly from an untouched photo, the queue with the original graph preserved the reference's 48/50 card identities and 8/10 exact hands.** With GELU, two additional spades on photo02 were read as clubs. That left 46/50 card identities across the untouched inputs. Where five corners were supplied in one image, the queue with GELU returned all 50 identities, and all ten hands were under five seconds. Both queue variants returned all 20 cards on the angle inputs, including the overlapping fan routed to the whole photograph. [Hand scores](../results/redmi-cache/final/hands.tsv) · [Raw responses](../results/redmi-cache/final/gates)
+
+**The queue with GELU had the best measured caption latency and scene scores.** On ten sustained rocket requests it saved 29.6% of vision latency and 24.6% end to end. The strict Phase 2 speed rule also requires decode milliseconds per token to stay at or below the reference. Both accelerated builds missed that condition by about 0.50 and 0.94 ms/token respectively. This is the recorded gate decision; the experiment does not establish the statistical significance of that decode difference. [Sustained comparison](../results/redmi-cache/final/sustained.tsv) · [Paired gains](../results/redmi-cache/final/paired-vs-reference.tsv) · [Caption scores](../results/redmi-cache/final/scene-scores.tsv) · [Judgments](../results/redmi-cache/final/caption-audit.tsv)
+
+All 30 post-request thermal-status readings were zero. Peak resident memory ranged from 1,197,124 to 1,198,384 KiB across sustained requests. Battery temperature ranged from 30.7 to 32.4 °C. The display was on in all 66 independent observations from the monitoring service. The post-request CPU frequencies are snapshots after work completes. [Display and battery observations](../results/redmi-cache/final/display-battery.tsv)
