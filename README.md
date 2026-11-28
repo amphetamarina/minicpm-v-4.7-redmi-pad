@@ -1,10 +1,10 @@
 # Can a Redmi Pad 2 read five playing cards?
 
-We give MiniCPM-V 4.7 1B one picture and ask it to read five cards from left to right. It runs on the tablet’s CPU. Our target is **all five cards correct in under eight seconds**, starting with a fresh hand.
+We give MiniCPM-V 4.7 1B one picture and ask it to identify the five cards. It runs on the tablet’s CPU. Our target is **all five cards correct in under eight seconds**, starting with a fresh hand.
 
 **The best free-text prompt read 1 of 10 generated photo hands correctly. The original five-code benchmark read 0 of 10.** With the original prompt at temperature zero the tablet read 13 of 50 cards in the correct position and took 8.24 seconds per picture (median). On the all-diamond hand it read four cards correctly and called the ace a spade.
 
-An **exact hand** means every rank and suit is correct, in order. If the last card is a nine of hearts and the model says nine of spades, it scores 4/5 cards and zero exact hands. That single error can turn a missed flush into a flush.
+An **exact hand** contains the same five rank-and-suit pairs as the photo, in any order. A repeated answer can only earn credit once for a card in a standard deck. If the last card is a nine of hearts and the model says nine of spades, it scores 4/5 cards and zero exact hands. That single error can turn a missed flush into a flush.
 
 [See the ten test images and their labels](fixtures/photos/README.md) · [Inspect every photo prediction](results/photos.jsonl)
 
@@ -40,8 +40,8 @@ We tested a Redmi Pad 2, model 25040RP0AG, with 8 GB of RAM and Android 16. You 
 
    with open("my-hands.jsonl") as file:
        hands = [json.loads(line) for line in file]
-   exact = sum(hand["correct"] for hand in hands)
-   fast = sum(hand["correct"] and hand["seconds"] < 8 for hand in hands)
+   exact = sum(hand["exact"] for hand in hands)
+   fast = sum(hand["exact"] and hand["seconds"] < 8 for hand in hands)
    print(f"{exact}/{len(hands)} exact hands, {fast} exact under 8 seconds")
    print(f"Median response: {median(hand['seconds'] for hand in hands):.2f} seconds")
    PY

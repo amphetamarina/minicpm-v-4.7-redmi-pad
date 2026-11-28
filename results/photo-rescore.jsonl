@@ -1,0 +1,50 @@
+{"suite": "photos", "fixture": "photo01", "expected": "2♥ 6♣ J♦ 9♠ A♥", "cards": ["2♥", "2♥", "4♠", "4♠", "4♠"], "exact": false, "matched": 1, "missing": 4, "extra": 4}
+{"suite": "photos", "fixture": "photo02", "expected": "A♠ K♠ Q♠ J♠ 9♥", "cards": ["A♠", "A♥", "K♣", "K♠", "Q♠"], "exact": false, "matched": 3, "missing": 2, "extra": 2}
+{"suite": "photos", "fixture": "photo03", "expected": "7♣ 7♠ Q♥ 4♦ 2♣", "cards": ["7♠", "7♠", "7♠", "4♥", "4♦"], "exact": false, "matched": 2, "missing": 3, "extra": 3}
+{"suite": "photos", "fixture": "photo04", "expected": "3♦ 4♣ 5♥ 6♠ 7♦", "cards": ["3♥", "4♠", "3♥", "4♠", "7♦"], "exact": false, "matched": 1, "missing": 4, "extra": 4}
+{"suite": "photos", "fixture": "photo05", "expected": "10♠ 3♥ K♦ 8♣ 6♥", "cards": ["10♠", "3♥", "K♠", "Q♠", "A♠"], "exact": false, "matched": 2, "missing": 3, "extra": 3}
+{"suite": "photos", "fixture": "photo06", "expected": "Q♥ Q♦ Q♣ 5♠ 5♦", "cards": ["10♥", "9♥", "7♥", "5♦", "5♦"], "exact": false, "matched": 1, "missing": 4, "extra": 4}
+{"suite": "photos", "fixture": "photo07", "expected": "A♦ 9♦ 7♦ 4♦ 2♦", "cards": ["A♠", "9♦", "7♦", "4♦", "2♦"], "exact": false, "matched": 4, "missing": 1, "extra": 1}
+{"suite": "photos", "fixture": "photo08", "expected": "K♣ 2♠ 8♥ J♦ 10♣", "cards": ["10♠", "Q♠", "K♠", "A♠", "7♠"], "exact": false, "matched": 0, "missing": 5, "extra": 5}
+{"suite": "photos", "fixture": "photo09", "expected": "4♠ 4♥ 9♣ 9♦ A♣", "cards": ["4♠", "4♥", "4♦", "4♥", "9♣"], "exact": false, "matched": 3, "missing": 2, "extra": 2}
+{"suite": "photos", "fixture": "photo10", "expected": "J♥ 8♠ 3♣ A♥ 6♦", "cards": ["10♠", "Q♠", "K♠", "7♠", "9♠"], "exact": false, "matched": 0, "missing": 5, "extra": 5}
+{"suite": "describe-list", "fixture": "photo01", "expected": "2♥ 6♣ J♦ 9♠ A♥", "cards": ["2♥", "2♥", "3♠", null, "9♠", "2♥", "2♥"], "exact": false, "matched": 2, "missing": 3, "extra": 5}
+{"suite": "describe-list", "fixture": "photo02", "expected": "A♠ K♠ Q♠ J♠ 9♥", "cards": ["A♠", "K♣", "Q♠", "J♠", "Q♣", "Q♠", "9♥", "6♥"], "exact": false, "matched": 4, "missing": 1, "extra": 4}
+{"suite": "describe-list", "fixture": "photo03", "expected": "7♣ 7♠ Q♥ 4♦ 2♣", "cards": ["7♠", "7♠", "4♥", "4♦", "4♠"], "exact": false, "matched": 2, "missing": 3, "extra": 3}
+{"suite": "describe-list", "fixture": "photo04", "expected": "3♦ 4♣ 5♥ 6♠ 7♦", "cards": ["3♥", "4♠", "4♠", "5♥", "4♥", "9♥", "7♦"], "exact": false, "matched": 2, "missing": 3, "extra": 5}
+{"suite": "describe-list", "fixture": "photo05", "expected": "10♠ 3♥ K♦ 8♣ 6♥", "cards": [null, null, null, "K♣", "Q♣", "8♠", "6♠", "9♠"], "exact": false, "matched": 0, "missing": 5, "extra": 8}
+{"suite": "describe-list", "fixture": "photo06", "expected": "Q♥ Q♦ Q♣ 5♠ 5♦", "cards": [null, "10♥", "8♥", "5♠", "3♠", "5♦"], "exact": false, "matched": 2, "missing": 3, "extra": 4}
+{"suite": "describe-list", "fixture": "photo07", "expected": "A♦ 9♦ 7♦ 4♦ 2♦", "cards": ["A♦", "9♦", "7♦", "4♦", "2♦"], "exact": true, "matched": 5, "missing": 0, "extra": 0}
+{"suite": "describe-list", "fixture": "photo08", "expected": "K♣ 2♠ 8♥ J♦ 10♣", "cards": ["K♠", "2♠", "A♠", null, null, "J♠", "4♠"], "exact": false, "matched": 1, "missing": 4, "extra": 6}
+{"suite": "describe-list", "fixture": "photo09", "expected": "4♠ 4♥ 9♣ 9♦ A♣", "cards": ["4♠", "4♥", "9♣", "9♦", "A♠"], "exact": false, "matched": 4, "missing": 1, "extra": 1}
+{"suite": "describe-list", "fixture": "photo10", "expected": "J♥ 8♠ 3♣ A♥ 6♦", "cards": ["K♥", "8♠", "3♠", "2♣", "A♠", "6♦"], "exact": false, "matched": 2, "missing": 3, "extra": 4}
+{"suite": "photos-warm", "fixture": "photo01", "expected": "2♥ 6♣ J♦ 9♠ A♥", "cards": ["2♥", "2♥", "4♠", "4♠", "4♠"], "exact": false, "matched": 1, "missing": 4, "extra": 4}
+{"suite": "photos-warm", "fixture": "photo02", "expected": "A♠ K♠ Q♠ J♠ 9♥", "cards": ["A♠", "A♥", "K♣", "Q♣", "J♠"], "exact": false, "matched": 2, "missing": 3, "extra": 3}
+{"suite": "photos-warm", "fixture": "photo03", "expected": "7♣ 7♠ Q♥ 4♦ 2♣", "cards": ["7♠", "7♠", "7♠", "4♥", "4♦"], "exact": false, "matched": 2, "missing": 3, "extra": 3}
+{"suite": "photos-warm", "fixture": "photo04", "expected": "3♦ 4♣ 5♥ 6♠ 7♦", "cards": ["3♥", "4♠", "3♣", "4♠", "3♣"], "exact": false, "matched": 0, "missing": 5, "extra": 5}
+{"suite": "photos-warm", "fixture": "photo05", "expected": "10♠ 3♥ K♦ 8♣ 6♥", "cards": ["10♠", "3♥", "K♥", "Q♥", "6♠"], "exact": false, "matched": 2, "missing": 3, "extra": 3}
+{"suite": "photos-warm", "fixture": "photo06", "expected": "Q♥ Q♦ Q♣ 5♠ 5♦", "cards": ["10♥", "9♦", "7♥", "3♠", "5♦"], "exact": false, "matched": 1, "missing": 4, "extra": 4}
+{"suite": "photos-warm", "fixture": "photo07", "expected": "A♦ 9♦ 7♦ 4♦ 2♦", "cards": ["A♦", "A♠", "A♥", "A♣", "A♠"], "exact": false, "matched": 1, "missing": 4, "extra": 4}
+{"suite": "photos-warm", "fixture": "photo08", "expected": "K♣ 2♠ 8♥ J♦ 10♣", "cards": ["10♠", "Q♠", "A♠", "K♠", "7♠"], "exact": false, "matched": 0, "missing": 5, "extra": 5}
+{"suite": "photos-warm", "fixture": "photo09", "expected": "4♠ 4♥ 9♣ 9♦ A♣", "cards": ["4♠", "4♥", "4♥", "6♠", "4♠"], "exact": false, "matched": 2, "missing": 3, "extra": 3}
+{"suite": "photos-warm", "fixture": "photo10", "expected": "J♥ 8♠ 3♣ A♥ 6♦", "cards": ["10♠", "Q♠", "K♠", "Q♠", "K♠"], "exact": false, "matched": 0, "missing": 5, "extra": 5}
+{"suite": "photos-672", "fixture": "photo01", "expected": "2♥ 6♣ J♦ 9♠ A♥", "cards": ["2♥", "2♥", "9♠", "9♠", "9♠"], "exact": false, "matched": 2, "missing": 3, "extra": 3}
+{"suite": "photos-672", "fixture": "photo02", "expected": "A♠ K♠ Q♠ J♠ 9♥", "cards": ["A♠", "A♦", "K♠", "Q♦", "J♠"], "exact": false, "matched": 3, "missing": 2, "extra": 2}
+{"suite": "photos-672", "fixture": "photo03", "expected": "7♣ 7♠ Q♥ 4♦ 2♣", "cards": ["7♠", "7♠", "7♠", "4♥", "4♦"], "exact": false, "matched": 2, "missing": 3, "extra": 3}
+{"suite": "photos-672", "fixture": "photo04", "expected": "3♦ 4♣ 5♥ 6♠ 7♦", "cards": ["3♦", "3♦", "3♦", "4♠", "4♠"], "exact": false, "matched": 1, "missing": 4, "extra": 4}
+{"suite": "photos-672", "fixture": "photo05", "expected": "10♠ 3♥ K♦ 8♣ 6♥", "cards": ["10♠", "10♠", "3♥", "3♥", "3♥"], "exact": false, "matched": 2, "missing": 3, "extra": 3}
+{"suite": "photos-672", "fixture": "photo06", "expected": "Q♥ Q♦ Q♣ 5♠ 5♦", "cards": ["10♥", "9♦", "8♠", "7♠", "5♠"], "exact": false, "matched": 1, "missing": 4, "extra": 4}
+{"suite": "photos-672", "fixture": "photo07", "expected": "A♦ 9♦ 7♦ 4♦ 2♦", "cards": ["A♠", "A♦", "9♠", "A♦", "7♠"], "exact": false, "matched": 1, "missing": 4, "extra": 4}
+{"suite": "photos-672", "fixture": "photo08", "expected": "K♣ 2♠ 8♥ J♦ 10♣", "cards": ["K♠", "K♠", "K♠", "K♠", "K♠"], "exact": false, "matched": 0, "missing": 5, "extra": 5}
+{"suite": "photos-672", "fixture": "photo09", "expected": "4♠ 4♥ 9♣ 9♦ A♣", "cards": ["10♠", "4♠", "4♥", "6♥", "9♦"], "exact": false, "matched": 3, "missing": 2, "extra": 2}
+{"suite": "photos-672", "fixture": "photo10", "expected": "J♥ 8♠ 3♣ A♥ 6♦", "cards": ["J♠", "8♠", "3♠", "A♥", "6♦"], "exact": false, "matched": 3, "missing": 2, "extra": 2}
+{"suite": "photos-affinity", "fixture": "photo01", "expected": "2♥ 6♣ J♦ 9♠ A♥", "cards": ["2♥", "2♥", "4♠", "4♠", "4♠"], "exact": false, "matched": 1, "missing": 4, "extra": 4}
+{"suite": "photos-affinity", "fixture": "photo02", "expected": "A♠ K♠ Q♠ J♠ 9♥", "cards": ["A♠", "A♥", "K♣", "K♠", "Q♠"], "exact": false, "matched": 3, "missing": 2, "extra": 2}
+{"suite": "photos-affinity", "fixture": "photo03", "expected": "7♣ 7♠ Q♥ 4♦ 2♣", "cards": ["7♠", "7♠", "7♠", "4♥", "4♦"], "exact": false, "matched": 2, "missing": 3, "extra": 3}
+{"suite": "photos-affinity", "fixture": "photo04", "expected": "3♦ 4♣ 5♥ 6♠ 7♦", "cards": ["3♥", "4♠", "3♥", "4♠", "7♦"], "exact": false, "matched": 1, "missing": 4, "extra": 4}
+{"suite": "photos-affinity", "fixture": "photo05", "expected": "10♠ 3♥ K♦ 8♣ 6♥", "cards": ["10♠", "3♥", "K♠", "Q♠", "A♠"], "exact": false, "matched": 2, "missing": 3, "extra": 3}
+{"suite": "photos-affinity", "fixture": "photo06", "expected": "Q♥ Q♦ Q♣ 5♠ 5♦", "cards": ["10♥", "9♥", "7♥", "5♦", "5♦"], "exact": false, "matched": 1, "missing": 4, "extra": 4}
+{"suite": "photos-affinity", "fixture": "photo07", "expected": "A♦ 9♦ 7♦ 4♦ 2♦", "cards": ["A♠", "9♦", "7♦", "4♦", "2♦"], "exact": false, "matched": 4, "missing": 1, "extra": 1}
+{"suite": "photos-affinity", "fixture": "photo08", "expected": "K♣ 2♠ 8♥ J♦ 10♣", "cards": ["10♠", "Q♠", "K♠", "A♠", "7♠"], "exact": false, "matched": 0, "missing": 5, "extra": 5}
+{"suite": "photos-affinity", "fixture": "photo09", "expected": "4♠ 4♥ 9♣ 9♦ A♣", "cards": ["4♠", "4♥", "4♦", "4♥", "9♣"], "exact": false, "matched": 3, "missing": 2, "extra": 2}
+{"suite": "photos-affinity", "fixture": "photo10", "expected": "J♥ 8♠ 3♣ A♥ 6♦", "cards": ["10♠", "Q♠", "K♠", "7♠", "9♠"], "exact": false, "matched": 0, "missing": 5, "extra": 5}

@@ -3,6 +3,7 @@
 import json
 
 from photo_hands import HANDS, photo_input
+from hand_score import normalize_line, score
 
 PROMPTS = {
     "describe": "Describe the image in detail. Is it a valid poker hand?",
@@ -63,6 +64,16 @@ def compare_descriptions(url, fixtures, request_image, corner_code, mode="descri
                     corner_code(line.strip()) for line in lines
                 ] == hand.split()
                 scores["lines"] = len(lines)
+                scores.update(
+                    score(
+                        [
+                            normalize_line(line, corner_code)
+                            for line in lines
+                            if line.strip()
+                        ],
+                        hand,
+                    )
+                )
             print(
                 json.dumps(
                     dict(

@@ -5,6 +5,7 @@ import struct
 import subprocess
 
 from hand_prompts import PROMPTS
+from hand_score import score
 
 
 HANDS = [
@@ -68,6 +69,7 @@ def compare_photos(url, fixtures, request_image, temperature, width):
                     expected=expected,
                     answer=answer,
                     correct=answer == expected,
+                    **score(answer.split(), expected),
                     correct_slots=sum(
                         a == b for a, b in zip(answer.split(), expected.split())
                     ),
