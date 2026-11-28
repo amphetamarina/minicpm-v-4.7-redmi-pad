@@ -29,3 +29,25 @@ For the short prefetch screen, pass `--review-prefetch` as the fourth argument t
 Each graph ran in six fresh resident processes with one discarded warmup. Each round reversed the preceding order. The baseline median was 6.121 s end to end and 3.885 s in vision. Native GELU took 5.916 s and 3.616 s. Its median **paired** saving was 271 ms in vision and 230 ms end to end, and it beat the control in all six end-to-end pairs. This supports the proposed 250–320 ms vision saving on the rocket. Q/K/V fusion took 6.104 s and 3.855 s, with median paired savings of 27 ms in vision and 12 ms end to end. It won four end-to-end pairs and lost two. The reduced packing work had little effect on complete latency. [All 18 foreground timings](../results/redmi-cache/followup/paired) · [Paired comparisons](../results/redmi-cache/followup/paired-vs-base.tsv)
 
 The first six exploratory requests before the display crossover had unrecorded display state and a large spread in latency. They are archived separately and excluded from these comparisons. [Initial observations](../results/redmi-cache/initial-unmonitored)
+
+## Reproduce the graph checks
+
+Follow the experiment 014 source and SDK setup. Compile the three graph tools on the host with the NDK. Push them to the tablet, then convert the installed visual graph there. The GELU graph reuses the original weight sidecar. The Q/K/V converter creates its own sidecar. Use a new basename for each conversion.
+
+```sh
+tools=experiments/mnn/redmi/cache
+for tool in fuse-gelu fuse-qkv check-qkv; do
+    "$ndkbin/clang++" --target=aarch64-linux-android28 -std=c++17 -O2 \
+        -I"$src/schema/current" -I"$src/3rd_party/flatbuffers/include" \
+        "$tools/$tool.cpp" -o "$work/$tool"
+    adb push "$work/$tool" "$device/"
+done
+adb shell 'cd /data/local/tmp/poker-mnn/model && export LD_LIBRARY_PATH=../lib &&
+    ../fuse-gelu visual.mnn visual-gelu.mnn &&
+    ln -s visual.mnn.weight visual-gelu.mnn.weight &&
+    ../fuse-qkv visual.mnn visual-qkv.mnn &&
+    ../check-qkv visual.mnn visual-qkv.mnn'
+bash "$tools/run.sh" "$model" "$scenes" results/redmi-cache/fusion-variants.json "$work/graph-gates"
+```
+
+Build `profile/embedding.cpp` with the Android include and link flags used for `vision-ops.cpp` in experiment 015. Run it once per graph on the same image and pull the resulting tensors. Pass them in baseline-first order to `profile/compare-embeddings.py`. To reproduce the packing trace, apply `profile/packing-diagnostic.patch` to the Phase 2 source, rebuild libMNN, and run vision-ops on each graph with `REDMI_PACK_LOG=1`. Capture stderr and stdout separately. The packing report reads gzip-compressed stderr. The attention report reads gzip-compressed operator timings from stdout. Use the regular runtime for all latency decisions.
