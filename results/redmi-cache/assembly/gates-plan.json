@@ -1,0 +1,624 @@
+{
+  "variants": [
+    {
+      "size": 448,
+      "slices": 9,
+      "grammar": true,
+      "natural_grammar": true,
+      "workers": 8,
+      "affinity": "",
+      "power": "high",
+      "libs": "asm-lib",
+      "config": {
+        "little_core_rate": 100
+      },
+      "env": {
+        "REDMI_PIN": 1,
+        "REDMI_SPLIT": 1,
+        "REDMI_TILE_GRAIN": 1,
+        "REDMI_ASM_MODE": 0
+      },
+      "name": "asmStock"
+    },
+    {
+      "size": 448,
+      "slices": 9,
+      "grammar": true,
+      "natural_grammar": true,
+      "workers": 8,
+      "affinity": "",
+      "power": "high",
+      "libs": "asm-lib",
+      "config": {
+        "little_core_rate": 100
+      },
+      "env": {
+        "REDMI_PIN": 1,
+        "REDMI_SPLIT": 1,
+        "REDMI_TILE_GRAIN": 1,
+        "REDMI_ASM_MODE": 1
+      },
+      "name": "bigOnly"
+    },
+    {
+      "size": 448,
+      "slices": 9,
+      "grammar": true,
+      "natural_grammar": true,
+      "workers": 8,
+      "affinity": "",
+      "power": "high",
+      "libs": "asm-lib",
+      "config": {
+        "little_core_rate": 100
+      },
+      "env": {
+        "REDMI_PIN": 1,
+        "REDMI_SPLIT": 1,
+        "REDMI_TILE_GRAIN": 1,
+        "REDMI_ASM_MODE": 2
+      },
+      "name": "dual"
+    }
+  ],
+  "blocks": [
+    {
+      "variant": "bigOnly",
+      "series": "captions",
+      "items": [
+        [
+          "astronaut",
+          "scene"
+        ],
+        [
+          "basketball",
+          "scene"
+        ],
+        [
+          "box",
+          "scene"
+        ],
+        [
+          "camera",
+          "scene"
+        ],
+        [
+          "cat",
+          "scene"
+        ],
+        [
+          "coffee",
+          "scene"
+        ],
+        [
+          "coins",
+          "scene"
+        ],
+        [
+          "football",
+          "scene"
+        ],
+        [
+          "fruit",
+          "scene"
+        ],
+        [
+          "galaxies",
+          "scene"
+        ],
+        [
+          "hopper",
+          "scene"
+        ],
+        [
+          "moon",
+          "scene"
+        ],
+        [
+          "motorcycle",
+          "scene"
+        ],
+        [
+          "page",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "sign",
+          "scene"
+        ],
+        [
+          "street-dark",
+          "scene"
+        ],
+        [
+          "street",
+          "scene"
+        ]
+      ]
+    },
+    {
+      "variant": "bigOnly",
+      "series": "quality",
+      "items": [
+        [
+          "photo01",
+          "packed"
+        ],
+        [
+          "photo02",
+          "packed"
+        ],
+        [
+          "photo03",
+          "packed"
+        ],
+        [
+          "photo04",
+          "packed"
+        ],
+        [
+          "photo05",
+          "packed"
+        ],
+        [
+          "photo06",
+          "packed"
+        ],
+        [
+          "photo07",
+          "packed"
+        ],
+        [
+          "photo08",
+          "packed"
+        ],
+        [
+          "photo09",
+          "packed"
+        ],
+        [
+          "photo10",
+          "packed"
+        ],
+        [
+          "fan",
+          "auto"
+        ],
+        [
+          "oblique",
+          "auto"
+        ],
+        [
+          "overhead",
+          "auto"
+        ],
+        [
+          "portrait",
+          "auto"
+        ]
+      ]
+    },
+    {
+      "variant": "bigOnly",
+      "series": "sustained",
+      "items": [
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ]
+      ]
+    },
+    {
+      "variant": "dual",
+      "series": "captions",
+      "items": [
+        [
+          "astronaut",
+          "scene"
+        ],
+        [
+          "basketball",
+          "scene"
+        ],
+        [
+          "box",
+          "scene"
+        ],
+        [
+          "camera",
+          "scene"
+        ],
+        [
+          "cat",
+          "scene"
+        ],
+        [
+          "coffee",
+          "scene"
+        ],
+        [
+          "coins",
+          "scene"
+        ],
+        [
+          "football",
+          "scene"
+        ],
+        [
+          "fruit",
+          "scene"
+        ],
+        [
+          "galaxies",
+          "scene"
+        ],
+        [
+          "hopper",
+          "scene"
+        ],
+        [
+          "moon",
+          "scene"
+        ],
+        [
+          "motorcycle",
+          "scene"
+        ],
+        [
+          "page",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "sign",
+          "scene"
+        ],
+        [
+          "street-dark",
+          "scene"
+        ],
+        [
+          "street",
+          "scene"
+        ]
+      ]
+    },
+    {
+      "variant": "dual",
+      "series": "quality",
+      "items": [
+        [
+          "photo01",
+          "packed"
+        ],
+        [
+          "photo02",
+          "packed"
+        ],
+        [
+          "photo03",
+          "packed"
+        ],
+        [
+          "photo04",
+          "packed"
+        ],
+        [
+          "photo05",
+          "packed"
+        ],
+        [
+          "photo06",
+          "packed"
+        ],
+        [
+          "photo07",
+          "packed"
+        ],
+        [
+          "photo08",
+          "packed"
+        ],
+        [
+          "photo09",
+          "packed"
+        ],
+        [
+          "photo10",
+          "packed"
+        ],
+        [
+          "fan",
+          "auto"
+        ],
+        [
+          "oblique",
+          "auto"
+        ],
+        [
+          "overhead",
+          "auto"
+        ],
+        [
+          "portrait",
+          "auto"
+        ]
+      ]
+    },
+    {
+      "variant": "dual",
+      "series": "sustained",
+      "items": [
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ]
+      ]
+    },
+    {
+      "variant": "asmStock",
+      "series": "captions",
+      "items": [
+        [
+          "astronaut",
+          "scene"
+        ],
+        [
+          "basketball",
+          "scene"
+        ],
+        [
+          "box",
+          "scene"
+        ],
+        [
+          "camera",
+          "scene"
+        ],
+        [
+          "cat",
+          "scene"
+        ],
+        [
+          "coffee",
+          "scene"
+        ],
+        [
+          "coins",
+          "scene"
+        ],
+        [
+          "football",
+          "scene"
+        ],
+        [
+          "fruit",
+          "scene"
+        ],
+        [
+          "galaxies",
+          "scene"
+        ],
+        [
+          "hopper",
+          "scene"
+        ],
+        [
+          "moon",
+          "scene"
+        ],
+        [
+          "motorcycle",
+          "scene"
+        ],
+        [
+          "page",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "sign",
+          "scene"
+        ],
+        [
+          "street-dark",
+          "scene"
+        ],
+        [
+          "street",
+          "scene"
+        ]
+      ]
+    },
+    {
+      "variant": "asmStock",
+      "series": "quality",
+      "items": [
+        [
+          "photo01",
+          "packed"
+        ],
+        [
+          "photo02",
+          "packed"
+        ],
+        [
+          "photo03",
+          "packed"
+        ],
+        [
+          "photo04",
+          "packed"
+        ],
+        [
+          "photo05",
+          "packed"
+        ],
+        [
+          "photo06",
+          "packed"
+        ],
+        [
+          "photo07",
+          "packed"
+        ],
+        [
+          "photo08",
+          "packed"
+        ],
+        [
+          "photo09",
+          "packed"
+        ],
+        [
+          "photo10",
+          "packed"
+        ],
+        [
+          "fan",
+          "auto"
+        ],
+        [
+          "oblique",
+          "auto"
+        ],
+        [
+          "overhead",
+          "auto"
+        ],
+        [
+          "portrait",
+          "auto"
+        ]
+      ]
+    },
+    {
+      "variant": "asmStock",
+      "series": "sustained",
+      "items": [
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ]
+      ]
+    }
+  ]
+}
