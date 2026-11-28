@@ -86,7 +86,7 @@ def measure(url, name, expected, row, ocr):
     )
 
 
-def request_image(url, image, prompt, count=0):
+def request_image(url, image, prompt, count=0, *, options=None, details=False):
     parts = [
         {
             "type": "image_url",
@@ -107,6 +107,8 @@ def request_image(url, image, prompt, count=0):
         body["grammar"] = (
             f'root ::= card (" " card){{{count - 1}}}\ncard ::= ("10" | [2-9AJQK]) [♠♥♦♣]\n'
         )
+    if options:
+        body.update(options)
     request = Request(
         url + "/v1/chat/completions",
         json.dumps(body).encode(),
@@ -116,6 +118,8 @@ def request_image(url, image, prompt, count=0):
     with urlopen(request, timeout=180) as reply:
         response = json.load(reply)
     elapsed = time.monotonic() - start
+    if details:
+        return response, elapsed
     text = response["choices"][0]["message"]["content"].strip()
     return text, elapsed, response.get("timings")
 
@@ -137,6 +141,7 @@ def main():
             "selective",
             "hand-prompts",
             "hand-holdout",
+            "decoding",
         ],
         default="all",
         nargs="?",
@@ -170,6 +175,11 @@ def main():
         parser.error("--q8 applies to MiniCPM-V")
     decoder = "decoder-q8.gguf" if args.q8 else "model.gguf"
 
+    if args.suite == "decoding":
+        if args.ocr or args.q8 or args.fourfold:
+            parser.error("decoding compares the thinking-capable Q4 model with the 336-pixel projector")
+        decoder = "thinking.gguf"
+
     if args.ocr and args.suite != "corners":
         parser.error("--ocr requires the corners suite")
     directory = DEVICE + ("-ocr" if args.ocr else "")
@@ -185,6 +195,8 @@ def main():
                 f"--mmproj ../{projector} --host 127.0.0.1 --port 19284 "
                 "-ngl 0 --no-mmproj-offload -t 6 -tb 6 -np 1 -c 1024 --no-warmup"
             )
+            if args.suite == "decoding":
+                command += " --reasoning auto --reasoning-budget 64 --reasoning-format deepseek"
             proc = subprocess.Popen(
                 ["adb", "shell", command], stdout=log, stderr=subprocess.STDOUT
             )
@@ -202,6 +214,11 @@ def main():
                     time.sleep(1)
                 else:
                     raise RuntimeError("Timed out waiting for this run’s model")
+                if args.suite == "decoding":
+                    from decoding import compare_decoding
+
+                    compare_decoding(url, ROOT / "fixtures", ROWS, request_image)
+                    return
                 if args.suite in ("hand-prompts", "hand-holdout"):
                     from hand_prompts import compare, HOLDOUT
 

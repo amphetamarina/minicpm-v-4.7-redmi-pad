@@ -45,6 +45,13 @@ vision)
     set_image_size 224 vision-4x-224.gguf
     exit 0
     ;;
+thinking)
+    adb shell "test -f $device/vision-336.gguf"
+    fetch thinking.gguf "$hf/thinking/MiniCPM-V-4_7-1B-Q4_K_M-thinking.gguf" 661dbcb39adff689c967460cda453e06f66554d87c7684673b937034ec6e9051
+    adb push "$cache/thinking.gguf" "$device/thinking.tmp"
+    adb shell "mv $device/thinking.tmp $device/thinking.gguf"
+    exit 0
+    ;;
 q8)
     adb shell "test -f $device/vision-336.gguf"
     fetch decoder-q8.gguf "$hf/MiniCPM-V-4_7-1B-Q8_0.gguf" 32322779352e9c6e7b9748ecbf62c9b8a6570bb8630fa4dddb9d0394528ea7fa
@@ -60,7 +67,7 @@ ocr)
     projector_sha=ceed82261b3b1380c3165f8b37c10117a50093be1362cbfeeb692fa036444682
     device=$device-ocr
     ;;
-*) echo 'Usage: ./prepare.sh [vision|q8|ocr|4x-224]' >&2; exit 2 ;;
+*) echo 'Usage: ./prepare.sh [vision|q8|ocr|4x-224|thinking]' >&2; exit 2 ;;
 esac
 adb get-state >/dev/null
 fetch runtime.tar.gz https://github.com/ggml-org/llama.cpp/releases/download/b12818/llama-b12818-bin-android-arm64.tar.gz e43759f5180b4c1e61a92799e9963ef2a81f0e10a2cfbf3d9d758a0e7adbfbde
