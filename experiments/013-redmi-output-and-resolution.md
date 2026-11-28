@@ -11,7 +11,7 @@
 
 The host detector returned five corners for the overhead, oblique and portrait photos and zero for the overlapping fan. The fan took the whole-photo route and all five cards were correct. Model inference ran on the tablet. This test measures fixture-to-answer time over USB. [Raw answers, routes and individual timings](../results/redmi-policy/followup/005-natural-quality.jsonl)
 
-With the general caption prompt, a one-view 448 cap reduced the Hopper portrait from 18.11 s to 7.12 s. Vision time fell from 13.18 s to 4.34 s and prompt length fell from 217 to 92 tokens. Both answers identified the uniform and flag. Across the initial 16 images, both policies recognized 14 main subjects and each produced six captions with a material unsupported or incorrect detail. [Native captions](../results/redmi-policy/runs/002-native-captions.jsonl) · [One-view captions](../results/redmi-policy/runs/004-cap448-captions.jsonl)
+With the general caption prompt, a one-view 448 cap reduced the Hopper portrait from 18.11 s to 7.12 s. Vision time fell from 13.18 s to 4.34 s and prompt length fell from 217 to 92 tokens. Both answers identified the uniform and flag. Across the initial 16 images, both policies recognized 14 main subjects and each produced five captions with a material unsupported or incorrect detail. [Native captions](../results/redmi-policy/runs/002-native-captions.jsonl) · [One-view captions](../results/redmi-policy/runs/004-cap448-captions.jsonl)
 
 ## What changed during the experiment
 
@@ -26,6 +26,22 @@ All runs keep the published eight-bit vision and four-bit language weights, MNN 
 The marked suite compares the full photo, the five marked corners in one wide row and, at 336 and 392, five corners in a square grid with a blank sixth cell. The four angle fixtures use detected corners only. If the detector returns five quadrilaterals the benchmark packs their indices into one image. Any other count routes to the original whole photograph. Its timer includes rotation correction, cropping or fallback, PNG transfer, Android inference and receiving the answer. A separate whole-photo control uses the same angle fixture. One group of five recognized cards must match the five expected identities, including multiplicity, in any order. The standard scorer removes only known list markup. The stricter literal spelling measure is also present in each raw row under `parsed`.
 
 The general caption check uses [visible facts for each image](mnn/redmi/scene-rubric.md). Timing starts before host preparation. Each process has one excluded warmup. Reversed comparison blocks give at least six measurements of the repeated case. Ten consecutive requests per sustained block measure peak process RSS, CPU cluster frequencies, Android thermal status and battery temperature after each response. Frequency readings are instantaneous and the battery temperature is a different sensor from CPU die temperature.
+
+## Repeated resolution tests
+
+All 44 process blocks in the first sweep completed, with 444 measured requests after discarded warmups. Each setting had ten consecutive requests on the same rocket. A separate first pass used 16 different scenes. The photo and crop timings above come from the hand suites and have their own variability.
+
+| Image policy | Rocket vision median | Rocket end-to-end median | Max of ten | Main subjects on initial 16 | Captions with a material error |
+|---|---:|---:|---:|---:|---:|
+| Native 448, up to nine views | 3.83 s | 6.06 s | 6.51 s | 14 | 5 |
+| 448, one view | 3.84 s | 6.09 s | 6.17 s | 14 | 5 |
+| 392, one view | 2.81 s | 4.84 s | 4.87 s | 13 | 5 |
+| 364, one view | 1.99 s | 3.56 s | 3.59 s | 12 | 9 |
+| 336, one view | 1.72 s | 3.30 s | 3.35 s | 13 | 9 |
+
+The rocket already took one view at native 448, so a view cap barely changed its time. The Hopper portrait did cross the slicing threshold. At 392, the model renamed the boxes as framed artwork. At 364, it lost the lunar surface and added a second motorcycle. These errors make 392 a speed–detail trade-off and rule out treating a single fast rocket caption as general quality parity. Android reported thermal status zero throughout the sustained blocks. Core frequencies were sampled after each response and the temperature series measures the battery.
+
+In the strict-grammar controls, the 3-by-2 square improved neither exact-hand count nor speed over the row. At 392 it scored 6/10 in 5.72 s against the row's 7/10 in 5.75 s. At 336 the grid scored 3/10 in 3.56 s against 4/10 in 3.56 s. Both layouts used the same five previously marked corners. [Raw responses, timings and thermal observations](../results/redmi-policy/runs) · [Caption judgments keyed to the response text](../results/redmi-policy/caption-audit.tsv)
 
 ## Reproduce
 

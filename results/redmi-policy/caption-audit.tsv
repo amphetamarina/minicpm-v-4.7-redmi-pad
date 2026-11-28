@@ -14,5 +14,45 @@ moon	b9423b1e192c8f07	1	1	Identifies craters but describes a moon in a landscape
 motorcycle	c7c43b483d06beeb	1	0	Red motorcycle, garage and shelves; the tank shows the brand.
 page	6873ea8cb4740136	1	1	The text mentions a histogram; there is no plotted histogram in the frame.
 rocket	9a135f383fb7801f	1	0	Rocket, tower structures and twilight lights match.
-sign	09585f963126e3e4	0	1	Misses the photographed printed text and invents a situation involving students.
+sign	09585f963126e3e4	0	0	Paraphrases the technical and student themes; never identifies the photographed page.
 hopper	2a8bd164e73136dd	1	0	Military portrait, cap and flag match the native control.
+astronaut	6d930a70bb61f69b	1	0	Suit, shuttle, flag and helmet match.
+basketball	1b0a2b21975ae62e	0	1	Invents a target game and misses the ball.
+box	babe0360e62cae55	0	1	Calls the packages framed artworks on a stone ledge.
+camera	936e7688a16bf1c4	0	1	Identifies a measuring instrument instead of the camera.
+cat	f0548a2c4976854f	1	0	Tabby and eye color visible.
+coins	13a164a06fc6ad03	1	0	Coins, arrangement and dark background match.
+football	5d62e3253010bc29	1	0	Matches the kit, ball and pitch.
+fruit	1a1307e2f38ef6e8	1	0	Cut orange and other produce match.
+galaxies	87057d35c3fcf19a	1	0	Galaxies and stars on dark background.
+hopper	4fb3f3f1fcc94097	1	0	Uniform, flag, ribbons and blue background.
+moon	304611445a3ee44c	1	0	Recognizes the cratered surface.
+motorcycle	206c305f6187ac4a	1	1	Recognizes the motorcycle and shelves but asserts it is custom.
+page	4d5e4cac50775782	1	1	The text mentions histograms; no plotted histogram is visible.
+rocket	7b7bb2a975ff5e07	1	0	Recognizes the rocket, pad and illuminated towers.
+sign	35e59d930963d024	1	0	Identifies printed text about technical challenges and students; the page discusses course projects.
+astronaut	04db68d3ff5c76fa	1	1	The astronaut is correct. One dark helmet is visible; multiple glowing helmets are unsupported.
+camera	bd81fe4621f63879	1	1	Identifies a camera but invents a second man and a window.
+cat	cececaa061559efe	1	0	Tabby and eyes match; background is out of focus.
+coffee	b62ad6bc48f36bc8	1	0	Cup, spoon, saucer and wooden table match.
+coins	941ca46d86c1615a	1	0	Coins arranged in rows match.
+football	464efee698223221	0	1	One player kicks one ball; the caption describes two sprinters and several balls.
+fruit	e3b619e6a9a868b6	1	1	Citrus assortment matches; colorful fabrics are unsupported.
+galaxies	b2ddcd6e83a83478	1	0	Galaxies and stars match.
+hopper	4cbb5bdb4701140f	1	1	Correct portrait; the officer wears a peaked cap, not a beret.
+moon	1b4d2959b82f061a	0	1	Misses the cratered surface and invents a misty floating object.
+motorcycle	4980091c580fbee5	1	1	Identifies the vehicle but counts two; only one motorcycle is visible.
+page	c109f60b99744afc	1	0	Correctly identifies the image as text describing region segmentation and histogram extremes.
+rocket	d4d509bf92461e87	1	0	The rocket, towers and low light match. The final word is unclear.
+basketball	553d44a65f17cb5b	0	1	Invents a mirrored room and bottles; misses the ball.
+box	5b6bd50879a282c4	1	1	Packages are visible, but the grouped objects are also described as artwork.
+cat	a8fccf50e60abc2c	1	0	Tabby cat, whiskers and bright eyes are visible.
+coffee	d1f28843117f4c5b	1	0	Cup, saucer, spoon and wooden table match.
+coins	0180f73eaad7d29f	1	1	Correctly identifies coins, but their claimed ancient provenance cannot be established from the image.
+fruit	d849db78e5be9b94	1	1	Recognizes the assortment but the claimed blue surface is unsupported.
+galaxies	304622d6a8f03454	1	0	Identifies the deep-sky field and luminous background objects.
+hopper	a084b954102340cf	1	0	Matches the formal portrait, glasses, cap and flag.
+motorcycle	32fd6703628bd5ce	1	1	The motorcycle is correct; the RVs and yellow floor are invented.
+page	3588017dc5093551	1	0	Recognizes the printed excerpt, without reading the subject.
+rocket	c1015263bb3b649d	1	0	Matches the rocket, metal towers and artificial lights.
+sign	9269a3587fd8d9db	1	0	Recognizes the text about course exercises and student projects.

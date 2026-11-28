@@ -19,7 +19,7 @@ Ask about the main subject and its surroundings in one short sentence. Record tw
 | motorcycle | A motorcycle in a cluttered indoor scene. |
 | page | A close-up of printed text. |
 | rocket | A rocket on a launch pad with support structures against the sky. |
-| sign | Printed lines of text viewed at an angle. |
+| sign | Printed lines viewed at an angle, discussing technical challenges and student projects with images. |
 | street | Residential street, pedestrian on the left, cars and traffic lights. |
 | street-dark | The same street after reducing each RGB channel to 22%. |
 
