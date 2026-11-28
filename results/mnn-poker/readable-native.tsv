@@ -1,0 +1,61 @@
+run	mode	fixture	reported_cards	sha256
+llama.cpp	whole	photo01	2♥ 2♥ 3♠ ? 9♠ 2♥ 2♥	7cba3e0aef204edaf08b4c873dde6474d5e527a3c5bfae8a920d904b7b16976e
+llama.cpp	whole	photo02	A♠ K♣ Q♠ J♠ Q♣ Q♠ 9♥ 6♥	ffe657bc20a48782501b5740e9f5801e97efe5523c1002498fd583e29ce5dd85
+llama.cpp	whole	photo03	7♠ 7♠ 4♥ 4♦ 4♠	9c768ca5a4664880be00ad265eb4e83b2804cfefdba8e8e04bf0ce3f9f625398
+llama.cpp	whole	photo04	3♥ 4♠ 4♠ 5♥ 4♥ 9♥ 7♦	c9a7fd19d5af2e71b9ebfcf8ec13c471ae9dfc3349cc59f6f4f28644418b4cbc
+llama.cpp	whole	photo05	? ? ? K♣ Q♣ 8♠ 6♠ 9♠	4fdd5c01b0586e4698493999bb871d1ab3943403f198b927b0666d49b3b6d0df
+llama.cpp	whole	photo06	? 10♥ 8♥ 5♠ 3♠ 5♦	a0f9ff0e098683931ddfa761d332764723a9fefa6dc8726b26a6f42369061d7b
+llama.cpp	whole	photo07	A♦ 9♦ 7♦ 4♦ 2♦	d7df690b9a0a0a64c49dbcd78bf3cb0c94115b535ecb69142a5e39d2b451d990
+llama.cpp	whole	photo08	K♠ 2♠ A♠ ? ? J♠ 4♠	f6608ec8198fdb04f5a8e9352ce0b61367d51b37a261f2e2fdfd9471ce972097
+llama.cpp	whole	photo09	4♠ 4♥ 9♣ 9♦ A♠	ca288833f1bd893ee00e7cedfc5955a5f441bf207cfd0a6ae4a8450434416be4
+llama.cpp	whole	photo10	K♥ 8♠ 3♠ 2♣ A♠ 6♦	aa1e59e876518dc4e4d9b91b0a54ba571df6b8dc79c8ff3dbbac1ddc59000e38
+llama.cpp	packed	photo01	2♥ 6♣ J♦ 9♠ A♥	3855c4f6e62d1bf4601adfad6dcad2002ee3160bec983fb228cd77e737539177
+llama.cpp	packed	photo02	A♠ K♠ Q♠ J♠ 9♥	a017317de11c3eb98a3d36cbf773d666b72315bda859c2f09c24b266eafa27c5
+llama.cpp	packed	photo03	7♠ 7♠ Q♥ 4♦ 2♠	e40ef320a3830fd78307e4764d411cc57f76ff6c3e8c84384efa2931407cc2d6
+llama.cpp	packed	photo04	3♦ 4♣ 5♥ 6♠ 7♦	1a516c28fdf80cf6d4d7f7f857116de42b674dd8fb4cc92b0b9b710674a7186e
+llama.cpp	packed	photo05	10♠ 3♥ K♦ 8♣ 6♥	aa54c569f1ac6b941ffbed91d694dcee192393b70b43cc7f86e99024bc77be9d
+llama.cpp	packed	photo06	Q♥ Q♦ Q♣ 5♠ 5♦	8c3cd112e985aa5b21b87b26ecc779fa40872bb90b1c2be9c7ade1582ab2b1ea
+llama.cpp	packed	photo07	A♦ 9♦ 7♦ 4♦ 2♦	258579cc390c918902fc8618b634c1bc2f7bf8235b293878ce6723a300efb21f
+llama.cpp	packed	photo08	K♠ 2♠ 8♥ J♦ 10♠	48b3b43b6cc0429daaef8719141a4834e64e733d5b47ac88af0b80c5b5ceb9ae
+llama.cpp	packed	photo09	4♠ 4♥ 9♦ A♠	cacef372c370d185f8862f91b4020469435140f35291f4a5429e029097201488
+llama.cpp	packed	photo10	J♥ 8♠ 3♠ A♥ 6♦	c86cafb839313cc414a3aff27ad9496b46a9658ebf388b6f46ce1633d1fc1543
+w8-native	whole	photo01	2♥ 6♣ J♦ 9♠ A♥	5090e6f7d8a13da65fb408c3243e8a9af8ab3ca7e4874a19c32387c9dcba4456
+w8-native	whole	photo02	A♠ K♠ Q♠ J♠ 9♥ 6♥	2b87dbddc0b7313ec549cc646cd305933ba0e6d055fd87e7bc19b769ee65c41c
+w8-native	whole	photo03	7♣ 7♠ Q♥ 4♦ 2♣	2e4068c05570bdac2604e21ab6816600e97838036671876e0c9e14ba92fd21b0
+w8-native	whole	photo04	3♦ 4♣ 5♥ 6♠ 7♦	9c32a516023bf62693c6917fa105be029b37c163368332e213cfbe3835b75396
+w8-native	whole	photo05	10♠ 3♥ K♦ 8♣ 6♥	a37a8873b957dd0b360f3f7a304c7bcd172e0b45548139390fa9933036de942f
+w8-native	whole	photo06	Q♦ Q♣ 5♠ 5♦	5e9164940ab21489edebf914df72390d1ade2bcb92a0fc66ed30dd0e779f1052
+w8-native	whole	photo07	A♦ 9♦ 7♦ 4♦ 2♦	0388666de64685dcdabd21cade2fee1c90ade052ad42152e31e7e9e24faf5ff8
+w8-native	whole	photo08	K♠ 2♠ 8♥ J♦ 10♣	59647ffa1f2bc3e28a64026bc75040e92c11f4f146f082dee1a17a9e0813a24e
+w8-native	whole	photo09	4♠ 4♥ 9♣ 9♦ A♣	502c791b19621042413a6156011091af05ab930b26104800ca523285c284edd1
+w8-native	whole	photo10	J♥ 8♠ 3♣ A♥ 6♦	427dd173a9ec4c7e03d7abb56058cc3623fe5350a71710e121d0ca0babe114ab
+w8-native	packed	photo01	2♥ 6♣ J♦ 9♠ A♥	7ca3877d976b7eb84353e6913c9b66b47a184a3ef449894df74974fb8ecd8e35
+w8-native	packed	photo02	A♠ K♠ Q♠ J♠ 9♥	030a90416e2151dc5b45699e6d7b243158835bb5aaaf8960fda2a759862fb026
+w8-native	packed	photo03	7♣ 7♠ Q♥ 4♦ 2♣	9d96e030e795d739327be138f37e50a8ee5748a0754313cfabb8532e00c7dfef
+w8-native	packed	photo04	3♦ 4♣ 5♥ 6♠ 7♦	f7b4486119d6221f9c9ed5942f9ef7b730ab0b2bb4af57e7cb527f29e43a575d
+w8-native	packed	photo05	10♠ 3♥ K♦ 8♣ 6♥	aa54c569f1ac6b941ffbed91d694dcee192393b70b43cc7f86e99024bc77be9d
+w8-native	packed	photo06	Q♥ Q♦ Q♣ 5♠ 5♦	4dfe273037d24ebcdc1b9bc77e8f4ef7028607f72bde37ddfc51b628cb642f6c
+w8-native	packed	photo07	A♦ 9♦ 7♦ 4♦ 2♦	69b9f0aa532e81a2b20686972ad8e452dab973cca5d63277dba75bb8559a9cc8
+w8-native	packed	photo08	K♣ 2♠ 8♥ J♦ 10♣	42e0dd924ab606fd6e73caf71fa042a558656465aa028f36bb053c0aca6d8ce5
+w8-native	packed	photo09	4♠ 4♥ 9♣ 9♦ A♣	8aa48ca9475c09b6991dfebcefe40d9be3f444928ca3ade8097d3ffdcae6e298
+w8-native	packed	photo10	J♥ 8♠ 3♣ A♥ 6♦	6064ba4e0798fc65adf365c8770a6b17997308b134c267d81bcb0ad18fa02307
+w8-native	split	photo01	2♥ 6♣ J♦ 9♠ A♥	7cb57ca59ca7a4567bb2a4d847709349ce3664481f8fd45f4e15d4a6a983d2a2
+w8-native	split	photo02	A♠ K♠ Q♠ J♠ 9♥	61533cbad399266d8e44899a5c79ad3fc4c66bce93bcedd3ad9dcddb4a961626
+w8-native	split	photo03	7♣ 7♠ Q♥ 4♦ 2♣	70d6e43fb82a09915a14c5e9a38bf910f042a04ea4a8f4bcbfc7969d7cb42910
+w8-native	split	photo04	3♦ 4♣ 5♥ 6♠ 7♦	1af08381fef67580456b8275da99166a82387256530942c6c963870ec6fa5d23
+w8-native	split	photo05	10♠ 3♥ K♦ 8♣ 6♥	393d56170215bef8037405bb099ff651fc91321e2d9d794ee8ef41b60efbb2ff
+w8-native	split	photo06	Q♥ Q♦ Q♣ 5♠ 5♦	d892fef8085dad2bf5796699101bdbaf6aec4dc55504a6a8543eb0acb0fdfe89
+w8-native	split	photo07	A♦ 9♦ 7♦ 4♦ 2♦	a907b4853cefbf17891be733b57ebf5e66d9a72c3b228ac783a337f03feeef59
+w8-native	split	photo08	K♣ 2♠ 8♥ J♦ 10♣	5bb20a6cc00c04d2ecf062babcbed75295680c5ec8df6bc5eb9562c1338cc63d
+w8-native	split	photo09	4♠ 4♥ 9♣ 9♦ A♣	04a1d5f5864b41b319bc46a542793186286433f93b83f0c9085b9157d0b0bbb6
+w8-native	split	photo10	J♥ 8♠ 3♣ A♥ 6♦	c801c5ddef08cae6aad5bb650f8b40fbf159abe5d4dbb4da7e17f67fdc80e043
+w8-native-eight-equal	packed	photo01	2♥ 6♣ J♦ 9♠ A♥	7ca3877d976b7eb84353e6913c9b66b47a184a3ef449894df74974fb8ecd8e35
+w8-native-eight-equal	packed	photo02	A♠ K♠ Q♠ J♠ 9♥	030a90416e2151dc5b45699e6d7b243158835bb5aaaf8960fda2a759862fb026
+w8-native-eight-equal	packed	photo03	7♣ 7♠ Q♥ 4♦ 2♣	9d96e030e795d739327be138f37e50a8ee5748a0754313cfabb8532e00c7dfef
+w8-native-eight-equal	packed	photo04	3♦ 4♣ 5♥ 6♠ 7♦	f7b4486119d6221f9c9ed5942f9ef7b730ab0b2bb4af57e7cb527f29e43a575d
+w8-native-eight-equal	packed	photo05	10♠ 3♥ K♦ 8♣ 6♥	aa54c569f1ac6b941ffbed91d694dcee192393b70b43cc7f86e99024bc77be9d
+w8-native-eight-equal	packed	photo06	Q♥ Q♦ Q♣ 5♠ 5♦	4dfe273037d24ebcdc1b9bc77e8f4ef7028607f72bde37ddfc51b628cb642f6c
+w8-native-eight-equal	packed	photo07	A♦ 9♦ 7♦ 4♦ 2♦	e856e890873f32c81316efe889ac72f99a1e13ed3117c0f31c941814282d627f
+w8-native-eight-equal	packed	photo08	K♣ 2♠ 8♥ J♦ 10♣	42e0dd924ab606fd6e73caf71fa042a558656465aa028f36bb053c0aca6d8ce5
+w8-native-eight-equal	packed	photo09	4♠ 4♥ 9♣ 9♦ A♣	8aa48ca9475c09b6991dfebcefe40d9be3f444928ca3ade8097d3ffdcae6e298
+w8-native-eight-equal	packed	photo10	J♥ 8♠ 3♣ A♥ 6♦	6064ba4e0798fc65adf365c8770a6b17997308b134c267d81bcb0ad18fa02307

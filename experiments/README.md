@@ -15,5 +15,6 @@ Use one Markdown note per experiment. Start with the hypothesis and control. Aft
 | [009 — Profile MNN on the Redmi CPU](009-mnn-cpu.md) | Native 448 took 6.05 s across ten warm requests. Tested eight scenes and measured worker placement. |
 | [010 — Quantize MNN vision to four bits](010-mnn-four-bit-vision.md) | A smaller encoder ran slower and lost the rocket. Keep eight-bit vision. |
 | [011 — Tune the CPU capacity split](011-mnn-scheduling.md) | Equal partitioning sped up eight workers on native vision. Two workers remained faster on overview 280. |
+| [012 — Read five playing cards with optimized MNN](012-mnn-poker.md) | A single row of the five marked corners yielded 10/10 correctly named hands in 6.09 s median on the test photos. |
 
 Earlier work is indexed in the [experiment timeline](../README.md) and [reproduction details](../docs/reproduction-details.md). Raw runs live in [results](../results/).

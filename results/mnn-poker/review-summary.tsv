@@ -1,0 +1,7 @@
+run	mode	exact_of_10	cards_of_50	median_s	exact_under_8s
+llama.cpp	whole	1	24	8.854	0
+llama.cpp	packed	6	43	8.300	0
+w8-native	whole	7	48	6.212	5
+w8-native	packed	10	50	6.091	8
+w8-native	split	10	50	10.995	0
+w8-native-eight-equal	packed	10	50	6.295	7
