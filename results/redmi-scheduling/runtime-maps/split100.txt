@@ -1,0 +1,14 @@
+command	./study-reader model/study-split100-scene.json 64
+/data/local/tmp/poker-mnn/phase2-lib/libMNN.so
+/data/local/tmp/poker-mnn/phase2-lib/libMNNAudio.so
+/data/local/tmp/poker-mnn/phase2-lib/libMNNOpenCV.so
+/data/local/tmp/poker-mnn/phase2-lib/libMNN_Express.so
+/data/local/tmp/poker-mnn/phase2-lib/libllm.so
+tid	6525	6
+tid	6527	7
+tid	6528	0
+tid	6529	1
+tid	6530	2
+tid	6531	3
+tid	6532	4
+tid	6533	5

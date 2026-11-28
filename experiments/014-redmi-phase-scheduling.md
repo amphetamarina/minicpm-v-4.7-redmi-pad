@@ -42,3 +42,19 @@ Splitting decode recovered about 0.39 s compared with keeping all eight workers 
 python3 experiments/mnn/redmi/verify.py matrix "$work/scheduling.json" "$work/scheduling"
 python3 experiments/mnn/redmi/paired-rounds.py "$work/scheduling.json" "$work/scheduling"
 ```
+
+## Sustained requests and output quality
+
+Keep the published MNN CPU runtime on the two Cortex-A76 cores. Across ten consecutive rocket requests it took 7.55 s median end to end, including 4.64 s in vision. The matching source build took 7.59 s and 4.67 s. The fastest eight-worker candidate claimed one tile at a time and took 7.86 s and 5.33 s. It missed the 15% improvement threshold against both controls. The post-request OS thermal status stayed at zero in all 120 sustained samples. Battery temperature readings spanned 29.6–30.8 °C, peak RSS spanned 1,197,524–1,199,288 KiB and sampled big-cluster clocks spanned 1.4–2.2 GHz. [Sustained comparison against published runtime](../results/redmi-scheduling/sustained-vs-sdk.tsv) · [Source comparison](../results/redmi-scheduling/sustained-vs-source.tsv)
+
+All 12 configurations returned identical captions on the 18 scene inputs. Sixteen identified the main subject and five contained a material error. Every configuration parsed and correctly identified all ten marked hands and all four camera-angle hands. Both two-core controls finished all 14 in under eight seconds. The closest eight-worker candidate finished nine of the ten marked hands under eight seconds. Two independent scorers agreed on all 24 quality groups. The scheduling comparison holds the native slicing policy fixed, including its extra work on the portrait. [Caption audit](../results/redmi-scheduling/caption-audit.tsv) · [Latency, answers and telemetry](../results/redmi-scheduling/gates)
+
+## What the workers actually did
+
+Android process maps confirmed the libraries and CPU masks in all 12 configurations. In three measured requests the split runtime used both clusters during vision. After the first text emission, all 2,548 CPU-cycle samples came from CPUs 6–7, and none came from CPUs 0–5. The two big workers contributed similar sample-weighted cycle counts. The separate tile counter showed that each big core claimed about 2.8 times the small-core average for the early 1152-to-1152 vision projections. The ratio varied with layer shape. The eight-worker queue did redistribute useful work, yet vision took longer on this tablet. [Linux runtime maps](../results/redmi-scheduling/runtime-maps) · [Filtered CPU profiles](../results/redmi-scheduling/affinity) · [Claims by layer shape](../results/redmi-scheduling/claims/by-shape.tsv)
+
+All 72 timed process blocks and 504 further measured requests passed verification. The original report export failed after recording because the Android awk implementation rejected a ternary expression after printf. The fixed exporter supports a reports-only restart and writes an individually checked time filter for each stage. All nine windows matched the original monotonic timestamps. To regenerate the reports on the tablet from the existing capture, use the following command.
+
+```sh
+sh verify-workers.sh model/study-split100-scene.json redmi-split reports
+```

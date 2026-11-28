@@ -4,6 +4,8 @@ We give MiniCPM-V 4.7 1B one picture and ask it to identify the five cards. It r
 
 **The tablet read 10/10 five-card hands automatically in under eight seconds each.** We put the five marked corners in one image and used a five-line decoder that accepts ordinary card names, numbering and bullets. With one 448-pixel view, median end-to-end time was **5.96 s**, with a **6.25 s maximum**. Untouched photos gave **8/10** exact hands. The detector and whole-photo fallback read **4/4** additional angle fixtures. Those are results on 14 labeled images. [Experiment and reproduction](experiments/013-redmi-output-and-resolution.md)
 
+Across 576 scheduling measurements on the Redmi Pad 2, two Cortex-A76 cores kept the lead. The published runtime took 7.55 s median on sustained rocket captions and read all ten marked poker hands and four camera angles exactly within eight seconds. [Phase 2 results](experiments/014-redmi-phase-scheduling.md)
+
 In the earlier free-form MNN run, a human identified all 50 cards from the replies at 6.09 seconds median. Only seven replies passed the list parser and two exceeded eight seconds. [Earlier poker comparison](experiments/012-mnn-poker.md)
 
 The earlier llama.cpp run needed five separate corner requests to reach 10/10 hands, taking 38.19 seconds median. With the five corners together it reached 6/10 in 8.30 seconds. Both runtimes saw the same ten photographs.

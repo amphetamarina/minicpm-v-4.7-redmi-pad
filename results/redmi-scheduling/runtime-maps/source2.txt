@@ -1,0 +1,8 @@
+command	./study-reader model/study-source2-scene.json 64
+/data/local/tmp/poker-mnn/phase2-lib/libMNN.so
+/data/local/tmp/poker-mnn/phase2-lib/libMNNAudio.so
+/data/local/tmp/poker-mnn/phase2-lib/libMNNOpenCV.so
+/data/local/tmp/poker-mnn/phase2-lib/libMNN_Express.so
+/data/local/tmp/poker-mnn/phase2-lib/libllm.so
+tid	32028	6-7
+tid	32030	6-7

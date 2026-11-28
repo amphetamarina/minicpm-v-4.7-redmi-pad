@@ -1,0 +1,13 @@
+variant	n	vision_s	end_to_end_s	decode_ms_per_token	vision_gain_pct	total_gain_pct	thermal_status_max	speed_gate
+sdk2	10	4.635	7.548	54.79	0.7	0.6	0	False
+source2	10	4.666	7.591	54.89	0.0	0.0	0	False
+os8	10	5.940	9.635	83.29	-27.3	-26.9	0	False
+pin25	10	5.155	8.160	72.42	-10.5	-7.5	0	False
+pin33	10	5.153	8.093	71.88	-10.4	-6.6	0	False
+pin40	10	5.834	8.924	75.96	-25.0	-17.5	0	False
+pin50	10	5.920	8.829	72.21	-26.9	-16.3	0	False
+pin100	10	6.202	9.554	70.86	-32.9	-25.9	0	False
+split100	10	6.086	9.083	55.99	-30.4	-19.6	0	False
+queue1	10	5.329	7.856	55.95	-14.2	-3.5	0	False
+queue2	10	5.370	8.289	56.20	-15.1	-9.2	0	False
+queue4	10	5.930	9.475	55.96	-27.1	-24.8	0	False

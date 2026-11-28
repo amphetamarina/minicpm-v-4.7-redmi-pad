@@ -1,0 +1,9 @@
+Cmdline: /system/bin/simpleperf record --clockid monotonic -e cpu-cycles:u -f 300 -o redmi-split.perf ./cpu-caption model/study-split100-scene.json /data/local/tmp/poker-mnn/rocket.png
+Arch: arm64
+Event: cpu-cycles:u (type 0, config 0)
+Samples: 2128
+Event count: 7333211696
+
+Overhead,Tid,EventCount,EventName
+54.39%,8560,3988235297,cpu-cycles:u
+45.61%,8564,3344976399,cpu-cycles:u

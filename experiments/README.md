@@ -20,3 +20,5 @@ Use one Markdown note per experiment. Start with the hypothesis and control. Aft
 Earlier work is indexed in the [experiment timeline](../README.md) and [reproduction details](../docs/reproduction-details.md). Raw runs live in [results](../results/).
 
 [013 — Redmi camera geometry, output constraints and one-view resolutions](013-redmi-output-and-resolution.md)
+
+[014 — Test eight-worker scheduling and verify which cores performed inference](014-redmi-phase-scheduling.md). Across ten sustained requests the published two-core control took 7.55 s median. The fastest eight-worker candidate took 7.86 s.

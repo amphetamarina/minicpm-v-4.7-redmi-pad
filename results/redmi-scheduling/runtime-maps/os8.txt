@@ -1,0 +1,14 @@
+command	./study-reader model/study-os8-scene.json 64
+/data/local/tmp/poker-mnn/phase2-lib/libMNN.so
+/data/local/tmp/poker-mnn/phase2-lib/libMNNAudio.so
+/data/local/tmp/poker-mnn/phase2-lib/libMNNOpenCV.so
+/data/local/tmp/poker-mnn/phase2-lib/libMNN_Express.so
+/data/local/tmp/poker-mnn/phase2-lib/libllm.so
+tid	32293	0-7
+tid	32295	0-7
+tid	32296	0-7
+tid	32297	0-7
+tid	32298	0-7
+tid	32299	0-7
+tid	32300	0-7
+tid	32301	0-7

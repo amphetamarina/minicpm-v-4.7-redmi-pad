@@ -1,0 +1,14 @@
+command	./study-reader model/study-pin25-scene.json 64
+/data/local/tmp/poker-mnn/phase2-lib/libMNN.so
+/data/local/tmp/poker-mnn/phase2-lib/libMNNAudio.so
+/data/local/tmp/poker-mnn/phase2-lib/libMNNOpenCV.so
+/data/local/tmp/poker-mnn/phase2-lib/libMNN_Express.so
+/data/local/tmp/poker-mnn/phase2-lib/libllm.so
+tid	32724	6
+tid	32726	7
+tid	32727	0
+tid	32728	1
+tid	32729	2
+tid	32730	3
+tid	32731	4
+tid	32732	5

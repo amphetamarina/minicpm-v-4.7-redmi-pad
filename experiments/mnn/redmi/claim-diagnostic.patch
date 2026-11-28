@@ -1,0 +1,40 @@
+--- a/source/backend/cpu/compute/ConvInt8TiledExecutor.cpp
++++ b/source/backend/cpu/compute/ConvInt8TiledExecutor.cpp
+@@ -2519,6 +2519,9 @@
+     const bool claimTiles = grain > 0 && plane > 1 && threads > 2 && !mMixedKernel && !m4BitPtq;
+     std::atomic<int> nextTile{0};
+     auto* queue = &nextTile;
++    struct alignas(64) WorkerCount { int units = 0; };
++    std::vector<WorkerCount> samples(threads);
++    auto* measured = samples.data();
+     auto tileSplitFunction = [&](int tId, int eStartIndex, int eEndIndex, int estep) {
+         if (mResourceInt8->mWeightQuantInfoMode && !_compactFpEnvironment()) {
+             compactFailure->store(true, std::memory_order_relaxed);
+@@ -2942,6 +2945,7 @@
+                 const int step = grain * std::max(1, UNIT / PackUnit);
+                 for (int pos = queue->fetch_add(step, std::memory_order_relaxed); pos < neonClaimEnd;
+                      pos = queue->fetch_add(step, std::memory_order_relaxed)) {
++                    measured[tId].units += std::min(neonClaimEnd - pos, step);
+                     ocGemmRange((int)tId, pos, std::min(neonClaimEnd, pos + step), false);
+                 }
+             } else if (dynamicNeonClaim) {
+@@ -2971,6 +2975,7 @@
+             if (claimTiles) {
+                 for (int pos = queue->fetch_add(grain, std::memory_order_relaxed); pos < mTileCount;
+                      pos = queue->fetch_add(grain, std::memory_order_relaxed)) {
++                    measured[tId].units += std::min(mTileCount - pos, grain);
+                     tileSplitFunction((int)tId, pos, std::min(mTileCount, pos + grain), 1);
+                 }
+             } else if (mDivides[tId + 1] - mDivides[tId] > 0) {
+@@ -2980,6 +2985,11 @@
+         MNN_CONCURRENCY_END();
+     } else {
+         ocSplitFunction(threads);
++    }
++    if (claimTiles && threads == 8) {
++        fprintf(stderr, "claimed %s %d %d %d", mSplitByOc ? "channels" : "positions", inputchannel, oc, plane);
++        for (const auto& sample : samples) fprintf(stderr, " %d", sample.units);
++        fprintf(stderr, "\n");
+     }
+     if (compactWorkerFailed.load(std::memory_order_relaxed)) {
+         return NOT_SUPPORT;

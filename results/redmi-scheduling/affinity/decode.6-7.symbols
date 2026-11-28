@@ -1,0 +1,16 @@
+Cmdline: /system/bin/simpleperf record --clockid monotonic -e cpu-cycles:u -f 300 -o redmi-split.perf ./cpu-caption model/study-split100-scene.json /data/local/tmp/poker-mnn/rocket.png
+Arch: arm64
+Event: cpu-cycles:u (type 0, config 0)
+Samples: 2548
+Event count: 17725048284
+
+Overhead  Command      Pid   Tid   Shared Object                                   Symbol
+33.06%    cpu-caption  8560  8564  /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  L8LoopSz_TILE_1_lu8
+31.29%    cpu-caption  8560  8560  /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  L8LoopSz_TILE_1_lu8
+7.24%     cpu-caption  8560  8560  /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  L8LoopSzEnd_TILE_1
+6.12%     cpu-caption  8560  8564  /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  L8LoopSzEnd_TILE_1
+3.05%     cpu-caption  8560  8560  /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNNFusedGatedDeltaFp16(float*, float const*, float const*, float const*, float*, float, float, float, unsigned long, unsigned long)
+2.53%     cpu-caption  8560  8564  /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNNFusedGatedDeltaFp16(float*, float const*, float const*, float const*, float*, float, float, float, unsigned long, unsigned long)
+1.60%     cpu-caption  8560  8564  /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  void* std::__ndk1::__thread_proxy[abi:nn180000]<std::__ndk1::tuple<std::__ndk1::unique_ptr<std::__ndk1::__thread_struct, std::__ndk1::default_delete<std::__ndk1::__thread_struct>>, MNN::ThreadPool::ThreadPool(int)::$_0>>(void*)
+1.56%     cpu-caption  8560  8564  /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  BIAS_L16
+1.01%     cpu-caption  8560  8564  /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE1_ADD_DSTV
