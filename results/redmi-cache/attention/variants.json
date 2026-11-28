@@ -1,0 +1,4 @@
+[
+  {"name":"base","libs":"cache0"},
+  {"name":"attention","libs":"cache0","config":{"visual_model":"visual-attention.mnn"}}
+]

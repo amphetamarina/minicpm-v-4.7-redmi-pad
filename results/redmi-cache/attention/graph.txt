@@ -1,0 +1,2 @@
+28 bidirectional attention chains replaced; model weights unchanged
+42ab4176a52a61fe7dc8e6b108bc295a3a1d7b916d402bfa79e56bbb6302d95f  visual-attention.mnn

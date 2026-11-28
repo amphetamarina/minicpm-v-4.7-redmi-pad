@@ -1,0 +1,1 @@
+{"variant": "attention", "fixture": "rocket", "layout": "scene", "series": "paired", "seconds": 6.0082269459962845, "model_s": 5.99312685, "vision_s": 3.875657, "prefill_s": 1.224998, "decode_s": 0.877574, "tokens": 24, "prompt_tokens": 99, "status": 1, "text": "A rocket stands centered on a launch pad, flanked by support towers and glowing lights, under a twilight sky."}
