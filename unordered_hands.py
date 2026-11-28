@@ -45,6 +45,10 @@ def region_filter(path, hand_index, slots, masked):
     graph.append("[base]" + blank + "[b0]")
     for j, i in enumerate(slots):
         cw, ch, cx, cy = crop_geometry(path, hand_index, i)
+        if len(slots) == 1:
+            return (
+                f"crop={cw}:{ch}:{cx}:{cy},scale=-2:135,pad=100:135:(ow-iw)/2:0:white"
+            )
         op = f"[s{i}]crop={cw}:{ch}:{cx}:{cy}"
         if not masked:
             op += ",scale=70:144:force_original_aspect_ratio=decrease,pad=80:144:(ow-iw)/2:(oh-ih)/2:white"
@@ -59,10 +63,16 @@ def compare(url, fixtures, request_image, corner_code, mode):
     prompt = LONG_PROMPTS["short_list"]
     if mode == "any-order":
         prompt = "Name the five visible cards in any order, one per line. Give each rank and suit. Stop after the fifth card."
+    if mode == "single-indices":
+        prompt = (
+            "Identify this playing card. Answer with just the rank and suit in words."
+        )
     for i, hand in enumerate(HANDS):
         name = f"photo{i + 1:02}"
         path = fixtures / (name + ".png")
         groups = [range(3), range(3, 5)] if mode == "split-indices" else [range(5)]
+        if mode == "single-indices":
+            groups = [range(slot, slot + 1) for slot in range(5)]
         answers, cards = [], []
         start = time.monotonic()
         for group in groups:

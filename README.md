@@ -2,11 +2,11 @@
 
 We give MiniCPM-V 4.7 1B one picture and ask it to identify the five cards. It runs on the tablet’s CPU. Our target is **all five cards correct in under eight seconds**, starting with a fresh hand.
 
-**With the five corner labels located by hand and enlarged, one model call read 6 of 10 hands exactly.** With a full photo and the best previously tested free-text prompt, it read 1 of 10. With the original prompt at temperature zero the tablet read 13 of 50 cards in the correct position and took 8.24 seconds per picture (median). On the all-diamond hand it read four cards correctly and called the ace a spade.
+**The tablet identified all 50 cards across ten fresh hands when it read each corner separately.** This took 38.19 seconds per five-card hand (median). We marked the corners by hand. Sending all five enlarged corners together took 8.30 seconds and recovered 6/10 complete hands. Reading the untouched photo with the same list prompt recovered 1/10.
 
 An **exact hand** contains the same five rank-and-suit pairs as the photo, in any order. A repeated answer can only earn credit once for a card in a standard deck. If the last card is a nine of hearts and the model says nine of spades, it scores 4/5 cards and zero exact hands. That single error can turn a missed flush into a flush.
 
-[See the ten test images and their labels](fixtures/photos/README.md) · [Inspect every photo prediction](results/photos.jsonl)
+[See the ten test images and their labels](fixtures/photos/README.md) · [Inspect all 50 isolated reads](results/single-indices.jsonl)
 
 ## Try it on your tablet
 
@@ -28,7 +28,7 @@ We tested a Redmi Pad 2, model 25040RP0AG, with 8 GB of RAM and Android 16. You 
 4. Test the ten five-card scenes. Run one benchmark at a time and leave port 19284 free on the tablet.
 
    ```bash
-   python3 benchmark.py photos > my-hands.jsonl
+   python3 benchmark.py single-indices > my-hands.jsonl
    ```
 
 5. Read your score. This prints the number of exact hands, how many also met the eight-second target, and the median response time.
@@ -41,17 +41,19 @@ We tested a Redmi Pad 2, model 25040RP0AG, with 8 GB of RAM and Android 16. You 
    with open("my-hands.jsonl") as file:
        hands = [json.loads(line) for line in file]
    exact = sum(hand["exact"] for hand in hands)
-   fast = sum(hand["exact"] and hand["seconds"] < 8 for hand in hands)
+   fast = sum(hand["exact"] and hand["total_seconds"] < 8 for hand in hands)
    print(f"{exact}/{len(hands)} exact hands, {fast} exact under 8 seconds")
-   print(f"Median response: {median(hand['seconds'] for hand in hands):.2f} seconds")
+   print(f"Median response: {median(hand['total_seconds'] for hand in hands):.2f} seconds")
    PY
    ```
 
 ## What the tablet sees
 
-The photo test resizes the whole scene to 448 pixels wide, preserves its shape, and sends one image with the prompt **“Transcribe the five cards exactly.”** The runner loads the model once. A rule limits each answer to five legal rank-and-suit pairs. The rule fixes the answer format. The model still has to recognize the cards.
+The quick-start command reads five labeled corners from each source photograph. It sends one corner per request and collects the five answers. The timer covers host-side cropping, USB transfer and the tablet’s five complete replies. It assumes the corner coordinates are available. [Visual crop reference](docs/corner-inputs.jpg)
 
-Each timer starts when the computer sends a prepared image over USB and ends when the full answer arrives. Camera capture, host-side resizing and initial model loading happen outside that timer. Each photo is an independent hand. The ten scenes were generated with ImageGen. A person testing a physical deck can expect different lighting, motion and print styles.
+The original reference command, `python3 benchmark.py photos`, resizes the whole scene to 448 pixels wide, preserves its shape, and sends one image with the prompt **“Transcribe the five cards exactly.”** The runner loads the model once. A rule limits each answer to five legal rank-and-suit pairs. The rule fixes the answer format. The model still has to recognize the cards.
+
+For that reference command, each timer starts when the computer sends a prepared image over USB and ends when the full answer arrives. Camera capture, host-side resizing and initial model loading happen outside that timer. Each photo is an independent hand. The ten scenes were generated with ImageGen. A person testing a physical deck can expect different lighting, motion and print styles.
 
 ## Experiment timeline
 
@@ -69,5 +71,6 @@ Each timer starts when the computer sends a prepared image over USB and ends whe
 | 10. Give the model more pixels | Uploaded each photo at 672 pixels wide. The encoder used an overview and two detail tiles. | 0/10 hands, 9/50 cards in position, 22.06 s median. We returned to 448 pixels. [Measurements](results/photos-672.jsonl) |
 | 11. Ask for a short answer | At 448 pixels, asked for one rank and suit per line with thinking off. Allowed up to 1,536 tokens. | 1/10 exact hands (the diamond flush), 8.85 s median. All ten stopped on their own. [Short answers](results/describe-list.jsonl) |
 | 12. Score in any order and enlarge the labels | Preserved the corner pixels and tested the same photos with different layouts. | One enlarged row got 6/10 hands and 43/50 cards, 8.30 s median. [Compare layouts](docs/reproduction-details.md#recognizing-a-hand-in-any-order) |
+| 13. Read each located card separately | Made five fresh requests from the same photo. | 10/10 hands and 50/50 cards in 38.19 s median. [Individual answers](results/single-indices.jsonl) |
 
 The seven-second single-card result and the original 180-second timeout involved different tasks. Steps 1 and 2 are the matched comparison. For exact commands, runtime settings and known limits, see the [reproduction details](docs/reproduction-details.md).

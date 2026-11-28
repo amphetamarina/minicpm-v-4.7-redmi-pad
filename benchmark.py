@@ -133,6 +133,7 @@ INDEX_SUITES = (
     "mask-indices",
     "pack-indices",
     "split-indices",
+    "single-indices",
 )
 
 

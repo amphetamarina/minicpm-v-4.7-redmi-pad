@@ -61,5 +61,6 @@ The full-photo control and the crop experiments use the same ten original ImageG
 | `python3 benchmark.py mask-indices` | Only the five corners visible at their original size and position | 0/10 | 15/50 | 8.39 |
 | `python3 benchmark.py pack-indices` | Five enlarged corners in one 448 × 224 image | 6/10 | 43/50 | 8.30 |
 | `python3 benchmark.py split-indices` | Same enlarged corners, first three and last two in separate calls | 6/10 | 45/50 | 15.75 |
+| `python3 benchmark.py single-indices` | Five isolated corner reads | 10/10 | 50/50 | 38.19 |
 
 The table includes host-side image preparation and all requests with the model already loaded. All three corner layouts used exactly the same English list prompt. Output order never affected the score. Processing two groups recovered both black sevens on photo 3, but it failed to distinguish the black suit on other photos. See the [whole-photo responses](../results/any-order.jsonl), [masked scenes](../results/mask-indices.jsonl), [enlarged corners](../results/pack-indices.jsonl) and [two-call results](../results/split-indices.jsonl).
