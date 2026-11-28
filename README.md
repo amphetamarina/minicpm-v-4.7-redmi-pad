@@ -2,7 +2,7 @@
 
 We give MiniCPM-V 4.7 1B one picture and ask it to read five cards from left to right. It runs on the tablet’s CPU. Our target is **all five cards correct in under eight seconds**, starting with a fresh hand.
 
-**On the tablet, 0 of 10 generated photo hands were completely correct.** At temperature zero the tablet read 13 of 50 cards in the correct position and took 8.24 seconds per picture (median). On the all-diamond hand it read four cards correctly and called the ace a spade.
+**The best free-text prompt read 1 of 10 generated photo hands correctly. The original five-code benchmark read 0 of 10.** With the original prompt at temperature zero the tablet read 13 of 50 cards in the correct position and took 8.24 seconds per picture (median). On the all-diamond hand it read four cards correctly and called the ace a spade.
 
 An **exact hand** means every rank and suit is correct, in order. If the last card is a nine of hearts and the model says nine of spades, it scores 4/5 cards and zero exact hands. That single error can turn a missed flush into a flush.
 
@@ -66,5 +66,7 @@ Each timer starts when the computer sends a prepared image over USB and ends whe
 | 7. Test thinking and temperature | Ran the same six printed hands with thinking on and off, at temperatures 0 and 0.7. | Every group scored 0/6 under free-text symbol scoring. Thinking raised median time from about 7 s to 16–17 s. [Measurements](results/decoding.jsonl) |
 | 8. Try full scenes | Tested ten photo-like hands at two temperatures, using the short five-card prompt. | Both temperatures got 0/10 complete hands. Temperature zero recovered 13/50 cards in position and 0.7 recovered 9/50. [Greedy answers](results/photos.jsonl) · [Temperature 0.7](results/photos-warm.jsonl) |
 | 9. Try the two fastest CPU cores | Ran the ten scenes on cores 6 and 7. | All ten predictions matched the six-thread run. Median time rose from 8.24 to 9.48 s. [Measurements](results/photos-affinity.jsonl) |
+| 10. Give the model more pixels | Uploaded each photo at 672 pixels wide. The encoder used an overview and two detail tiles. | 0/10 hands, 9/50 cards in position, 22.06 s median. We returned to 448 pixels. [Measurements](results/photos-672.jsonl) |
+| 11. Ask for a short answer | At 448 pixels, asked for one rank and suit per line with thinking off. Allowed up to 1,536 tokens. | 1/10 exact hands (the diamond flush), 8.85 s median. All ten stopped on their own. [Short answers](results/describe-list.jsonl) |
 
 The seven-second single-card result and the original 180-second timeout involved different tasks. Steps 1 and 2 are the matched comparison. For exact commands, runtime settings and known limits, see the [reproduction details](docs/reproduction-details.md).

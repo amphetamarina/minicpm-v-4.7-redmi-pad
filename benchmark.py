@@ -144,6 +144,9 @@ def main():
             "decoding",
             "photos",
             "describe",
+            "describe-long",
+            "describe-short",
+            "describe-list",
         ],
         default="all",
         nargs="?",
@@ -226,6 +229,11 @@ def main():
     directory = DEVICE + ("-ocr" if args.ocr else "")
     alias = "poker-" + uuid4().hex
     pidfile = directory + "/" + alias + ".pid"
+    context_size = (
+        4096
+        if args.suite in ("describe-long", "describe-short", "describe-list")
+        else 1024
+    )
     port = adb("forward", "tcp:0", "tcp:19284")
     url = "http://127.0.0.1:" + port
     try:
@@ -234,7 +242,7 @@ def main():
                 f"cd {directory}/llama-b12818 && export LD_LIBRARY_PATH=. && "
                 f"echo $$ > {pidfile} && exec {affinity}./llama-server --alias {alias} -m ../{decoder} "
                 f"--mmproj ../{projector} --host 127.0.0.1 --port 19284 "
-                f"-ngl 0 --no-mmproj-offload -t {threads} -tb {threads} -np 1 -c 1024 --no-warmup"
+                f"-ngl 0 --no-mmproj-offload -t {threads} -tb {threads} -np 1 -c {context_size} --no-warmup"
             )
             if args.suite == "decoding":
                 command += " --reasoning auto --reasoning-budget 64 --reasoning-format deepseek"
@@ -255,10 +263,21 @@ def main():
                     time.sleep(1)
                 else:
                     raise RuntimeError("Timed out waiting for this run’s model")
-                if args.suite == "describe":
+                if args.suite in (
+                    "describe",
+                    "describe-long",
+                    "describe-short",
+                    "describe-list",
+                ):
                     from describe_hands import compare_descriptions
 
-                    compare_descriptions(url, ROOT / "fixtures" / "photos", request_image)
+                    compare_descriptions(
+                        url,
+                        ROOT / "fixtures" / "photos",
+                        request_image,
+                        corner_code,
+                        mode=args.suite,
+                    )
                     return
                 if args.suite == "photos":
                     from photo_hands import compare_photos
