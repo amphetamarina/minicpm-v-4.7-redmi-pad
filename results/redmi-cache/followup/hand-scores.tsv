@@ -1,0 +1,7 @@
+variant	dataset	input	hands	parsed	exact	cards	exact_under8	median_s	max_s
+base	marked	packed	10	10	10	50	10	5.938	6.201
+base	camera	auto	4	4	4	20	4	5.731	5.97
+qkv	marked	packed	10	10	10	50	10	5.906	6.196
+qkv	camera	auto	4	4	4	20	4	5.751	5.877
+gelu	marked	packed	10	10	10	50	10	5.853	6.007
+gelu	camera	auto	4	4	4	20	4	5.631	5.894

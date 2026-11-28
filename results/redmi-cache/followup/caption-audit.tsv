@@ -1,0 +1,34 @@
+fixture	caption_id	subject	material_error	review
+astronaut	5279ceb12386b63e	1	0	Orange suit, flag, helmet and shuttle are visible.
+basketball	4469dd59f75e49b8	1	0	Two people pass a ball in a plain indoor hallway with a door.
+basketball	cb36abee9cee07d2	1	0	People playing with a ball in the hallway.
+box	89fc22012adaccfc	1	1	Finds the packages but asserts exposed baked goods. The photograph shows packaging.
+box	b8b073bea14c3966	1	1	Finds the packaging but asserts exposed baked goods.
+camera	1441ed77a66cb778	1	0	The man, tripod, camera and buildings in the background are visible.
+camera	66a6cbfbf2e0c458	0	1	Calls the camera a telescope.
+cat	4c5cdae44939e4de	1	0	Tabby and greenish eyes in close-up.
+coffee	5b29cfb350e3edc8	1	0	Red cup and saucer, spoon and wooden surface match.
+coffee	fb69875fe88fb97b	1	0	Cup, saucer, spoon and tabletop are visible.
+coins	36fee5d3bfc34114	1	1	Rows of coins are visible but ancient provenance is unsupported.
+football	60cc1376842e72a2	1	0	Kit, kicking action, ball and pitch match.
+football	85a05c35c5861810	1	0	Player in red and blue, yellow ball, pitch and crowd are visible.
+fruit	5f454883149299ab	1	0	Fruit assortment, cut citrus and kiwi are visible; purple cabbage in the background.
+fruit	effecaa21bd4d782	1	0	Cut citrus, kiwi and purple cabbage are visible.
+galaxies	6da4c72f07ee2fe0	1	0	The galaxy field and bright stars match the pictured sky.
+galaxies	6f70611b02dfe581	1	0	Star field and distant galaxies.
+hopper	3f067e1d90d5748b	1	0	Military portrait, cap, flag and background match.
+hopper	fc8e1b68c5291a82	1	0	The uniformed woman, cap, ribbons and flag match the portrait.
+moon	aa38768e13bb4808	1	1	Identifies the lunar surface but invents a bright spherical body above it.
+moon	b9423b1e192c8f07	1	1	Identifies craters but describes a moon in a landscape; the image is a close-up of the surface.
+motorcycle	384e9ad7f8737338	1	0	The Yamaha name, red motorcycle and garage shelving are visible.
+motorcycle	c7c43b483d06beeb	1	0	Red motorcycle, garage and shelves; the tank shows the brand.
+page	6873ea8cb4740136	1	1	The text mentions a histogram; there is no plotted histogram in the frame.
+page	69e82a9d2656f72d	1	0	The heading identifies region-based segmentation. The text discusses a histogram and the code defines markers.
+rocket	02a988e931348a52	1	0	The rocket, support towers, bright lights and twilight sky are visible.
+rocket	9a135f383fb7801f	1	0	Rocket, tower structures and twilight lights match.
+sign	09585f963126e3e4	0	0	Paraphrases the technical and student themes; never identifies the photographed page.
+sign	76679a500515ef45	0	1	Projects and students are mentioned on a printed page; calling it a book cover is incorrect.
+street	b417f8fe04904edf	1	0	Pedestrian, silver car and brick houses match. The caption leaves the motion of the car open.
+street	bc3305503307fd32	1	0	Street, pedestrian, cars and houses match.
+street-dark	18ae4bf149f29538	1	0	The darkened residential street retains a pedestrian and light-colored car.
+street-dark	9498ba1a6119ace7	1	0	Darkened street, pedestrian, car and houses match.

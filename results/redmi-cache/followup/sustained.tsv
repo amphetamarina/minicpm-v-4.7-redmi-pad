@@ -1,0 +1,4 @@
+variant	n	vision_s	end_to_end_s	decode_ms_per_token	vision_gain_pct	total_gain_pct	thermal_status_max	speed_gate
+base	10	3.877	6.128	38.80	0.0	0.0	0	False
+qkv	10	3.859	6.091	38.74	0.5	0.6	0	False
+gelu	10	3.630	5.915	38.88	6.4	3.5	0	False

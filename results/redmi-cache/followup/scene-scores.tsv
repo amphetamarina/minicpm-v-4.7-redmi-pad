@@ -1,0 +1,4 @@
+variant	scenes	subjects	material_errors	median_s	max_s
+base	18	16	5	5.716	13.971
+qkv	18	16	5	5.537	13.756
+gelu	18	17	4	5.557	13.138
