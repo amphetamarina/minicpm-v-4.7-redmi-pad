@@ -142,6 +142,7 @@ def main():
             "hand-prompts",
             "hand-holdout",
             "decoding",
+            "photos",
         ],
         default="all",
         nargs="?",
@@ -165,7 +166,16 @@ def main():
         choices=list(PROMPTS),
         help="Prompt variants for hand-prompts or hand-holdout",
     )
+    parser.add_argument(
+        "--photo-temperature",
+        type=float,
+        choices=(0.0, 0.7),
+        default=None,
+        help="Temperature for the five-card photo comparison",
+    )
     args = parser.parse_args()
+    if args.photo_temperature is not None and args.suite != "photos":
+        parser.error("--photo-temperature requires the photos suite")
     if args.prompts and args.suite not in ("hand-prompts", "hand-holdout"):
         parser.error("--prompts requires a five-card prompt suite")
     if args.fourfold and args.ocr:
@@ -177,7 +187,9 @@ def main():
 
     if args.suite == "decoding":
         if args.ocr or args.q8 or args.fourfold:
-            parser.error("decoding compares the thinking-capable Q4 model with the 336-pixel projector")
+            parser.error(
+                "decoding compares the thinking-capable Q4 model with the 336-pixel projector"
+            )
         decoder = "thinking.gguf"
 
     if args.ocr and args.suite != "corners":
@@ -214,6 +226,16 @@ def main():
                     time.sleep(1)
                 else:
                     raise RuntimeError("Timed out waiting for this run’s model")
+                if args.suite == "photos":
+                    from photo_hands import compare_photos
+
+                    compare_photos(
+                        url,
+                        ROOT / "fixtures" / "photos",
+                        request_image,
+                        args.photo_temperature or 0.0,
+                    )
+                    return
                 if args.suite == "decoding":
                     from decoding import compare_decoding
 
