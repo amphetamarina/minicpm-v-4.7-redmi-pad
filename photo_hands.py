@@ -1,12 +1,13 @@
 """Test complete generated scenes, resizing once without cropping or slot reuse."""
 
 import json
+import struct
 import subprocess
 
 from hand_prompts import PROMPTS
 
 
-def compare_photos(url, fixtures, request_image, temperature):
+def compare_photos(url, fixtures, request_image, temperature, width):
     cases = [
         "2♥ 6♣ J♦ 9♠ A♥",
         "A♠ K♠ Q♠ J♠ 9♥",
@@ -33,7 +34,7 @@ def compare_photos(url, fixtures, request_image, temperature):
                 "-filter_threads",
                 "1",
                 "-vf",
-                "scale=448:-2",
+                f"scale={width}:-2",
                 "-frames:v",
                 "1",
                 "-threads",
@@ -56,6 +57,8 @@ def compare_photos(url, fixtures, request_image, temperature):
             json.dumps(
                 dict(
                     fixture=name,
+                    upload_width=width,
+                    upload_height=struct.unpack_from(">I", image, 20)[0],
                     expected=expected,
                     answer=answer,
                     correct=answer == expected,

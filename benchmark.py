@@ -178,7 +178,18 @@ def main():
         action="store_true",
         help="Run the Redmi Pad 2 photo suite on CPU cores 6 and 7",
     )
+    parser.add_argument(
+        "--photo-width",
+        type=int,
+        help="Upload width in pixels for the photo suite (default 448)",
+    )
     args = parser.parse_args()
+    if args.photo_width is not None and (
+        args.suite != "photos" or args.photo_width <= 0
+    ):
+        parser.error(
+            "--photo-width requires the photos suite and a positive pixel width"
+        )
     affinity = ""
     threads = 6
     if args.redmi_big_cores:
@@ -251,6 +262,7 @@ def main():
                         ROOT / "fixtures" / "photos",
                         request_image,
                         args.photo_temperature or 0.0,
+                        args.photo_width or 448,
                     )
                     return
                 if args.suite == "decoding":
