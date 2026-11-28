@@ -1,0 +1,6 @@
+variant	rounds	faster_rounds	median_total_gain_pct	smallest_total_gain_pct	largest_total_gain_pct	median_vision_gain_pct
+source2	6	0	0.0	0.0	0.0	0.0
+ocWhole	6	0	-3.66	-5.17	-3.36	-6.03
+oc32	6	0	-12.0	-16.9	-11.3	-19.1
+oc64	6	0	-8.64	-10.38	-7.5	-13.62
+oc128	6	0	-5.73	-17.65	-5.03	-9.57

@@ -1,0 +1,7 @@
+[
+  {"name":"source2"},
+  {"name":"ocWhole","libs":"cache0","env":{"REDMI_OC_BLOCK":-1}},
+  {"name":"oc32","libs":"cache0","env":{"REDMI_OC_BLOCK":32}},
+  {"name":"oc64","libs":"cache0","env":{"REDMI_OC_BLOCK":64}},
+  {"name":"oc128","libs":"cache0","env":{"REDMI_OC_BLOCK":128}}
+]

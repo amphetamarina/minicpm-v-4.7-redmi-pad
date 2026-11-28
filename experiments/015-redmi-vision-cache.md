@@ -31,3 +31,16 @@ python3 experiments/mnn/redmi/profile/kernel-counters.py reference.pc.csv "$lib"
 gzip -nc ops.tsv >ops.tsv.gz
 python3 experiments/mnn/redmi/profile/ops-report.py ops.tsv.gz
 ```
+
+## Output-channel blocking, six paired rounds
+
+The first source change switches eligible eight-bit 1×1 convolutions from spatial partitioning to output-channel partitioning. Each worker processes its full channel range, or a narrower panel of 32, 64 or 128 output channels, across the spatial tiles. The existing weight codes, per-group K dimension, scales and dot kernel stay the same. This tests output-panel reuse with the existing packed layout.
+
+The source control completed rocket captions in 7.47–7.61 s across these six warmed runs. All four alternatives took longer than their paired controls in every round. Median paired end-to-end regressions were 3.66% for the full worker range, 12.00% for 32 channels, 8.64% for 64, and 5.73% for 128. A smaller panel increased latency on this workload. The sustained suite and hardware-counter repeat are separate measurements. [Six-round comparisons](../results/redmi-cache/blocking/paired-vs-source.tsv) · [Requests](../results/redmi-cache/blocking/paired)
+
+To reproduce, use an independent copy of the experiment 014 source/build and build each library with the script below. On the device give each candidate directory its own libMNN.so and link the four companion runtime libraries from phase2-lib. The regular reader uses one excluded warmup per process. The suite includes six balanced timing rounds, ten consecutive rocket captions, 18 caption inputs, ten marked hands and four camera angles.
+
+```sh
+bash experiments/mnn/redmi/cache/build.sh "$src" "$build" "$work/candidates"
+bash experiments/mnn/redmi/cache/run.sh "$model" "$scenes" experiments/mnn/redmi/cache/blocking.json "$work/blocking"
+```

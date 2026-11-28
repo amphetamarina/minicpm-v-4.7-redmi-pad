@@ -126,7 +126,7 @@ def resident(model, variant, cards):
         "REDMI_SPLIT",
         "REDMI_TILE_GRAIN",
         "REDMI_AFFINITY_LOG",
-        "REDMI_OUTER",
+        "REDMI_OC_BLOCK",
     }
     if not set(env).issubset(permitted):
         raise ValueError("unsupported study option")
