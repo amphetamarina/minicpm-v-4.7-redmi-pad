@@ -8,6 +8,8 @@ An **exact hand** contains the same five rank-and-suit pairs as the photo, in an
 
 [See the ten test images and their labels](fixtures/photos/README.md) · [Inspect all 50 isolated reads](results/single-indices.jsonl)
 
+[Optimization experiment notebook](experiments/README.md)
+
 ## Try it on your tablet
 
 We tested a Redmi Pad 2, model 25040RP0AG, with 8 GB of RAM and Android 16. You need a Linux computer with Bash, curl, tar, GNU sha256sum, Python 3.9+, FFmpeg and Android platform-tools (`adb`). Allow about 4 GB free on each device for the standard setup.
