@@ -4,7 +4,9 @@ We give MiniCPM-V 4.7 1B one picture and ask it to identify the five cards. It r
 
 **The tablet read 10/10 five-card hands automatically in under eight seconds each.** We put the five marked corners in one image and used a five-line decoder that accepts ordinary card names, numbering and bullets. With one 448-pixel view, median end-to-end time was **5.96 s**, with a **6.25 s maximum**. Untouched photos gave **8/10** exact hands. The detector and whole-photo fallback read **4/4** additional angle fixtures. Those are results on 14 labeled images. [Experiment and reproduction](experiments/013-redmi-output-and-resolution.md)
 
-Across 576 scheduling measurements on the Redmi Pad 2, two Cortex-A76 cores kept the lead. The published runtime took 7.55 s median on sustained rocket captions and read all ten marked poker hands and four camera angles exactly within eight seconds. [Phase 2 results](experiments/014-redmi-phase-scheduling.md)
+**For a general image caption, record whether the screen is on.** With the same SDK on two big CPU cores, the rocket caption took **6.08 s with the display on** and **7.56 s with it off**. The same image, weights and prompt produced the same answer. [Display test and reproduction](experiments/016-redmi-display-state.md)
+
+In the earlier 576-request scheduling study, two big cores led the tested configurations. In the new **screen-on** comparison, using all eight cores to process the image and prompt, then two big cores to generate the answer, took **4.88 s**. Two big cores throughout took **6.15 s**. These six paired timing rounds used the rocket caption. The poker accuracy and timings above come from a separate test. [Original scheduling study](experiments/014-redmi-phase-scheduling.md) · [Power-controlled results](experiments/017-redmi-phase-review.md)
 
 In the earlier free-form MNN run, a human identified all 50 cards from the replies at 6.09 seconds median. Only seven replies passed the list parser and two exceeded eight seconds. [Earlier poker comparison](experiments/012-mnn-poker.md)
 
