@@ -1,0 +1,33 @@
+[
+  {
+    "name": "base",
+    "libs": "cache0",
+    "env": {}
+  },
+  {
+    "name": "pref128",
+    "libs": "cache128",
+    "env": {}
+  },
+  {
+    "name": "pref512",
+    "libs": "cache512",
+    "env": {}
+  },
+  {
+    "name": "qkv",
+    "libs": "cache0",
+    "env": {},
+    "config": {
+      "visual_model": "visual-qkv.mnn"
+    }
+  },
+  {
+    "name": "gelu",
+    "libs": "cache0",
+    "env": {},
+    "config": {
+      "visual_model": "visual-gelu.mnn"
+    }
+  }
+]
