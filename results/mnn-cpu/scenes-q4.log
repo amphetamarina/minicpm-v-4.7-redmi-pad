@@ -1,0 +1,72 @@
+scene rocket native
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	6.6538	5.5038	4.2356	99	29	A tall, illuminated tower stands centrally among structural beams and starburst lights, framed by metal towers under a dark, warm-toned sky.
+scene rocket 336
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	3.3067	2.6914	1.9298	64	16	A glowing structure stands amidst a dark, illuminated landscape framed by distant light.
+scene rocket 280
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	2.6170	1.9686	1.2394	53	17	A glowing night scene features illuminated pathways and structures, set against a dark sky.
+scene camera 336
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	3.5670	2.7244	1.9376	65	20	A man in a dark background with a cityscape and a bridge, suggesting an urban setting.
+scene camera 280
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	3.2062	2.1423	1.4136	54	26	The image shows a scenic landscape with distant hills and a clear sky, evoking a sense of open space and natural beauty.
+scene camera native
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	6.2221	4.9034	3.8585	93	32	A person in a dark suit leans forward, focusing on a camera mounted on a tripod, set against a sepia-toned outdoor scene with distant buildings.
+scene hopper 280
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	3.0731	2.1650	1.4161	54	22	A man in a black suit and helmet sits behind a futuristic backdrop with glowing lights and an ice sculpture.
+scene hopper native
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	14.5501	13.5319	10.9403	217	25	An elderly man in a military uniform and cap stands before an American flag, his face framed by the stars and stripes.
+scene hopper 336
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	3.7638	2.7475	1.9650	65	25	A seated man in a suit with a helmet and flags behind him stands in a backdrop of stylized, symbolic imagery.
+scene page native
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	5.8276	5.0377	3.9249	95	20	The image displays a text block on a white background, explaining region-based segmentation with pixel markers.
+scene page 336
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	3.2515	2.5722	1.8163	61	18	The image displays a block of text on a white background, with no physical surroundings.
+scene page 280
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	2.9105	2.2540	1.5122	57	18	The image displays a block of text on a white background, with no physical surroundings.
+scene astronaut 336
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	3.9564	2.7291	1.9366	65	30	A person in an orange outfit with a brain-like accessory stands in front of a backdrop featuring flags and icons, creating a playful, themed scene.
+scene astronaut 280
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	3.0113	2.1462	1.4133	54	21	A woman with a blurred face stands in a backdrop of safety and security, surrounded by safety icons.
+scene astronaut native
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	5.8354	4.9207	3.8737	93	23	A smiling astronaut in an orange suit stands before a starship and flag, with a helmet in the foreground.
+scene galaxies 280
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	2.8696	2.1689	1.4272	54	18	A cluster of glowing, glowing orbs floats in a dark, starry expanse.
+scene galaxies native
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	5.6558	4.8142	3.7855	92	21	A vibrant, star-filled space scene with glowing orbs and nebulae forms a mesmerizing backdrop.
+scene galaxies 336
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	3.5734	2.7434	1.9543	65	20	A dense cluster of glowing lights forms a mysterious backdrop, surrounded by faint, ethereal shadows.
+scene coffee native
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	6.2467	5.4946	4.2354	99	19	A warm amber cup sits on a glowing red saucer, resting on a wooden table.
+scene coffee 336
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	4.0329	2.6937	1.9305	64	32	A warm-toned cup of amber liquid sits on a red saucer, with a small metallic charm beside it, all arranged on a textured wooden table.
+scene coffee 280
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	2.8061	1.9855	1.2540	53	21	A red and yellow divided diagram with icons sits on a wooden surface, framed by simple geometric shapes.
+scene motorcycle 336
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	3.6857	2.7238	1.9523	64	24	The image shows a futuristic scene with red and black futuristic vehicles and structures, set against a dark, industrial backdrop.
+scene motorcycle 280
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	2.9663	1.9869	1.2446	53	23	The image shows a grid of squares forming a matrix, with text overlaid on it suggesting data or information.
+scene motorcycle native
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	6.3739	5.5373	4.2790	99	21	A red and silver motorcycle is parked indoors, surrounded by warm-toned, textured walls and shadows.

@@ -13,5 +13,6 @@ Use one Markdown note per experiment. Start with the hypothesis and control. Aft
 | [007 — Audit the proposed optimizations](007-review.md) | Recounts the vision graph and checks each proposed change against measurements and runtime source. |
 | [008 — Compare MNN on CPU, OpenCL and Vulkan](008-mnn.md) | CPU produced a correct scene description in 2.71 s with one 280 overview. Native-size OpenCL finished in 10.00 s warm. |
 | [009 — Profile MNN on the Redmi CPU](009-mnn-cpu.md) | Native 448 took 6.05 s across ten warm requests. Tested eight scenes and measured worker placement. |
+| [010 — Quantize MNN vision to four bits](010-mnn-four-bit-vision.md) | A smaller encoder ran slower and lost the rocket. Keep eight-bit vision. |
 
 Earlier work is indexed in the [experiment timeline](../README.md) and [reproduction details](../docs/reproduction-details.md). Raw runs live in [results](../results/).

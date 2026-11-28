@@ -25,6 +25,11 @@ def main():
         choices=("on", "off"),
         help="Use the conversation API with reusable KV",
     )
+    parser.add_argument(
+        "--q4-vision",
+        action="store_true",
+        help="Use the experimental visual-q4.mnn weights",
+    )
     args = parser.parse_args()
     if args.threads < 1 or (
         args.vision_threads is not None and args.vision_threads < 1
@@ -51,6 +56,9 @@ def main():
         case += f"-attn{args.attention_mode}"
     if args.chat_cache:
         case += "-chat-" + args.chat_cache
+    if args.q4_vision:
+        case += "-q4"
+        config["visual_model"] = "visual-q4.mnn"
     metadata_name = f"metadata-{case}.json"
     config.update(
         llm_config=metadata_name,

@@ -1,0 +1,3 @@
+319969274 model/visual-q4.mnn.weight
+cadf097f887c3cb61352cbe632718630aeb879e86acd80131dd1a3f3831c5f74  model/visual-q4.mnn
+1e5085e30e25414b0064427aa8e3703c68c3b8c822088acef550959a1398f4bc  model/visual-q4.mnn.weight
