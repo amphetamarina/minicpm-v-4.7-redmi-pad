@@ -49,6 +49,8 @@ Capping the natural-list reader at one view preserved **10/10 exact marked hands
 
 The ten marked row images already fit in one native view. The faster times compared with the earlier 7.31 s session therefore do not establish a cap-induced speedup on those rows. The cap's measurable advantage is on images such as the whole portrait, which otherwise cross the slicing threshold. [All 24 answers for single-view 448](../results/redmi-policy/followup/033-natural448-quality.jsonl)
 
+At 392 with the natural grammar, the marked row took 4.64 s median and the square grid took 4.60 s. Both scored **7/10 exact hands**. The grid recognized 47/50 cards, versus 45/50 for the row. At 364, the row also scored 7/10 in 4.39 s. These lower-resolution results do not reach the 10/10 hand target. [392 answers](../results/redmi-policy/followup/034-natural392-quality.jsonl) · [364 answers](../results/redmi-policy/followup/035-natural364-quality.jsonl)
+
 ## All 18 scene inputs
 
 The exposure pair extends the suite to 18 inputs from 17 source photographs. The native and capped 448 policies each identified 16/18 main subjects, with five captions containing a material error. At 392 the model identified 15/18, also with five captions containing an error. At 364 and 336, 11/18 captions had a material error. A darkened daytime street became an evening street at both small sizes. The lighting treatment makes the time-of-day claim unsupported.
