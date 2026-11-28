@@ -1,0 +1,3 @@
+VmHWM:	 4137672 kB
+VmRSS:	 4116680 kB
+MemAvailable:    1567164 kB

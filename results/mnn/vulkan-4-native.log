@@ -1,0 +1,9 @@
+[ 3081.143214] (caption) Successfully parsed 2 environment variable(s) from /vendor/etc/mali_platform.config.
+Could not open module param file '/sys/module/mali_kbase/parameters/large_page_conf'
+[ 3081.148770] (caption) Successfully parsed 2 environment variable(s) from /vendor/etc/mali_platform.config.
+Could not open module param file '/sys/module/mali_kbase/parameters/large_page_conf'
+[ 3081.156643] (caption) Successfully parsed 2 environment variable(s) from /vendor/etc/mali_platform.config.
+Could not open module param file '/sys/module/mali_kbase/parameters/large_page_conf'
+[ 3081.163813] (caption) Successfully parsed 2 environment variable(s) from /vendor/etc/mali_platform.config.
+[ 3083.499142] (caption) Successfully parsed 2 environment variable(s) from /vendor/etc/mali_platform.config.
+[ 3083.509875] (caption) Successfully parsed 2 environment variable(s) from /vendor/etc/mali_platform.config.

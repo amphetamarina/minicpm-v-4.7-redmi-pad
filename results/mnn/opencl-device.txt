@@ -1,0 +1,5 @@
+lrwx------ 1 shell shell 64 2026-11-28 10:58 5 -> /dev/mali0
+lr-x------ 1 shell shell 64 2026-11-28 10:58 9 -> anon_inode:malitl_17939_0xb400007cfd28f4d0
+/data/local/tmp/poker-mnn/lib/libMNN_CL.so
+/vendor/lib64/egl/mt6789/libGLES_mali.so
+/vendor/lib64/libOpenCL.so

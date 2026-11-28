@@ -1,0 +1,14 @@
+./caption model/bench-vulkan-4-native.json /data/local/tmp/poker-mnn/rocket.png 
+lr-x------ 1 shell shell 64 2026-11-28 11:02 10 -> anon_inode:malitl_18833_0xb40000701fa079d8
+lrwx------ 1 shell shell 64 2026-11-28 11:02 6 -> /dev/mali0
+/data/local/tmp/poker-mnn/lib/libMNN_CL.so
+/data/local/tmp/poker-mnn/lib/libMNN_Vulkan.so
+/system/lib64/libvulkan.so
+/vendor/lib64/egl/mt6789/libGLES_mali.so
+11-28 11:02:55.548 18833 18833 I MNNJNI  : The device supports: i8sdot:1, fp16:1, i8mm: 0, sve2: 0, sme2: 0, perfCores: 0
+11-28 11:02:55.611 18833 18833 I mali    : Successfully parsed 2 environment variable(s) from /vendor/etc/mali_platform.config.
+11-28 11:02:55.616 18833 18833 I mali    : Successfully parsed 2 environment variable(s) from /vendor/etc/mali_platform.config.
+11-28 11:02:55.624 18833 18833 I mali    : Successfully parsed 2 environment variable(s) from /vendor/etc/mali_platform.config.
+11-28 11:02:55.632 18833 18833 I mali    : Successfully parsed 2 environment variable(s) from /vendor/etc/mali_platform.config.
+11-28 11:02:57.967 18833 18833 I mali    : Successfully parsed 2 environment variable(s) from /vendor/etc/mali_platform.config.
+11-28 11:02:57.978 18833 18833 I mali    : Successfully parsed 2 environment variable(s) from /vendor/etc/mali_platform.config.

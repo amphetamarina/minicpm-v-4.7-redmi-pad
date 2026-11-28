@@ -1,0 +1,8 @@
+[ 2790.301488] (caption) Successfully parsed 2 environment variable(s) from /vendor/etc/mali_platform.config.
+[ 2790.303267] (caption) Successfully parsed 2 environment variable(s) from /vendor/etc/mali_platform.config.
+Could not open module param file '/sys/module/mali_kbase/parameters/large_page_conf'
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	164.9613	161.5248	153.7439	99	27	A white rocket stands upright on a launch pad, flanked by tall metal towers and illuminated by bright lights against a twilight sky.
+1	9.8702	7.1564	5.5982	99	27	A white rocket stands upright on a launch pad, flanked by tall metal towers and illuminated by bright lights against a twilight sky.
+2	10.0806	7.3731	5.8264	99	27	A white rocket stands upright on a launch pad, flanked by tall metal towers and illuminated by bright lights against a twilight sky.
+3	9.9981	7.2839	5.7096	99	27	A white rocket stands upright on a launch pad, flanked by tall metal towers and illuminated by bright lights against a twilight sky.

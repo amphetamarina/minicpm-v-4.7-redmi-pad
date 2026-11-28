@@ -1,0 +1,5 @@
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	2.6271	1.7327	1.0533	44	19	A solitary building stands alone in a dark, empty night, surrounded by shadows and silence.
+1	2.4910	1.6321	0.9877	44	19	A solitary building stands alone in a dark, empty night, surrounded by shadows and silence.
+2	2.4440	1.6372	0.9928	44	19	A solitary building stands alone in a dark, empty night, surrounded by shadows and silence.
+3	2.4421	1.6400	0.9856	44	19	A solitary building stands alone in a dark, empty night, surrounded by shadows and silence.
