@@ -199,7 +199,27 @@ def main():
         type=int,
         help="Upload width in pixels for the photo suite (default 448)",
     )
+    parser.add_argument(
+        "--experiment-backend",
+        choices=("stages", "trace"),
+        help="Load a b12818 Redmi profiling library from experiments/arm-kernel",
+    )
     args = parser.parse_args()
+    if args.experiment_backend and (
+        args.suite not in ("photos", "single-indices", "pack-indices")
+        or args.ocr
+        or args.q8
+        or args.fourfold
+    ):
+        parser.error(
+            "experiment backends require the reference poker model and a photo or index suite"
+        )
+    preload = ""
+    if args.experiment_backend:
+        preload = (
+            f"env LD_PRELOAD=/data/local/tmp/poker-001-{args.experiment_backend}.so "
+        )
+
     if args.photo_width is not None and (
         args.suite != "photos" or args.photo_width <= 0
     ):
@@ -259,7 +279,7 @@ def main():
         with tempfile.TemporaryFile() as log:
             command = (
                 f"cd {directory}/llama-b12818 && export LD_LIBRARY_PATH=. && "
-                f"echo $$ > {pidfile} && exec {affinity}./llama-server --alias {alias} -m ../{decoder} "
+                f"echo $$ > {pidfile} && exec {preload}{affinity}./llama-server --alias {alias} -m ../{decoder} "
                 f"--mmproj ../{projector} --host 127.0.0.1 --port 19284 "
                 f"-ngl 0 --no-mmproj-offload -t {threads} -tb {threads} -np 1 -c {context_size} --no-warmup"
             )
@@ -285,7 +305,9 @@ def main():
                 if args.suite == "angle-hands":
                     from angle_hands import compare
 
-                    compare(url, ROOT / "fixtures" / "angles", request_image, corner_code)
+                    compare(
+                        url, ROOT / "fixtures" / "angles", request_image, corner_code
+                    )
                     return
                 if args.suite in INDEX_SUITES:
                     from unordered_hands import compare
@@ -380,6 +402,11 @@ def main():
                         f'p=$(cat {pidfile}); if [ "$(cat /proc/$p/comm 2>/dev/null)" = llama-server ]; then kill $p; fi',
                     )
                 proc.wait(timeout=15)
+                if args.experiment_backend in ("trace", "stages"):
+                    log.seek(0)
+                    for line in log:
+                        if line.startswith((b"NODE\t", b"STAGE\t")):
+                            sys.stderr.buffer.write(line)
                 adb("shell", "rm -f " + pidfile)
     finally:
         adb("forward", "--remove", "tcp:" + port)
