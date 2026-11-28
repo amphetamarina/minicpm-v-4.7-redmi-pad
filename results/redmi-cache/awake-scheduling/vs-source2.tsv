@@ -1,0 +1,4 @@
+variant	n	vision_s	end_to_end_s	decode_ms_per_token	vision_gain_pct	total_gain_pct	thermal_status_max	speed_gate
+source2	10	3.880	6.114	38.32	0.0	0.0	0	False
+queue1	10	3.003	4.814	38.66	22.6	21.3	0	False
+prefill	10	3.860	5.673	38.54	0.5	7.2	0	False

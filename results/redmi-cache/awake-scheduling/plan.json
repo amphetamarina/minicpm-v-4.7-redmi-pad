@@ -1,0 +1,198 @@
+{
+  "variants": [
+    {
+      "name": "source2",
+      "size": 448,
+      "slices": 9,
+      "grammar": true,
+      "natural_grammar": true,
+      "workers": 2,
+      "power": "high",
+      "affinity": "c0",
+      "libs": "phase2-lib",
+      "env": {},
+      "config": {
+        "little_core_rate": 50
+      }
+    },
+    {
+      "name": "queue1",
+      "size": 448,
+      "slices": 9,
+      "grammar": true,
+      "natural_grammar": true,
+      "workers": 8,
+      "power": "high",
+      "affinity": "",
+      "libs": "phase2-lib",
+      "env": {
+        "REDMI_PIN": 1,
+        "REDMI_SPLIT": 1,
+        "REDMI_TILE_GRAIN": 1
+      },
+      "config": {
+        "little_core_rate": 100
+      }
+    },
+    {
+      "size": 448,
+      "slices": 9,
+      "grammar": true,
+      "natural_grammar": true,
+      "workers": 8,
+      "affinity": "",
+      "power": "high",
+      "libs": "prefill-lib",
+      "name": "prefill",
+      "env": {
+        "REDMI_PIN": 1,
+        "REDMI_SPLIT": 1,
+        "REDMI_TILE_GRAIN": 1
+      },
+      "config": {
+        "little_core_rate": 100,
+        "redmi_separate_vision": true
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "variant": "source2",
+      "series": "sustained",
+      "items": [
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ]
+      ]
+    },
+    {
+      "variant": "queue1",
+      "series": "sustained",
+      "items": [
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ]
+      ]
+    },
+    {
+      "variant": "prefill",
+      "series": "sustained",
+      "items": [
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ],
+        [
+          "rocket",
+          "scene"
+        ]
+      ]
+    }
+  ]
+}
