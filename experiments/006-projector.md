@@ -37,3 +37,17 @@ python3 benchmark.py image-description --padded-projector q8 --overview-size 280
 ```
 
 Use `--caption-threads 8` for the eight-thread comparison. The native-size control restores only the image-size metadata on a copy of the original Q8 projector. Only an explicit overview setting loads the experimental planner.
+
+
+## Native 448 with the padded Q8 projector
+
+On the same 448 × 298 rocket PNG, this combination took **12.52 s** at six threads and **13.65 s** at two threads pinned to the A76s, after an excluded warmup. Prompt times were 10.92 and 12.08 s. Both used 99 prompt tokens and identified the rocket, towers and lights. A second series including the first request gave 12.59 and 13.65 s. MNN at the same native size and two pinned cores took 6.05 s. The comparison matches the image, question, greedy decoding, native planner and nominal weight widths. GGUF uses Q8_0 vision and Q4_K_M language while the MNN deployment uses its own weights, kernels and direct API. This is a deployment comparison. [Six-thread warm run](../results/mnn-cpu/llama-warm-six.jsonl) · [Two-thread warm run](../results/mnn-cpu/llama-warm-two.jsonl) · [MNN](009-mnn-cpu.md)
+
+The padding utility now writes the extra feed-forward rows and bias elements explicitly. Regenerating the previous padded F16 and Q8 files produced identical SHA-256 hashes. The native test then changed the image-size metadata in a separate Q8 copy. [Before and after hashes](../results/mnn-cpu/gguf-padding.sha256)
+
+```bash
+python3 experiments/padded-projector/prepare.py
+./prepare.sh native-448-padded-q8
+python3 benchmark.py image-description --native-448 --padded-projector q8 --caption-warmup --caption-threads 6
+python3 benchmark.py image-description --native-448 --padded-projector q8 --caption-warmup --caption-threads 2 --redmi-big-cores
+```

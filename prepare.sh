@@ -38,11 +38,17 @@ vision)
     projector_file=mmproj-model-f16.gguf
     projector_sha=fb9cc047a3cdad5317fd8433a4aeda2d22f00f02ca4bd93b34ad84165b25a900
     ;;
-native-448)
-    adb shell "cd $device && test -f vision-336.gguf && mkdir setup.lock"
+native-448|native-448-padded-q8)
+    source_projector=vision-336.gguf
+    destination=vision-native448.gguf
+    if [[ $variant == native-448-padded-q8 ]]; then
+        source_projector=vision-padded-q8.gguf
+        destination=vision-padded-q8-native448.gguf
+    fi
+    adb shell "cd $device && test -f $source_projector && mkdir setup.lock"
     trap 'adb shell "rmdir $device/setup.lock" >/dev/null' EXIT
-    adb shell "cd $device && cp vision-336.gguf vision.tmp"
-    set_image_size 448 vision-native448.gguf 336
+    adb shell "cd $device && cp $source_projector vision.tmp"
+    set_image_size 448 "$destination" 336
     exit 0
     ;;
 4x-224)
@@ -74,7 +80,7 @@ ocr)
     projector_sha=ceed82261b3b1380c3165f8b37c10117a50093be1362cbfeeb692fa036444682
     device=$device-ocr
     ;;
-*) echo 'Usage: ./prepare.sh [vision|q8|ocr|4x-224|thinking|native-448]' >&2; exit 2 ;;
+*) echo 'Usage: ./prepare.sh [vision|q8|ocr|4x-224|thinking|native-448|native-448-padded-q8]' >&2; exit 2 ;;
 esac
 adb get-state >/dev/null
 fetch runtime.tar.gz https://github.com/ggml-org/llama.cpp/releases/download/b12818/llama-b12818-bin-android-arm64.tar.gz e43759f5180b4c1e61a92799e9963ef2a81f0e10a2cfbf3d9d758a0e7adbfbde

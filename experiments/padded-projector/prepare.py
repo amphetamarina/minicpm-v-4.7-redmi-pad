@@ -48,12 +48,17 @@ def layout(header):
             shape[shape.index(4304)] = 4320
             struct.pack_into("<" + "Q" * rank, header, pos, *shape)
         struct.pack_into("<Q", header, pos + rank * 8 + 4, dest)
-        plan.append((source, dest, rows, row_bytes, extra))
-        dest += (math.prod(shape) // block * size + 31) // 32 * 32
+        length = math.prod(shape) // block * size
+        tail = length - rows * (row_bytes + extra)
+        assert tail >= 0
+        plan.append((source, dest, rows, row_bytes, extra, tail))
+        dest += (length + 31) // 32 * 32
         pos += rank * 8 + 12
     assert modified == 27 * 3
     start = (pos + 31) // 32 * 32
-    return header[:start], [(a + start, b + start, r, w, p) for a, b, r, w, p in plan]
+    return header[:start], [
+        (a + start, b + start, r, w, p, tail) for a, b, r, w, p, tail in plan
+    ]
 
 
 def shell(cmd):
@@ -91,7 +96,7 @@ def main():
         )
         (root / "header").write_bytes(header)
         (root / "plan").write_text(
-            "".join("%d %d %d %d %d\n" % entry for entry in plan)
+            "".join("%d %d %d %d %d %d\n" % entry for entry in plan)
         )
         shell("mkdir pad-work")
         try:

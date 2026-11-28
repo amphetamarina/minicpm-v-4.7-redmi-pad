@@ -1,0 +1,6 @@
+# before explicit zero writes
+8b756432a930a39a7ea3aa3b3080f84b3e13a47de7a8a7193559dbf70ca1c23c  vision-padded-f16.gguf
+65c69aa06a0166a05d0aac4fc6db22a3e24dc1ddf2f98fe2b22320a77cbe303c  vision-padded-q8.gguf
+# after explicit zero writes
+8b756432a930a39a7ea3aa3b3080f84b3e13a47de7a8a7193559dbf70ca1c23c  vision-padded-f16.gguf
+65c69aa06a0166a05d0aac4fc6db22a3e24dc1ddf2f98fe2b22320a77cbe303c  vision-padded-q8.gguf

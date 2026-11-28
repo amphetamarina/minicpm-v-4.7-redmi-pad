@@ -219,18 +219,25 @@ def main():
     parser.add_argument(
         "--caption-threads",
         type=int,
-        choices=(6, 8),
+        choices=(2, 6, 8),
         help="Set CPU threads for the single-image description",
     )
     parser.add_argument(
         "--native-448",
         action="store_true",
-        help="Use the stock projector with its original image-size metadata",
+        help="Use the original image-size metadata for the native caption planner",
+    )
+    parser.add_argument(
+        "--caption-warmup",
+        action="store_true",
+        help="Send one unmeasured image description before the three timed requests",
     )
     args = parser.parse_args()
+    if args.caption_warmup and args.suite != "image-description":
+        parser.error("--caption-warmup requires image-description")
     if args.native_448 and (
         args.suite != "image-description"
-        or args.padded_projector
+        or args.padded_projector not in (None, "q8")
         or args.fourfold
         or args.ocr
         or args.overview_size
@@ -274,8 +281,13 @@ def main():
     affinity = ""
     threads = args.caption_threads or 6
     if args.redmi_big_cores:
-        if args.suite != "photos":
-            parser.error("--redmi-big-cores requires the photos suite")
+        if args.suite not in (
+            "photos",
+            "image-description",
+        ) or args.caption_threads not in (None, 2):
+            parser.error(
+                "--redmi-big-cores requires photos or a two-thread image description"
+            )
         frequencies = adb(
             "shell", "cat /sys/devices/system/cpu/cpu[0-7]/cpufreq/cpuinfo_max_freq"
         )
@@ -293,7 +305,8 @@ def main():
     if args.native_448:
         projector = "vision-native448.gguf"
     if args.padded_projector:
-        projector = f"vision-padded-{args.padded_projector}.gguf"
+        suffix = "-native448" if args.native_448 else ""
+        projector = f"vision-padded-{args.padded_projector}{suffix}.gguf"
     if args.q8 and args.ocr:
         parser.error("--q8 applies to MiniCPM-V")
     decoder = "decoder-q8.gguf" if args.q8 else "model.gguf"
@@ -359,13 +372,15 @@ def main():
                         ROOT / "fixtures" / "rocket.jpg", f"scale={width}:-2"
                     )
                     prompt = "Describe the main subject and its surroundings in one short sentence."
-                    for repeat in range(1, 4):
+                    for repeat in range(0 if args.caption_warmup else 1, 4):
                         answer, seconds, timings = request_image(
                             url,
                             image,
                             prompt,
                             options={"temperature": 0, "seed": 42, "max_tokens": 64},
                         )
+                        if repeat == 0:
+                            continue
                         print(
                             json.dumps(
                                 dict(
@@ -374,6 +389,8 @@ def main():
                                     compression=4 if args.fourfold else 16,
                                     native_448=args.native_448,
                                     threads=threads,
+                                    pinned_big_cores=args.redmi_big_cores,
+                                    warmup_requests=int(args.caption_warmup),
                                     padded_projector=args.padded_projector,
                                     backend=args.experiment_backend,
                                     width=width,
