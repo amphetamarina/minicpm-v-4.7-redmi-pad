@@ -5,6 +5,8 @@ variant=${1:?Specify a profiling or kernel variant}
 case "$variant" in
     stages|trace) source_file=$variant.c ;;
     neon) source_file=neon-dot.c ;;
+    tile) source_file=tile.c ;;
+    check) source_file=check-tile.c ;;
     *) echo "Unknown profiling library: $variant" >&2; exit 2 ;;
 esac
 
@@ -17,7 +19,7 @@ for lib in libc libdl; do
     adb pull "/apex/com.android.runtime/lib64/bionic/$lib.so" "$build/$lib.so" >/dev/null
     libs+=("$build/$lib.so")
 done
-if [[ $variant == trace ]]; then
+if [[ $variant == trace || $variant == stages ]]; then
     curl -fsSL https://raw.githubusercontent.com/ggml-org/llama.cpp/b12818/ggml/include/ggml.h -o "$build/ggml.h"
     (cd "$build" && echo 'bfd8bc2c6e41a5f8affe50a2cb920c326fc54b5e2be9109975de2f1cf5fbe099  ggml.h' | sha256sum -c -) >&2
     adb pull "$device/libggml-base.so" "$build/libggml-base.so" >/dev/null

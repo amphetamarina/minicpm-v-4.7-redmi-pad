@@ -201,7 +201,7 @@ def main():
     )
     parser.add_argument(
         "--experiment-backend",
-        choices=("stages", "trace", "neon"),
+        choices=("stages", "trace", "neon", "tile", "check"),
         help="Load a b12818 Redmi profiling library from experiments/arm-kernel",
     )
     args = parser.parse_args()
@@ -402,10 +402,10 @@ def main():
                         f'p=$(cat {pidfile}); if [ "$(cat /proc/$p/comm 2>/dev/null)" = llama-server ]; then kill $p; fi',
                     )
                 proc.wait(timeout=15)
-                if args.experiment_backend in ("trace", "stages"):
+                if args.experiment_backend in ("trace", "stages", "check"):
                     log.seek(0)
                     for line in log:
-                        if line.startswith((b"NODE\t", b"STAGE\t")):
+                        if line.startswith((b"NODE\t", b"STAGE\t", b"CHECK\t")):
                             sys.stderr.buffer.write(line)
                 adb("shell", "rm -f " + pidfile)
     finally:
