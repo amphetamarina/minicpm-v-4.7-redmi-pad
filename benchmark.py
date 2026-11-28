@@ -173,7 +173,24 @@ def main():
         default=None,
         help="Temperature for the five-card photo comparison",
     )
+    parser.add_argument(
+        "--redmi-big-cores",
+        action="store_true",
+        help="Run the Redmi Pad 2 photo suite on CPU cores 6 and 7",
+    )
     args = parser.parse_args()
+    affinity = ""
+    threads = 6
+    if args.redmi_big_cores:
+        if args.suite != "photos":
+            parser.error("--redmi-big-cores requires the photos suite")
+        frequencies = adb(
+            "shell", "cat /sys/devices/system/cpu/cpu[0-7]/cpufreq/cpuinfo_max_freq"
+        )
+        if frequencies.split() != ["2000000"] * 6 + ["2200000"] * 2:
+            parser.error("unexpected CPU layout for Redmi Pad 2 affinity")
+        affinity = "taskset c0 "
+        threads = 2
     if args.photo_temperature is not None and args.suite != "photos":
         parser.error("--photo-temperature requires the photos suite")
     if args.prompts and args.suite not in ("hand-prompts", "hand-holdout"):
@@ -203,9 +220,9 @@ def main():
         with tempfile.TemporaryFile() as log:
             command = (
                 f"cd {directory}/llama-b12818 && export LD_LIBRARY_PATH=. && "
-                f"echo $$ > {pidfile} && exec ./llama-server --alias {alias} -m ../{decoder} "
+                f"echo $$ > {pidfile} && exec {affinity}./llama-server --alias {alias} -m ../{decoder} "
                 f"--mmproj ../{projector} --host 127.0.0.1 --port 19284 "
-                "-ngl 0 --no-mmproj-offload -t 6 -tb 6 -np 1 -c 1024 --no-warmup"
+                f"-ngl 0 --no-mmproj-offload -t {threads} -tb {threads} -np 1 -c 1024 --no-warmup"
             )
             if args.suite == "decoding":
                 command += " --reasoning auto --reasoning-budget 64 --reasoning-format deepseek"
