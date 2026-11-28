@@ -1,0 +1,11 @@
+library_sha256 2b283102fb630a058d1a5021fcc22a75bcad50427d9fca10bd84b0dfcc4db1f3
+kernel_address_range 0x276aa0 0x277870
+event	period	kernel_period	kernel_percent
+cpu-cycles:u	48063949509	29029858823	60.40
+instructions:u	90000787974	60088228525	66.76
+raw-ll-cache-miss-rd:u	1005224426	748038910	74.42
+raw-stall-backend:u	18662814508	9182377325	49.20
+vision_ipc 1.873
+backend_stalls_per_100_cycles 38.83
+ll_read_miss_events_per_pass 335074809
+64B_line_equivalent_GB_per_pass 21.445

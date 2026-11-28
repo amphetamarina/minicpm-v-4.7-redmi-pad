@@ -1,0 +1,50 @@
+[
+  {
+    "libs": "asm-lib",
+    "workers": 8,
+    "affinity": "",
+    "power": "high",
+    "config": {
+      "little_core_rate": 100
+    },
+    "env": {
+      "REDMI_PIN": 1,
+      "REDMI_SPLIT": 1,
+      "REDMI_TILE_GRAIN": 1,
+      "REDMI_ASM_MODE": 0
+    },
+    "name": "asmStock"
+  },
+  {
+    "libs": "asm-lib",
+    "workers": 8,
+    "affinity": "",
+    "power": "high",
+    "config": {
+      "little_core_rate": 100
+    },
+    "env": {
+      "REDMI_PIN": 1,
+      "REDMI_SPLIT": 1,
+      "REDMI_TILE_GRAIN": 1,
+      "REDMI_ASM_MODE": 1
+    },
+    "name": "bigOnly"
+  },
+  {
+    "libs": "asm-lib",
+    "workers": 8,
+    "affinity": "",
+    "power": "high",
+    "config": {
+      "little_core_rate": 100
+    },
+    "env": {
+      "REDMI_PIN": 1,
+      "REDMI_SPLIT": 1,
+      "REDMI_TILE_GRAIN": 1,
+      "REDMI_ASM_MODE": 2
+    },
+    "name": "dual"
+  }
+]

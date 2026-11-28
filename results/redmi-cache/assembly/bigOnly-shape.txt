@@ -1,0 +1,1 @@
+embedding 1 70 1024 (71680 float32 values)
