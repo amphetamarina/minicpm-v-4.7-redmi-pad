@@ -134,6 +134,7 @@ INDEX_SUITES = (
     "pack-indices",
     "split-indices",
     "single-indices",
+    "packed-codes",
 )
 
 

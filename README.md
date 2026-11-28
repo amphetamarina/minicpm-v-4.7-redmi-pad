@@ -72,5 +72,6 @@ For that reference command, each timer starts when the computer sends a prepared
 | 11. Ask for a short answer | At 448 pixels, asked for one rank and suit per line with thinking off. Allowed up to 1,536 tokens. | 1/10 exact hands (the diamond flush), 8.85 s median. All ten stopped on their own. [Short answers](results/describe-list.jsonl) |
 | 12. Score in any order and enlarge the labels | Preserved the corner pixels and tested the same photos with different layouts. | One enlarged row got 6/10 hands and 43/50 cards, 8.30 s median. [Compare layouts](docs/reproduction-details.md#recognizing-a-hand-in-any-order) |
 | 13. Read each located card separately | Made five fresh requests from the same photo. | 10/10 hands and 50/50 cards in 38.19 s median. [Individual answers](results/single-indices.jsonl) |
+| 14. Require five compact codes | Sent the five enlarged corners together and constrained the answer to five rank-and-suit codes. | 4/10 hands and 42/50 cards in 8.18 s median. Two hands were correct in under eight seconds. [Answers and timings](results/packed-codes.jsonl) |
 
 The seven-second single-card result and the original 180-second timeout involved different tasks. Steps 1 and 2 are the matched comparison. For exact commands, runtime settings and known limits, see the [reproduction details](docs/reproduction-details.md).

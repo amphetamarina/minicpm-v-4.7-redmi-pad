@@ -6,6 +6,7 @@ import time
 
 from describe_hands import LONG_PROMPTS
 from hand_score import read_list, score
+from hand_prompts import PROMPTS
 from photo_hands import HANDS, photo_input
 
 # Left and top of each corner on a 600-wide preview centered on a 600x350 canvas.
@@ -63,6 +64,8 @@ def compare(url, fixtures, request_image, corner_code, mode):
     prompt = LONG_PROMPTS["short_list"]
     if mode == "any-order":
         prompt = "Name the five visible cards in any order, one per line. Give each rank and suit. Stop after the fifth card."
+    if mode == "packed-codes":
+        prompt = PROMPTS["copy_five"]
     if mode == "single-indices":
         prompt = (
             "Identify this playing card. Answer with just the rank and suit in words."
@@ -86,12 +89,17 @@ def compare(url, fixtures, request_image, corner_code, mode):
                 url,
                 image,
                 prompt,
+                count=5 if mode == "packed-codes" else 0,
                 options={"temperature": 0, "seed": 42, "max_tokens": 1536},
                 details=True,
             )
             choice = response["choices"][0]
             answer = choice["message"]["content"].strip()
-            cards.extend(read_list(answer, corner_code))
+            cards.extend(
+                answer.split()
+                if mode == "packed-codes"
+                else read_list(answer, corner_code)
+            )
             answers.append(
                 dict(
                     text=answer,
