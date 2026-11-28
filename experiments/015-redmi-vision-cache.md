@@ -1,0 +1,33 @@
+# 015 — Where the Redmi vision encoder spends time
+
+Phase 2 selected two Cortex-A76 cores. This study profiles the matching MNN 3.6.2 source build on the same native 448 rocket image. It uses the published 8-bit vision weights and 4-bit language weights. The three measured image windows follow an excluded warmup.
+
+## CPU samples and operator timings
+
+The complete eight-bit dot-product kernel accounted for **57.78% of sampled vision cycles** and **71.48% of last-level read-miss events**. Vision retired 1.563 instructions per cycle. Each image averaged 289.4 million last-level read-miss events. Multiplying by an assumed 64-byte line gives 18.52 GB of line equivalents. These counters alone cannot establish physical DRAM traffic, cache capacity or which kind of stall dominates. In the earlier SDK recording the same complete kernel accounted for 61.34% of cycles. The earlier 46.4% estimate covered six instruction addresses. The analyzer matches the complete assembly object byte-for-byte inside each measured library, then sums its sampled PCs. [New profile](../results/redmi-cache/profile/reference-counters.txt) · [Earlier SDK profile](../results/redmi-cache/profile/earlier-sdk-counters.txt)
+
+The secondary SDK addresses have several distinct jobs. The loop around 0x22d7c4 adds FP16 vectors, the loops around 0x22db24 and 0x22db5c multiply them, and the loop around 0x22fc78 copies vectors with a stride. A sampled program counter can land beside the instruction responsible for an event. [Instruction excerpts](../results/redmi-cache/profile/sdk-secondary-loops.txt)
+
+A separate diagnostic timed 975 operations per image in three real encoder calls. The feed-forward up/down projections took 808/722 ms. Query, key and value projections together took 792 ms. The expanded GELU expression took 380 ms, the intermediate merger took 326 ms and LayerNorm took 28 ms. Each figure is the median of the per-image totals for that group. The native CPU graph already represents LayerNorm as one operator. Removing all of its measured time would save about 0.6% of operator time. The cache experiment changes output-channel block width; the graph experiments target repeated Q/K/V packing and GELU's intermediate passes. [Operator breakdown](../results/redmi-cache/profile/ops-summary.tsv) · [Raw timings](../results/redmi-cache/profile/ops.tsv.gz)
+
+## Reproduce the profile
+
+Use the source and device setup from experiment 014. Build the operator diagnostic with NDK r27c. It requests the debug executor only for this separate profiling process. The timing comparisons use the regular reader.
+
+```sh
+"$ndkbin/clang++" --target=aarch64-linux-android28 -O2 -std=c++17 \
+  -I"$src/include" -I"$src/transformers/llm/engine/include" \
+  experiments/mnn/redmi/profile/vision-ops.cpp -L"$sdk" \
+  -Wl,--allow-shlib-undefined -lllm -lMNN_Express -lMNN -o vision-ops
+adb push vision-ops experiments/mnn/redmi/profile/counters.sh "$device/"
+adb shell 'cd /data/local/tmp/poker-mnn && sh counters.sh model/study-source2-scene.json redmi-reference'
+adb shell 'cd /data/local/tmp/poker-mnn && LD_LIBRARY_PATH=./phase2-lib:./lib taskset c0 ./vision-ops model/study-source2-scene.json "$PWD/rocket.png" >ops.tsv 2>ops.stats'
+```
+
+Pull the report and the operator timings, then run the following host checks. The kernel analyzer needs pyelftools and the exact matching Android library and assembly object.
+
+```sh
+python3 experiments/mnn/redmi/profile/kernel-counters.py reference.pc.csv "$lib" "$obj" /data/local/tmp/poker-mnn/phase2-lib/libMNN.so 3
+gzip -nc ops.tsv >ops.tsv.gz
+python3 experiments/mnn/redmi/profile/ops-report.py ops.tsv.gz
+```

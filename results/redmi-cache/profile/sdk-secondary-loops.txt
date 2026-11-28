@@ -1,0 +1,101 @@
+22d7ac:      	cbz	w4, 0x22d820 <_ZN3MNN19MNNGetCoreFunctionsEv+0x68720>
+22d7b0:      	cmn	w4, #0x1
+22d7b4:      	b.ne	0x22d858 <_ZN3MNN19MNNGetCoreFunctionsEv+0x68758>
+22d7b8:      	cmp	w3, #0x8
+22d7bc:      	b.lt	0x22d7d8 <_ZN3MNN19MNNGetCoreFunctionsEv+0x686d8>
+22d7c0:      	ldr	q0, [x1], #0x10
+22d7c4:      	subs	w9, w9, #0x1
+22d7c8:      	ldr	q1, [x2], #0x10
+22d7cc:      	fadd	v0.8h, v0.8h, v1.8h
+22d7d0:      	str	q0, [x19], #0x10
+22d7d4:      	b.ne	0x22d7c0 <_ZN3MNN19MNNGetCoreFunctionsEv+0x686c0>
+22d7d8:      	cmp	w8, #0x1
+22d7dc:      	b.lt	0x22d8b8 <_ZN3MNN19MNNGetCoreFunctionsEv+0x687b8>
+22d7e0:      	lsl	w20, w8, #1
+22d7e4:      	add	x0, sp, #0x30
+22d7e8:      	mov	x21, x2
+22d7ec:      	mov	w3, #0x10               // =16
+22daac:      	cmp	w3, #0x8
+22dab0:      	b.lt	0x22dacc <_ZN3MNN19MNNGetCoreFunctionsEv+0x689cc>
+22dab4:      	ldr	q0, [x1], #0x10
+22dab8:      	subs	w9, w9, #0x1
+22dabc:      	ldr	q1, [x2], #0x10
+22dac0:      	fmul	v0.8h, v0.8h, v1.8h
+22dac4:      	str	q0, [x19], #0x10
+22dac8:      	b.ne	0x22dab4 <_ZN3MNN19MNNGetCoreFunctionsEv+0x689b4>
+22dacc:      	cmp	w8, #0x1
+22dad0:      	b.lt	0x22dbac <_ZN3MNN19MNNGetCoreFunctionsEv+0x68aac>
+22dad4:      	lsl	w20, w8, #1
+22dad8:      	add	x0, sp, #0x30
+22dadc:      	mov	x21, x2
+22dae0:      	mov	w3, #0x10               // =16
+22dae4:      	mov	x2, x20
+22dae8:      	bl	0x2554a0 <__memcpy_chk@plt>
+22daec:      	add	x0, sp, #0x20
+22daf0:      	mov	x1, x21
+22daf4:      	mov	x2, x20
+22daf8:      	mov	w3, #0x10               // =16
+22dafc:      	bl	0x2554a0 <__memcpy_chk@plt>
+22db00:      	ldp	q1, q0, [sp, #0x20]
+22db04:      	add	x1, sp, #0x10
+22db08:      	fmul	v0.8h, v0.8h, v1.8h
+22db0c:      	str	q0, [sp, #0x10]
+22db10:      	b	0x22dba0 <_ZN3MNN19MNNGetCoreFunctionsEv+0x68aa0>
+22db14:      	ld1r	{ v1.8h }, [x1]
+22db18:      	cmp	w3, #0x8
+22db1c:      	b.lt	0x22db34 <_ZN3MNN19MNNGetCoreFunctionsEv+0x68a34>
+22db20:      	ldr	q0, [x2], #0x10
+22db24:      	subs	w9, w9, #0x1
+22db28:      	fmul	v0.8h, v1.8h, v0.8h
+22db2c:      	str	q0, [x19], #0x10
+22db30:      	b.ne	0x22db20 <_ZN3MNN19MNNGetCoreFunctionsEv+0x68a20>
+22db34:      	cmp	w8, #0x1
+22db38:      	b.lt	0x22dbac <_ZN3MNN19MNNGetCoreFunctionsEv+0x68aac>
+22db3c:      	lsl	w20, w8, #1
+22db40:      	add	x0, sp, #0x30
+22db44:      	mov	x1, x2
+22db48:      	b	0x22db7c <_ZN3MNN19MNNGetCoreFunctionsEv+0x68a7c>
+22db4c:      	ld1r	{ v1.8h }, [x2]
+22db50:      	cmp	w3, #0x8
+22db54:      	b.lt	0x22db6c <_ZN3MNN19MNNGetCoreFunctionsEv+0x68a6c>
+22db58:      	ldr	q0, [x1], #0x10
+22db5c:      	subs	w9, w9, #0x1
+22db60:      	fmul	v0.8h, v1.8h, v0.8h
+22db64:      	str	q0, [x19], #0x10
+22fc44:      	lsl	x15, x13, #1
+22fc48:      	and	x13, x2, #0xfffffffc
+22fc4c:      	add	x5, x1, #0x20
+22fc50:      	mov	x6, x0
+22fc54:      	mov	x7, xzr
+22fc58:      	mov	x19, x5
+22fc5c:      	mov	x20, x6
+22fc60:      	ldur	q0, [x19, #-0x20]
+22fc64:      	add	x7, x7, #0x4
+22fc68:      	cmp	x7, x13
+22fc6c:      	str	q0, [x20]
+22fc70:      	ldur	q0, [x19, #-0x10]
+22fc74:      	str	q0, [x20, x17]
+22fc78:      	ldr	q0, [x19]
+22fc7c:      	str	q0, [x20, x16]
+22fc80:      	ldr	q0, [x19, #0x10]
+22fc84:      	add	x19, x19, #0x40
+22fc88:      	str	q0, [x20, x15]
+22fc8c:      	add	x20, x20, x14
+22fc90:      	b.lo	0x22fc60 <_ZN3MNN19MNNGetCoreFunctionsEv+0x6ab60>
+22fc94:      	add	x12, x12, #0x1
+22fc98:      	add	x6, x6, #0x10
+22fc9c:      	add	x5, x5, x4
+230a50:      	b.lt	0x230a80 <_ZN3MNN19MNNGetCoreFunctionsEv+0x6b980>
+230a54:      	and	x2, x29, #0x1
+230a58:      	mov	x9, xzr
+230a5c:      	lsl	x2, x2, #2
+230a60:      	add	x8, x2, w8, sxtw #2
+230a64:      	add	x2, x20, x8
+230a68:      	ldr	w8, [x2]
+230a6c:      	add	x2, x2, x16
+230a70:      	str	w8, [x0, x9]
+230a74:      	add	x9, x9, #0x4
+230a78:      	cmp	x28, x9
+230a7c:      	b.ne	0x230a68 <_ZN3MNN19MNNGetCoreFunctionsEv+0x6b968>
+230a80:      	mov	w8, w26
+230a84:      	tbz	w24, #0x0, 0x230a9c <_ZN3MNN19MNNGetCoreFunctionsEv+0x6b99c>

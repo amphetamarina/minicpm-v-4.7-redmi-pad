@@ -1,0 +1,128 @@
+Cmdline: /system/bin/simpleperf record --clockid monotonic -e cpu-cycles:u,instructions:u,raw-ll-cache-miss-rd:u,raw-stall-backend:u -f 250 -o redmi-reference.perf taskset c0 ./cpu-caption model/study-source2-scene.json /data/local/tmp/poker-mnn/rocket.png
+Arch: arm64
+Event: cpu-cycles:u (type 0, config 0)
+Samples: 7036
+Event count: 57572941858
+
+Overhead  Shared Object                                   Symbol
+44.83%    /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  L8LoopSz_TILE_12
+7.35%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  LoopL2
+4.71%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNN::MNNUnpackTransposeInt16C8(short*, short const*, unsigned long, unsigned long, int*)
+4.71%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNNExp
+4.37%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  L8Tile12Quan
+4.24%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  void MNN::Arm82Binary<MNN::VecBinaryMul>(void*, void const*, void const*, int, int)
+3.30%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  void MNN::_Arm82MNNPackC4ForMatMul_A<12, 4>(signed char*, signed char const**, int const*, int const*)
+2.06%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNNDequantizeFP16(short const*, float*, unsigned long)
+2.01%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_ADD_DSTV
+1.81%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  void MNN::Arm82Binary<MNN::VecBinaryAdd>(void*, void const*, void const*, int, int)
+1.71%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  LoopX
+1.52%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  LoopSz_12
+1.49%     /apex/com.android.runtime/lib64/bionic/libc.so  __memcpy_aarch64_simd
+1.45%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  Loop4
+1.38%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNN::MNNPackTransposeInt16C8(short*, short const*, unsigned long, unsigned long, int*)
+1.34%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_POST
+1.34%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNNTranspose16Bit
+1.29%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  LoopSz_24
+1.22%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  L8LoopSz_TILE_4
+1.21%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_L8_ACCUM_BUFFER
+1.17%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_STORE
+0.66%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_L8_MLA_TERM
+0.51%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  void MNN::FP16VecUnary<MNN::VecSquare>(void*, void const*, int)
+0.47%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNNTanh
+0.40%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_CVT_FP16
+0.36%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  LoopLR
+0.36%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  void executeVec<VecBinaryMul<MNN::Math::Vec<float, 4>>, MNN::Math::Vec<float, 4>, 4, float, float>(void*, void const*, void const*, int, int)
+
+Event: instructions:u (type 0, config 1)
+Samples: 6685
+Event count: 90013599411
+
+Overhead  Shared Object                                   Symbol
+52.09%    /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  L8LoopSz_TILE_12
+10.42%    /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  LoopL2
+6.06%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  L8Tile12Quan
+5.46%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  void MNN::_Arm82MNNPackC4ForMatMul_A<12, 4>(signed char*, signed char const**, int const*, int const*)
+5.17%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNNExp
+2.65%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_ADD_DSTV
+1.88%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNNTranspose16Bit
+1.76%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_L8_ACCUM_BUFFER
+1.64%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  Loop4
+1.54%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_POST
+1.28%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNNDequantizeFP16(short const*, float*, unsigned long)
+1.27%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  void MNN::Arm82Binary<MNN::VecBinaryMul>(void*, void const*, void const*, int, int)
+0.94%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_L8_MLA_TERM
+0.89%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNNTanh
+0.71%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  L8LoopSz_TILE_4
+0.68%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  LoopLR
+0.52%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_STORE
+0.49%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNN::MNNUnpackTransposeInt16C8(short*, short const*, unsigned long, unsigned long, int*)
+0.33%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  _sampleCubicCommon(unsigned char const*, unsigned char*, MNN::CV::Point*, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long)
+0.33%     /apex/com.android.runtime/lib64/bionic/libc.so  __memcpy_aarch64_simd
+0.30%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_CVT_FP16
+0.29%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  LoopX
+0.28%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_BLOCKNUM
+0.27%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  void executeVec<VecBinaryMul<MNN::Math::Vec<float, 4>>, MNN::Math::Vec<float, 4>, 4, float, float>(void*, void const*, void const*, int, int)
+0.27%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  void MNN::Arm82Binary<MNN::VecBinaryAdd>(void*, void const*, void const*, int, int)
+
+Event: raw-ll-cache-miss-rd:u (type 4, config 55)
+Samples: 6166
+Event count: 868125427
+
+Overhead  Shared Object                                   Symbol
+56.98%    /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  L8LoopSz_TILE_12
+6.50%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  void MNN::Arm82Binary<MNN::VecBinaryMul>(void*, void const*, void const*, int, int)
+4.73%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNN::MNNUnpackTransposeInt16C8(short*, short const*, unsigned long, unsigned long, int*)
+4.17%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  L8Tile12Quan
+2.57%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  void MNN::Arm82Binary<MNN::VecBinaryAdd>(void*, void const*, void const*, int, int)
+2.13%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  L8LoopSz_TILE_4
+2.02%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_ADD_DSTV
+1.94%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNNExp
+1.81%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  LoopX
+1.80%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_POST
+1.57%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNN::MNNPackTransposeInt16C8(short*, short const*, unsigned long, unsigned long, int*)
+1.50%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  LoopSz_12
+1.36%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNNDequantizeFP16(short const*, float*, unsigned long)
+1.31%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_STORE
+1.22%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  void MNN::_Arm82MNNPackC4ForMatMul_A<12, 4>(signed char*, signed char const**, int const*, int const*)
+1.15%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  LoopSz_24
+1.11%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_L8_ACCUM_BUFFER
+1.05%     /apex/com.android.runtime/lib64/bionic/libc.so  __memcpy_aarch64_simd
+0.82%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNNTranspose16Bit
+0.78%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_L8_MLA_TERM
+0.63%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  void MNN::FP16VecUnary<MNN::VecSquare>(void*, void const*, int)
+0.48%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  Loop4
+0.30%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_CVT_FP16
+
+Event: raw-stall-backend:u (type 4, config 36)
+Samples: 6791
+Event count: 27858083518
+
+Overhead  Shared Object                                   Symbol
+37.25%    /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  L8LoopSz_TILE_12
+8.61%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNN::MNNUnpackTransposeInt16C8(short*, short const*, unsigned long, unsigned long, int*)
+7.04%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  void MNN::Arm82Binary<MNN::VecBinaryMul>(void*, void const*, void const*, int, int)
+4.86%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNNExp
+4.64%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  LoopL2
+3.27%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNNDequantizeFP16(short const*, float*, unsigned long)
+3.11%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  void MNN::Arm82Binary<MNN::VecBinaryAdd>(void*, void const*, void const*, int, int)
+3.09%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  LoopX
+2.80%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  L8Tile12Quan
+2.65%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNN::MNNPackTransposeInt16C8(short*, short const*, unsigned long, unsigned long, int*)
+2.64%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  LoopSz_24
+2.51%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  LoopSz_12
+2.06%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  void MNN::_Arm82MNNPackC4ForMatMul_A<12, 4>(signed char*, signed char const**, int const*, int const*)
+1.60%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_POST
+1.43%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  Loop4
+1.39%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_STORE
+1.38%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  L8LoopSz_TILE_4
+1.30%     /apex/com.android.runtime/lib64/bionic/libc.so  __memcpy_aarch64_simd
+1.20%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_ADD_DSTV
+1.01%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_L8_ACCUM_BUFFER
+0.98%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNNTranspose16Bit
+0.74%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  void MNN::FP16VecUnary<MNN::VecSquare>(void*, void const*, int)
+0.41%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_L8_MLA_TERM
+0.39%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  void executeVec<VecBinaryMul<MNN::Math::Vec<float, 4>>, MNN::Math::Vec<float, 4>, 4, float, float>(void*, void const*, void const*, int, int)
+0.31%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  TILE12_CVT_FP16
+0.29%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  LoopC4
+0.28%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNNTanh
+0.26%     /data/local/tmp/poker-mnn/phase2-lib/libMNN.so  MNNNorm

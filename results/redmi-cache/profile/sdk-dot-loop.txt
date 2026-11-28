@@ -1,0 +1,32 @@
+24c840:      	movi	v29.16b, #0x0
+24c844:      	movi	v30.16b, #0x0
+24c848:      	movi	v31.16b, #0x0
+24c84c:      	ld1	{ v3.16b, v4.16b }, [x12], #32
+24c850:      	ld1	{ v0.16b, v1.16b, v2.16b }, [x11], x22
+24c854:      	sdot	v8.4s, v3.16b, v0.4b[0]
+24c858:      	sdot	v9.4s, v3.16b, v0.4b[1]
+24c85c:      	sdot	v10.4s, v3.16b, v0.4b[2]
+24c860:      	sdot	v11.4s, v3.16b, v0.4b[3]
+24c864:      	sdot	v12.4s, v3.16b, v1.4b[0]
+24c868:      	sdot	v13.4s, v3.16b, v1.4b[1]
+24c86c:      	sdot	v14.4s, v3.16b, v1.4b[2]
+24c870:      	sdot	v15.4s, v3.16b, v1.4b[3]
+24c874:      	sdot	v16.4s, v3.16b, v2.4b[0]
+24c878:      	sdot	v17.4s, v3.16b, v2.4b[1]
+24c87c:      	sdot	v18.4s, v3.16b, v2.4b[2]
+24c880:      	sdot	v19.4s, v3.16b, v2.4b[3]
+24c884:      	sdot	v20.4s, v4.16b, v0.4b[0]
+24c888:      	sdot	v21.4s, v4.16b, v0.4b[1]
+24c88c:      	sdot	v22.4s, v4.16b, v0.4b[2]
+24c890:      	sdot	v23.4s, v4.16b, v0.4b[3]
+24c894:      	sdot	v24.4s, v4.16b, v1.4b[0]
+24c898:      	sdot	v25.4s, v4.16b, v1.4b[1]
+24c89c:      	sdot	v26.4s, v4.16b, v1.4b[2]
+24c8a0:      	sdot	v27.4s, v4.16b, v1.4b[3]
+24c8a4:      	subs	x13, x13, #0x1
+24c8a8:      	sdot	v28.4s, v4.16b, v2.4b[0]
+24c8ac:      	sdot	v29.4s, v4.16b, v2.4b[1]
+24c8b0:      	sdot	v30.4s, v4.16b, v2.4b[2]
+24c8b4:      	sdot	v31.4s, v4.16b, v2.4b[3]
+24c8b8:      	b.ne	0x24c84c <_ZN3MNN19MNNGetCoreFunctionsEv+0x8774c>
+24c8bc:      	ldr	w13, [sp, #0x90]
