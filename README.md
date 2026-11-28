@@ -2,7 +2,7 @@
 
 We give MiniCPM-V 4.7 1B one picture and ask it to identify the five cards. It runs on the tablet’s CPU. Our target is **all five cards correct in under eight seconds**, starting with a fresh hand.
 
-**The best free-text prompt read 1 of 10 generated photo hands correctly. The original five-code benchmark read 0 of 10.** With the original prompt at temperature zero the tablet read 13 of 50 cards in the correct position and took 8.24 seconds per picture (median). On the all-diamond hand it read four cards correctly and called the ace a spade.
+**With the five corner labels located by hand and enlarged, one model call read 6 of 10 hands exactly.** With a full photo and the best previously tested free-text prompt, it read 1 of 10. With the original prompt at temperature zero the tablet read 13 of 50 cards in the correct position and took 8.24 seconds per picture (median). On the all-diamond hand it read four cards correctly and called the ace a spade.
 
 An **exact hand** contains the same five rank-and-suit pairs as the photo, in any order. A repeated answer can only earn credit once for a card in a standard deck. If the last card is a nine of hearts and the model says nine of spades, it scores 4/5 cards and zero exact hands. That single error can turn a missed flush into a flush.
 
@@ -68,5 +68,6 @@ Each timer starts when the computer sends a prepared image over USB and ends whe
 | 9. Try the two fastest CPU cores | Ran the ten scenes on cores 6 and 7. | All ten predictions matched the six-thread run. Median time rose from 8.24 to 9.48 s. [Measurements](results/photos-affinity.jsonl) |
 | 10. Give the model more pixels | Uploaded each photo at 672 pixels wide. The encoder used an overview and two detail tiles. | 0/10 hands, 9/50 cards in position, 22.06 s median. We returned to 448 pixels. [Measurements](results/photos-672.jsonl) |
 | 11. Ask for a short answer | At 448 pixels, asked for one rank and suit per line with thinking off. Allowed up to 1,536 tokens. | 1/10 exact hands (the diamond flush), 8.85 s median. All ten stopped on their own. [Short answers](results/describe-list.jsonl) |
+| 12. Score in any order and enlarge the labels | Preserved the corner pixels and tested the same photos with different layouts. | One enlarged row got 6/10 hands and 43/50 cards, 8.30 s median. [Compare layouts](docs/reproduction-details.md#recognizing-a-hand-in-any-order) |
 
 The seven-second single-card result and the original 180-second timeout involved different tasks. Steps 1 and 2 are the matched comparison. For exact commands, runtime settings and known limits, see the [reproduction details](docs/reproduction-details.md).

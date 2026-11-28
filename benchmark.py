@@ -128,6 +128,14 @@ def adb(*args):
     return subprocess.check_output(["adb", *args], text=True).strip()
 
 
+INDEX_SUITES = (
+    "any-order",
+    "mask-indices",
+    "pack-indices",
+    "split-indices",
+)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -147,6 +155,7 @@ def main():
             "describe-long",
             "describe-short",
             "describe-list",
+            *INDEX_SUITES,
         ],
         default="all",
         nargs="?",
@@ -231,7 +240,13 @@ def main():
     pidfile = directory + "/" + alias + ".pid"
     context_size = (
         4096
-        if args.suite in ("describe-long", "describe-short", "describe-list")
+        if args.suite
+        in (
+            "describe-long",
+            "describe-short",
+            "describe-list",
+            *INDEX_SUITES,
+        )
         else 1024
     )
     port = adb("forward", "tcp:0", "tcp:19284")
@@ -263,6 +278,17 @@ def main():
                     time.sleep(1)
                 else:
                     raise RuntimeError("Timed out waiting for this run’s model")
+                if args.suite in INDEX_SUITES:
+                    from unordered_hands import compare
+
+                    compare(
+                        url,
+                        ROOT / "fixtures" / "photos",
+                        request_image,
+                        corner_code,
+                        args.suite,
+                    )
+                    return
                 if args.suite in (
                     "describe",
                     "describe-long",

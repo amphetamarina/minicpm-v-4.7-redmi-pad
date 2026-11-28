@@ -48,3 +48,18 @@ Chat allows 1,024 generated tokens per turn. Thinking defaults to off on models 
 Run `python3 benchmark.py describe-list` to repeat the short English card-list test on all ten images. It uses “List the visible cards from left to right, one per line. Give the rank and suit of each. Stop after the last card.” Thinking is off, temperature is zero, and the model can write up to 1,536 tokens. Each output line must identify a card. An extra line or a wrong suit costs the whole hand. This prompt recovered the diamond flush and missed the other nine hands. [Full-set answers](../results/describe-list.jsonl)
 
 Run `describe` in place of `describe-list` for the 256-token validity trial, including two four-card controls. Run `describe-long` for four longer-budget prompts on the same three selected photos. Run `describe-short` for short codes and one-line validity verdicts. All three selected hands are valid. The one-line prompt called all three invalid. On a four-card control it answered no but listed five cards. The detailed validity question stopped naturally on all three at the larger budget and gave one correct validity verdict. [256-token responses](../results/describe.jsonl) · [Larger budget](../results/describe-long.jsonl) · [Short variants](../results/describe-short.jsonl)
+
+## Recognizing a hand in any order
+
+An exact answer names each of the five visible cards once. To score partial answers, match each prediction to one unused rank-and-suit pair. For example, reporting two sevens of hearts when the table shows a seven of hearts and a seven of clubs earns one match, leaves one card missing, and adds one extra. The same scoring also counts a clear card name split over two lines. An ambiguous color such as “six of black” earns no rank-and-suit match.
+
+The full-photo control and the crop experiments use the same ten original ImageGen photos. The corner locations were marked by hand. The computer crops the original pixels, and the tablet runs the model. This isolates recognition when the card locations are known. Finding them in a new camera image remains a separate problem. [See all fifty corner crops](corner-inputs.jpg).
+
+| Command after setup | Input per hand | Exact hands | Cards identified | Median seconds |
+|---|---|---:|---:|---:|
+| `python3 benchmark.py any-order` | Whole photo, prompt explicitly permits any order | 1/10 | 22/50 | 8.42 |
+| `python3 benchmark.py mask-indices` | Only the five corners visible at their original size and position | 0/10 | 15/50 | 8.39 |
+| `python3 benchmark.py pack-indices` | Five enlarged corners in one 448 × 224 image | 6/10 | 43/50 | 8.30 |
+| `python3 benchmark.py split-indices` | Same enlarged corners, first three and last two in separate calls | 6/10 | 45/50 | 15.75 |
+
+The table includes host-side image preparation and all requests with the model already loaded. All three corner layouts used exactly the same English list prompt. Output order never affected the score. Processing two groups recovered both black sevens on photo 3, but it failed to distinguish the black suit on other photos. See the [whole-photo responses](../results/any-order.jsonl), [masked scenes](../results/mask-indices.jsonl), [enlarged corners](../results/pack-indices.jsonl) and [two-call results](../results/split-indices.jsonl).
