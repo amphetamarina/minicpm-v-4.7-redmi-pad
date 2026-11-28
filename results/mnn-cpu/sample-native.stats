@@ -1,0 +1,8 @@
+process_cold_load_s 3.5847
+phase_ns 0 4047473573471 4051379280548 4053680306086
+phase_ns 1 4053680389471 4057568890394 4059817379318
+phase_ns 2 4059817445779 4063681870702 4065955655626
+phase_ns 3 4065955716780 4069846969703 4072450086395
+peak_rss_kib 1201128
+simpleperf I cmd_record.cpp:840] Recorded for 28.9287 seconds. Start post processing.
+simpleperf I cmd_record.cpp:941] Samples recorded: 49,873. Samples lost: 0.

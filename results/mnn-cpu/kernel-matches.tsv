@@ -1,0 +1,7 @@
+pc	matching_bytes	object
+0x24c850	480	MNNGemmInt8AddBiasScale_ARMV82_Unit_FP16.S.o
+0x24c850	216	MNNGemmInt8AddBiasScale_ARMV82_Unit.S.o
+0x24904c	408	MNNPackedMatMulFP16.S.o
+0x24e93c	1288	MNNGemmInt8AddBiasScale_ARMV82_w4_Unit_FP16.S.o
+0x24dd30	480	MNNGemmInt8AddBiasScale_ARMV82_w4_Unit_FP16.S.o
+0x24dd30	224	MNNGemmInt8AddBiasScale_ARMV82_w4_Unit.S.o

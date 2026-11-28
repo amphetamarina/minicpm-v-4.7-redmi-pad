@@ -1,0 +1,5 @@
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	10.4739	7.1966	5.6180	99	27	A white rocket stands centered on a launch pad, flanked by tall metal towers and illuminated by bright lights against a twilight sky.
+1	10.1425	7.0017	5.6030	99	27	A white rocket stands centered on a launch pad, flanked by tall metal towers and illuminated by bright lights against a twilight sky.
+2	10.1679	7.0261	5.6276	99	27	A white rocket stands centered on a launch pad, flanked by tall metal towers and illuminated by bright lights against a twilight sky.
+3	10.0952	7.0061	5.5739	99	27	A white rocket stands centered on a launch pad, flanked by tall metal towers and illuminated by bright lights against a twilight sky.

@@ -13,7 +13,18 @@ def main():
     parser.add_argument(
         "--vision-threads", type=int, help="Override CPU threads for the image encoder"
     )
-    parser.add_argument("--overview", type=int, choices=(224, 246, 280))
+    parser.add_argument("--overview", type=int, choices=(224, 246, 280, 336))
+    parser.add_argument(
+        "--power", choices=("high",), help="Request the high-power CPU policy"
+    )
+    parser.add_argument("--precision", choices=("low", "normal"), default="low")
+    parser.add_argument("--memory", choices=("low", "high"), default="low")
+    parser.add_argument("--attention-mode", type=int, choices=(0, 8, 9))
+    parser.add_argument(
+        "--chat-cache",
+        choices=("on", "off"),
+        help="Use the conversation API with reusable KV",
+    )
     args = parser.parse_args()
     if args.threads < 1 or (
         args.vision_threads is not None and args.vision_threads < 1
@@ -30,12 +41,22 @@ def main():
     case = f"{args.backend}-{args.threads}-{args.overview or 'native'}"
     if args.vision_threads:
         case += f"-vision{args.vision_threads}"
+    if args.power:
+        case += "-high-power"
+    if args.precision != "low":
+        case += "-" + args.precision
+    if args.memory != "low":
+        case += "-" + args.memory + "-memory"
+    if args.attention_mode is not None:
+        case += f"-attn{args.attention_mode}"
+    if args.chat_cache:
+        case += "-chat-" + args.chat_cache
     metadata_name = f"metadata-{case}.json"
     config.update(
         llm_config=metadata_name,
         backend_type=args.backend,
         thread_num=args.threads,
-        precision="low",
+        precision=args.precision,
         sampler_type="greedy",
         temperature=0,
         top_k=1,
@@ -43,10 +64,18 @@ def main():
         mllm=dict(
             backend_type=args.backend,
             thread_num=args.vision_threads or args.threads,
-            precision="low",
-            memory="low",
+            precision=args.precision,
+            memory=args.memory,
         ),
     )
+    if args.chat_cache:
+        config["reuse_kv"] = True
+        config["prompt_cache"] = args.chat_cache == "on"
+    config["memory"] = args.memory
+    if args.power:
+        config["power"] = config["mllm"]["power"] = args.power
+    if args.attention_mode is not None:
+        config["attention_mode"] = args.attention_mode
     config["async"] = False
     (root / metadata_name).write_text(json.dumps(metadata, indent=2) + "\n")
     path = root / f"bench-{case}.json"

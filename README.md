@@ -12,7 +12,7 @@ An **exact hand** contains the same five rank-and-suit pairs as the photo, in an
 
 On the Redmi, padding and quantizing 27 vision matrices reduced the same three-view request from 22.32 s to 16.25 s. Processing one smaller view of the same upload produced a useful rocket caption in 4.89 s. Both timings exclude model load. [Results and reproduction](experiments/006-projector.md)
 
-**MNN on the same tablet** produced a useful rocket caption in 2.71 s on CPU with a 280 overview and two threads. The PNG sent to every runtime is still 448 pixels wide. Smaller settings lost the rocket. [MNN measurements and reproduction](experiments/008-mnn.md)
+**MNN on the same tablet.** Native 448 describes the rocket in 6.05 s with two CPU threads. A 336 overview took 3.44 s across eight photographs and retained the astronaut and star field. A 280 overview took 2.82 s but misidentified both. Model load is separate. [Eight-scene comparison and CPU measurements](experiments/009-mnn-cpu.md)
 
 [Optimization experiment notebook](experiments/README.md)
 

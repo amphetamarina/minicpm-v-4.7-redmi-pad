@@ -1,0 +1,72 @@
+scene rocket native
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	6.0646	5.0766	3.8293	99	26	A rocket stands centered on a launch pad, flanked by tall metal towers and illuminated by bright lights against a twilight sky.
+scene rocket 336
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	3.3626	2.5323	1.7651	64	22	A rocket stands centered between two tall metal towers, illuminated by night lights, set against a dark sky.
+scene rocket 280
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	2.7582	1.8333	1.1064	53	25	A central rocket stands illuminated by artificial lights, flanked by support structures and glowing edges, set against a twilight sky.
+scene camera 336
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	3.4075	2.5154	1.7284	65	21	Two men in suits aim a camera through a window, set against an urban park with distant buildings.
+scene camera 280
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	3.0639	2.0200	1.2833	54	24	A man in a suit leans forward to view something through a telescope, with buildings and greenery in the background.
+scene camera native
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	5.7125	4.5766	3.5365	93	29	A man in a coat uses a telescope on a tripod in a grassy field, with a city skyline and modern buildings in the background.
+scene hopper 280
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	2.8759	2.0178	1.2854	54	21	A woman in formal attire stands before a U.S. flag, with her medals and uniform visible.
+scene hopper native
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	13.8448	12.6839	10.0923	217	28	An elderly woman in a navy uniform stands before an American flag, adorned with ribbons and a cap, against a solid blue backdrop.
+scene hopper 336
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	3.4734	2.5154	1.7367	65	24	A woman in a military-style hat and glasses stands before a U.S. flag, posed for a formal portrait.
+scene page native
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	5.6670	4.6664	3.5631	95	22	The image displays a text about region-based segmentation, with a histogram of grey values as its central element.
+scene page 336
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	3.1045	2.4078	1.6402	61	18	The image shows a block of text on a white background, with no physical surroundings.
+scene page 280
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	2.7592	2.0858	1.3449	57	18	The image shows a block of text on a white background, with no physical surroundings.
+scene astronaut 336
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	3.5438	2.5058	1.7224	65	24	A person in an astronaut suit stands beside a U.S. flag and space shuttle, with glowing helmets in front.
+scene astronaut 280
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	3.0349	1.9879	1.2565	54	26	A person in a life vest stands beside a flag and an airship, with reflective surfaces and industrial elements framing the scene.
+scene astronaut native
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	5.3986	4.5513	3.5024	93	21	A smiling astronaut in an orange suit stands before an American flag and space shuttle, holding a helmet.
+scene galaxies 280
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	2.7247	1.9944	1.2639	54	19	A grid of glowing lights forms the main subject, set against a dark, minimalist backdrop.
+scene galaxies native
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	5.4677	4.5673	3.5372	92	22	A vast expanse of the universe is depicted, filled with galaxies and stars scattered across the dark void.
+scene galaxies 336
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	3.5337	2.5148	1.7319	65	23	The image displays a dark space background filled with scattered glowing stars and nebulous light, creating a cosmic scene.
+scene coffee native
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	6.2021	5.1522	3.9005	99	25	A red ceramic espresso cup sits on a matching saucer, accompanied by a spoon, all atop a warm wooden table.
+scene coffee 336
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	3.3781	2.4987	1.7390	64	23	A small cup of coffee sits on a saucer, accompanied by a spoon, all on a wooden table.
+scene coffee 280
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	2.7714	1.8356	1.1079	53	24	A white ceramic cup with amber liquid sits on a red plate, surrounded by metal spoons on a wooden table.
+scene motorcycle 336
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	3.4685	2.5282	1.7576	64	24	A red and black motorcycle sits on a yellow floor, surrounded by storage shelves and RVs in a storage area.
+scene motorcycle 280
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	3.1035	1.8375	1.1088	53	32	The image shows a collection of stylized, retro-style motorcycles displayed on a black metal stand, surrounded by shelves filled with cardboard boxes and decorative metal frames.
+scene motorcycle native
+repeat	seconds	first_text_s	vision_s	prompt_tokens	generated_tokens	caption
+0	5.9799	5.1475	3.8822	99	21	A red Yamaha motorcycle sits parked in a cluttered garage, surrounded by shelves holding boxes and tools.

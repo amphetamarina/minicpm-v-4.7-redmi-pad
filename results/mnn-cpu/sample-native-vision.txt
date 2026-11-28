@@ -1,0 +1,95 @@
+Cmdline: /system/bin/simpleperf record --clockid monotonic -e cpu-cycles:u,instructions:u,raw-ll-cache-miss-rd:u,raw-stall-backend:u -f 250 -o sample-native.perf taskset c0 ./cpu-caption model/bench-cpu-2-native-high-power.json /data/local/tmp/poker-mnn/rocket.png
+Arch: arm64
+Event: cpu-cycles:u (type 0, config 0)
+Samples: 5754
+Event count: 47685961145
+
+Overhead  Shared Object                                   Symbol
+19.31%    /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24c850]
+9.24%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24c854]
+7.00%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24c84c]
+4.10%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24c890]
+3.41%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24c870]
+3.38%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24c8b0]
+1.53%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24904c]
+1.32%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+249044]
+1.28%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+2490b0]
+1.23%     /apex/com.android.runtime/lib64/bionic/libc.so  __memcpy_aarch64_simd
+1.18%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+249048]
+1.07%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+230a6c]
+1.06%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+22db5c]
+1.03%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+22db24]
+
+Event: instructions:u (type 0, config 1)
+Samples: 5562
+Event count: 88177108822
+
+Overhead  Shared Object                                   Symbol
+23.04%    /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24c850]
+11.30%    /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24c854]
+7.77%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24c84c]
+3.99%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24c890]
+3.83%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24c8b0]
+3.76%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24c870]
+1.99%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+230a6c]
+1.70%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+249044]
+1.68%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24904c]
+1.63%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+223a28]
+1.59%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+2490b0]
+1.56%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+2490b4]
+1.36%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+249048]
+1.18%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+249a1c]
+
+Event: raw-ll-cache-miss-rd:u (type 4, config 55)
+Samples: 5272
+Event count: 761411783
+
+Overhead  Shared Object                                   Symbol
+22.76%    /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24c850]
+11.48%    /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24c854]
+6.77%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24c84c]
+3.71%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24c870]
+3.37%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24c890]
+3.26%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24c8b0]
+1.96%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24d174]
+1.90%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+22db24]
+1.62%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+22db5c]
+1.60%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+22dab8]
+1.28%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+22dac0]
+1.25%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+22fc64]
+1.25%     /apex/com.android.runtime/lib64/bionic/libc.so  __memcpy_aarch64_simd
+1.19%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+22fc78]
+1.12%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24a214]
+1.10%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+22fc80]
+1.09%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+23f340]
+1.04%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+22fc70]
+1.03%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+22d7c4]
+1.01%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+22d7cc]
+
+Event: raw-stall-backend:u (type 4, config 36)
+Samples: 5493
+Event count: 18006213017
+
+Overhead  Shared Object                                   Symbol
+11.58%    /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24c854]
+10.15%    /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24c850]
+4.61%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24c870]
+3.84%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24c890]
+3.66%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24c84c]
+3.17%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24c8b0]
+2.24%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+22db24]
+1.99%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+22fc70]
+1.80%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+2490b4]
+1.79%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+22fc64]
+1.62%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+22dac0]
+1.58%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+22fc78]
+1.58%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24a214]
+1.51%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24904c]
+1.43%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+22fc80]
+1.40%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24cb98]
+1.37%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+22d7c4]
+1.32%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+22dab8]
+1.31%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24cccc]
+1.31%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+22fc8c]
+1.16%     /apex/com.android.runtime/lib64/bionic/libc.so  __memcpy_aarch64_simd
+1.12%     /data/local/tmp/poker-mnn/lib/libMNN.so         libMNN.so[+24d174]

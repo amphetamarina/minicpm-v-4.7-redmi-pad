@@ -1,0 +1,89 @@
+Cmdline: /system/bin/simpleperf record --clockid monotonic -e cpu-cycles:u,instructions:u,raw-ll-cache-miss-rd:u,raw-stall-backend:u -f 250 -o sample-280.perf taskset c0 ./cpu-caption model/bench-cpu-2-280-high-power.json /data/local/tmp/poker-mnn/rocket.png
+Arch: arm64
+Event: cpu-cycles:u (type 0, config 0)
+Samples: 2462
+Event count: 19385402626
+
+Overhead  Shared Object                            Symbol
+17.49%    /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24e93c]
+15.06%    /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24e940]
+3.40%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24dd30]
+3.03%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24dd34]
+2.86%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24ea7c]
+2.49%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24dd38]
+1.79%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+237b60]
+1.69%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24dda4]
+1.65%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24e944]
+1.59%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24e938]
+1.56%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+237cc8]
+1.26%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24ea70]
+1.26%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+237c74]
+1.23%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+237b5c]
+1.05%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+237b68]
+
+Event: instructions:u (type 0, config 1)
+Samples: 2469
+Event count: 28718686715
+
+Overhead  Shared Object                            Symbol
+12.75%    /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24e93c]
+8.92%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24e940]
+3.87%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24dd30]
+3.22%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24dd34]
+2.79%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24dd38]
+2.46%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24dda4]
+2.08%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24eac8]
+2.02%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24ea7c]
+1.81%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24e938]
+1.81%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24ea70]
+1.78%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24e944]
+1.77%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+237b60]
+1.51%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24eab4]
+1.50%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+237b68]
+1.30%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24dd54]
+1.25%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24ea78]
+1.16%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+237c74]
+1.14%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24dd94]
+1.13%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24dd74]
+1.12%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+237cc8]
+1.10%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24eaf0]
+1.09%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24e698]
+1.06%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+237c7c]
+
+Event: raw-ll-cache-miss-rd:u (type 4, config 55)
+Samples: 2332
+Event count: 572899207
+
+Overhead  Shared Object                            Symbol
+28.12%    /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24e93c]
+23.73%    /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24e940]
+5.21%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24ea7c]
+2.80%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24e938]
+1.93%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24e944]
+1.80%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24ea70]
+1.44%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24eaf4]
+1.38%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+237b60]
+1.23%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24dd38]
+1.21%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24eab4]
+1.19%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24ea78]
+1.15%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24eac8]
+1.05%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24dd34]
+
+Event: raw-stall-backend:u (type 4, config 36)
+Samples: 2431
+Event count: 9580895635
+
+Overhead  Shared Object                            Symbol
+20.32%    /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24e940]
+19.84%    /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24e93c]
+3.81%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24ea7c]
+2.82%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24dd38]
+2.48%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24dd30]
+2.23%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+237cc8]
+2.16%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24dd34]
+1.88%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+237b60]
+1.57%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+237c74]
+1.35%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24e944]
+1.22%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+24dda4]
+1.04%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+237b68]
+1.01%     /data/local/tmp/poker-mnn/lib/libMNN.so  libMNN.so[+237b5c]
