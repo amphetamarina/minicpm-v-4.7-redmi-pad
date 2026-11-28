@@ -1,0 +1,9 @@
+Cmdline: /system/bin/simpleperf record --clockid monotonic -e cpu-cycles:u -f 300 -o prefill-workers.perf ./cpu-caption model/study-prefill-scene.json /data/local/tmp/poker-mnn/rocket.png
+Arch: arm64
+Event: cpu-cycles:u (type 0, config 0)
+Samples: 1261
+Event count: 4527042291
+
+Overhead,Tid,EventCount,EventName
+53.76%,19921,2433587963,cpu-cycles:u
+46.24%,19923,2093454328,cpu-cycles:u
