@@ -156,6 +156,7 @@ def main():
             "describe",
             "describe-long",
             "angle-hands",
+            "image-description",
             "describe-short",
             "describe-list",
             *INDEX_SUITES,
@@ -197,7 +198,7 @@ def main():
     parser.add_argument(
         "--photo-width",
         type=int,
-        help="Upload width in pixels for the photo suite (default 448)",
+        help="Upload width for photos or image-description (default 448)",
     )
     parser.add_argument(
         "--experiment-backend",
@@ -206,13 +207,14 @@ def main():
     )
     args = parser.parse_args()
     if args.experiment_backend and (
-        args.suite not in ("photos", "single-indices", "pack-indices")
+        args.suite
+        not in ("photos", "single-indices", "pack-indices", "image-description")
         or args.ocr
         or args.q8
         or args.fourfold
     ):
         parser.error(
-            "experiment backends require the reference poker model and a photo or index suite"
+            "experiment backends require the reference model and an image suite"
         )
     preload = ""
     if args.experiment_backend:
@@ -221,10 +223,10 @@ def main():
         )
 
     if args.photo_width is not None and (
-        args.suite != "photos" or args.photo_width <= 0
+        args.suite not in ("photos", "image-description") or args.photo_width <= 0
     ):
         parser.error(
-            "--photo-width requires the photos suite and a positive pixel width"
+            "--photo-width requires photos or image-description and a positive pixel width"
         )
     affinity = ""
     threads = 6
@@ -302,6 +304,36 @@ def main():
                     time.sleep(1)
                 else:
                     raise RuntimeError("Timed out waiting for this run’s model")
+                if args.suite == "image-description":
+                    from photo_hands import photo_input
+
+                    width = args.photo_width or 448
+                    image = photo_input(
+                        ROOT / "fixtures" / "rocket.jpg", f"scale={width}:-2"
+                    )
+                    prompt = "Describe the main subject and its surroundings in one short sentence."
+                    for repeat in range(1, 4):
+                        answer, seconds, timings = request_image(
+                            url,
+                            image,
+                            prompt,
+                            options={"temperature": 0, "seed": 42, "max_tokens": 64},
+                        )
+                        print(
+                            json.dumps(
+                                dict(
+                                    fixture="rocket.jpg",
+                                    width=width,
+                                    repeat=repeat,
+                                    prompt=prompt,
+                                    answer=answer,
+                                    seconds=seconds,
+                                    timings=timings,
+                                )
+                            ),
+                            flush=True,
+                        )
+                    return
                 if args.suite == "angle-hands":
                     from angle_hands import compare
 

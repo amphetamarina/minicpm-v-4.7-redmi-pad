@@ -48,7 +48,7 @@ bool llamafile_sgemm(const struct params *threads, int64_t m, int64_t n,
                      int64_t k, const void *a, int64_t lda, const void *b,
                      int64_t ldb, void *c, int64_t ldc, int atype, int btype,
                      int ctype) {
-  if (m != 1152 || (n != 512 && n != 128) || k != 4304 || atype != 1 ||
+  if (m != 1152 || (n != 512 && n != 128 && n != 560 && n != 140) || k != 4304 || atype != 1 ||
       btype != 0 || ctype != 0) {
     pthread_once(&initialized, resolve_original);
     return original(threads, m, n, k, a, lda, b, ldb, c, ldc, atype, btype,

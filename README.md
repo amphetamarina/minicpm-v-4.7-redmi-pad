@@ -8,6 +8,8 @@ An **exact hand** contains the same five rank-and-suit pairs as the photo, in an
 
 [See the ten test images and their labels](fixtures/photos/README.md) · [Inspect all 50 isolated reads](results/single-indices.jsonl)
 
+**Current inference benchmark.** Describe one rocket photo in a short sentence. Compare the same image and prompt across runtime changes. Record prompt processing, output generation and complete request latency. Run `python3 benchmark.py image-description` with the prepared tablet.
+
 [Optimization experiment notebook](experiments/README.md)
 
 ## Try it on your tablet
