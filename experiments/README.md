@@ -18,3 +18,5 @@ Use one Markdown note per experiment. Start with the hypothesis and control. Aft
 | [012 — Read five playing cards with optimized MNN](012-mnn-poker.md) | A single row of the five marked corners yielded 10/10 correctly named hands in 6.09 s median on the test photos. |
 
 Earlier work is indexed in the [experiment timeline](../README.md) and [reproduction details](../docs/reproduction-details.md). Raw runs live in [results](../results/).
+
+[013 — Redmi camera geometry, output constraints and one-view resolutions](013-redmi-output-and-resolution.md)

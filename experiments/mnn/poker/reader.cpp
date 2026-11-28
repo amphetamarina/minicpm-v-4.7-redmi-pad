@@ -13,7 +13,9 @@ using MNN::Transformer::Llm;
 using MNN::Transformer::LlmStatus;
 
 int main(int argc, char** argv) {
-    if (argc != 2) return 2;
+    if (argc < 2 || argc > 3) return 2;
+    int maxTokens = argc == 3 ? std::stoi(argv[2]) : 1536;
+    if (maxTokens < 1 || maxTokens > 1536) return 2;
     std::unique_ptr<Llm, decltype(&Llm::destroy)> model(Llm::createLLM(argv[1]), Llm::destroy);
     if (!model || !model->load()) return 1;
     std::cout << "READY" << std::endl;
@@ -43,14 +45,16 @@ int main(int argc, char** argv) {
         model->reset();
         std::ostringstream answer;
         const auto start = Clock::now();
-        model->response("<img>" + path + "</img>" + prompt, &answer, "", 1536);
+        model->response("<img>" + path + "</img>" + prompt, &answer, "", maxTokens);
         const double seconds = std::chrono::duration<double>(Clock::now() - start).count();
         std::remove(path.c_str());
         auto ctx = model->getContext();
         std::string text = answer.str();
         if (text.empty() || ctx->vision_us <= 0 || ctx->status == LlmStatus::INTERNAL_ERROR) return 1;
         std::cout << "RESULT " << text.size() << ' ' << std::setprecision(9) << seconds << ' '
-                  << ctx->vision_us << ' ' << ctx->gen_seq_len << ' ' << int(ctx->status) << '\n';
+                  << ctx->vision_us << ' ' << ctx->gen_seq_len << ' ' << int(ctx->status);
+        if (argc == 3) std::cout << ' ' << ctx->prefill_us << ' ' << ctx->decode_us << ' ' << ctx->prompt_len;
+        std::cout << '\n';
         std::cout.write(text.data(), text.size());
         std::cout.flush();
     }
