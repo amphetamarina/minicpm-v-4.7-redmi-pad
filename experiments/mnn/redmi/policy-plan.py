@@ -1,10 +1,20 @@
 """Generate the Phase 1 experiment matrix; reverse process order for the second block."""
 
+import argparse
 import json
-import sys
 from pathlib import Path
 
-scenes = sorted(f.stem for f in Path(sys.argv[1]).glob("*.png"))
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("fixtures", type=Path)
+parser.add_argument(
+    "--street-in-followup",
+    action="store_true",
+    help="reconstruct the original 16+2 scene split",
+)
+args = parser.parse_args()
+scenes = sorted(f.stem for f in args.fixtures.glob("*.png"))
+if args.street_in_followup:
+    scenes = [name for name in scenes if name not in {"street", "street-dark"}]
 if not 16 <= len(scenes) <= 20:
     raise ValueError("expected 16 to 20 scene images")
 photos = [f"photo{i:02}" for i in range(1, 11)]

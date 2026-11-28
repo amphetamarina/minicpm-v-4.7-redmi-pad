@@ -2,7 +2,7 @@
 
 We give MiniCPM-V 4.7 1B one picture and ask it to identify the five cards. It runs on the tablet’s CPU. Our target is **all five cards correct in under eight seconds**, starting with a fresh hand.
 
-**The tablet read 10/10 five-card hands automatically in under eight seconds each.** We packed the five marked corners into one image and allowed the model to use its usual card names, list numbers and bullets. Median end-to-end time was **7.31 s**, with a slowest hand of **7.75 s**. Untouched five-card photos gave **8/10** exact hands. The automatic detector and whole-photo fallback also read **4/4** additional angle fixtures correctly. These 14 labeled images are a small research set. [Experiment and reproduction](experiments/013-redmi-output-and-resolution.md)
+**The tablet read 10/10 five-card hands automatically in under eight seconds each.** We put the five marked corners in one image and used a five-line decoder that accepts ordinary card names, numbering and bullets. With one 448-pixel view, median end-to-end time was **5.96 s**, with a **6.25 s maximum**. Untouched photos gave **8/10** exact hands. The detector and whole-photo fallback read **4/4** additional angle fixtures. Those are results on 14 labeled images. [Experiment and reproduction](experiments/013-redmi-output-and-resolution.md)
 
 In the earlier free-form MNN run, a human identified all 50 cards from the replies at 6.09 seconds median. Only seven replies passed the list parser and two exceeded eight seconds. [Earlier poker comparison](experiments/012-mnn-poker.md)
 

@@ -51,6 +51,8 @@ The ten marked row images already fit in one native view. The faster times compa
 
 At 392 with the natural grammar, the marked row took 4.64 s median and the square grid took 4.60 s. Both scored **7/10 exact hands**. The grid recognized 47/50 cards, versus 45/50 for the row. At 364, the row also scored 7/10 in 4.39 s. These lower-resolution results do not reach the 10/10 hand target. [392 answers](../results/redmi-policy/followup/034-natural392-quality.jsonl) · [364 answers](../results/redmi-policy/followup/035-natural364-quality.jsonl)
 
+The 336-pixel repeat after charging returned five parseable lines for every input. It read 5/10 marked hands from the row, 6/10 from the square and 0/10 from the untouched photos. Automatic camera routing produced 0/4 exact hands at this size. A second scorer interpreted each of the five legal card-name lines independently and compared the resulting multiset with the fixture manifest. Both scorers agree on exact hands, matched cards and completion under eight seconds across all 40 constrained-decoder quality groups. [336-pixel replies](../results/redmi-policy/followup/036-natural336-quality.jsonl) · [Independent scorer](mnn/redmi/check-hands.py)
+
 ## All 18 scene inputs
 
 The exposure pair extends the suite to 18 inputs from 17 source photographs. The native and capped 448 policies each identified 16/18 main subjects, with five captions containing a material error. At 392 the model identified 15/18, also with five captions containing an error. At 364 and 336, 11/18 captions had a material error. A darkened daytime street became an evening street at both small sizes. The lighting treatment makes the time-of-day claim unsupported.
@@ -64,6 +66,12 @@ The exposure pair extends the suite to 18 inputs from 17 source photographs. The
 | 336, one view | 15/18 | 11 | 3.43 s | 4.03 s |
 
 Each image is a different workload observed once per setting. The sustained rocket series above supplies the repeatability control. [Exposure-pair replies](../results/redmi-policy/followup) · [Input hashes](../results/redmi-policy/scene-images.sha256)
+
+## Completed verification
+
+The two reconstructed plans matched the plans used on the tablet. The verifier found 760 measured requests across 99 complete process blocks, including every expected image in order and the thermal, RSS and clock samples for every sustained request. The interrupted block was rerun with a discarded warmup.
+
+For photo01, the ten consecutive post-charge requests with the natural grammar took 7.56 s median at 448, 5.72 s for the 392 row, 5.64 s for the 392 grid, 5.86 s for the 364 row, 4.87 s for the 336 row and 4.80 s for the 336 grid. The 5.96 s figure above is the median across ten **different hands** in the earlier 448 quality block. These are different samples. Keep the one-view 448 configuration for the five-card application on these fixtures. The smaller inputs sacrifice exact hands. [Post-charge sustained series](../results/redmi-policy/followup)
 
 ## Reproduce
 
@@ -84,7 +92,7 @@ adb push "$work/frontend/libllm.so" "$device/natural-lib/"
 adb push "$work/study-reader" "$device/"
 adb shell chmod 700 "$device/study-reader"
 python3 experiments/mnn/redmi/scenes.py "$work/scenes"
-python3 experiments/mnn/redmi/policy-plan.py "$work/scenes" > "$work/policy.json"
+python3 experiments/mnn/redmi/policy-plan.py "$work/scenes" --street-in-followup > "$work/policy.json"
 python3 experiments/mnn/redmi/study.py "$model" "$work/scenes" "$work/policy.json" "$work/runs"
 python3 experiments/mnn/redmi/policy-followup.py "$work/policy.json" > "$work/followup.json"
 python3 experiments/mnn/redmi/study.py "$model" "$work/scenes" "$work/followup.json" "$work/followup"
@@ -92,3 +100,11 @@ python3 experiments/mnn/redmi/report.py poker "$work/runs" "$work/followup"
 ```
 
 One warmup is discarded per new resident process. The model resets its context for every image. The first study collected 16 caption scenes in the main runs and the street exposure pair in the follow-up. The follow-up generator skips both street inputs when the main run already includes them.
+
+Check the exact process matrices and re-score the five-line replies from the raw text:
+
+```bash
+python3 experiments/mnn/redmi/verify.py matrix "$work/policy.json" results/redmi-policy/runs
+python3 experiments/mnn/redmi/verify.py matrix "$work/followup.json" results/redmi-policy/followup
+python3 experiments/mnn/redmi/check-hands.py results/redmi-policy/runs results/redmi-policy/followup
+```
