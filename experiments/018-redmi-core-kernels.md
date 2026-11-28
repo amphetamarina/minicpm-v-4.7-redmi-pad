@@ -40,3 +40,13 @@ python3 "$p/paired-rounds.py" "$work/asm-plan.json" "$work/asm-pairs" --control 
 ```
 
 Use the embedding diagnostic from experiment 017 for each mode. To verify dispatch, run the experiment 015 counters.sh with the queue configuration, REDMI_BACKEND=asm-lib, REDMI_CPUSET=ff, REDMI_ASM_MODE=2 and the pin/split/tile flags from the manifest. Use simpleperf report on the resulting capture with its vision filter, --cpu 0-5 and --cpu 6-7 separately, --sort dso,vaddr_in_file --csv --raw-period --percent-limit 0. Save the two gzip files as 0-5.csv.gz and 6-7.csv.gz. Pass their directory, the deployed library, and the build directory containing Redmi_a55.S.o and Redmi_a76.S.o to assembly/dispatch-report.py. This checks which kernel actually ran in each cluster.
+
+## Timing and independent dispatch check
+
+| Configuration | Rocket vision median | Complete caption median | Median paired change in complete time |
+|---|---:|---:|---:|
+| Original kernel | 3.058 s | 4.860 s | Reference |
+| A76 candidate, original on A55 | 3.102 s | 4.893 s | 1.10% slower |
+| A76 and A55 candidates | 3.296 s | 5.124 s | 6.53% slower |
+
+Each setting ran in six separate warmed processes on the same pinned mixed-core schedule. All 18 captions matched. The A76 candidate won two end-to-end pairs. The two-kernel candidate lost all six. In the separate dual-mode PMU capture, the A55 range accounted for 51.47 billion sampled-period cycles on CPUs 0–5 and zero on CPUs 6–7. The A76 range accounted for 15.49 billion on CPUs 6–7 and zero on CPUs 0–5. The profiler reported zero lost samples. That independently confirms that both replacement instruction paths ran on their intended clusters. The final suite uses MNN's original dot kernel. [Six-round results](../results/redmi-cache/assembly/paired.tsv) · [Individual records](../results/redmi-cache/assembly/paired) · [Runtime dispatch by cluster](../results/redmi-cache/assembly/dispatch/by-cluster.tsv)

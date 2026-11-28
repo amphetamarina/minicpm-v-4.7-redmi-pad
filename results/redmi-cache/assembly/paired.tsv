@@ -1,0 +1,4 @@
+variant	rounds	faster_rounds	median_total_gain_pct	smallest_total_gain_pct	largest_total_gain_pct	median_vision_gain_pct
+asmStock	6	0	0.0	0.0	0.0	0.0
+bigOnly	6	2	-1.1	-4.32	2.53	-1.48
+dual	6	0	-6.53	-19.98	-1.47	-8.12
