@@ -211,7 +211,37 @@ def main():
         choices=(112, 168, 224, 252, 280, 336),
         help="Use one aspect-preserving vision overview for captioning",
     )
+    parser.add_argument(
+        "--padded-projector",
+        choices=("f16", "q8", "q4"),
+        help="Use the zero-padded feed-forward projector in the caption experiment",
+    )
+    parser.add_argument(
+        "--caption-threads",
+        type=int,
+        choices=(6, 8),
+        help="Set CPU threads for the single-image description",
+    )
+    parser.add_argument(
+        "--native-448",
+        action="store_true",
+        help="Use the stock projector with its original image-size metadata",
+    )
     args = parser.parse_args()
+    if args.native_448 and (
+        args.suite != "image-description"
+        or args.padded_projector
+        or args.fourfold
+        or args.ocr
+        or args.overview_size
+    ):
+        parser.error("--native-448 requires the unmodified 16x caption planner")
+    if args.caption_threads and args.suite != "image-description":
+        parser.error("--caption-threads requires image-description")
+    if args.padded_projector and (
+        args.suite != "image-description" or args.fourfold or args.ocr
+    ):
+        parser.error("--padded-projector requires the 16x image-description suite")
     if args.overview_size and (args.suite != "image-description" or args.ocr):
         parser.error("--overview-size requires image-description with MiniCPM-V")
     if args.experiment_backend and (
@@ -242,7 +272,7 @@ def main():
             "--photo-width requires photos or image-description and a positive pixel width"
         )
     affinity = ""
-    threads = 6
+    threads = args.caption_threads or 6
     if args.redmi_big_cores:
         if args.suite != "photos":
             parser.error("--redmi-big-cores requires the photos suite")
@@ -260,6 +290,10 @@ def main():
     if args.fourfold and args.ocr:
         parser.error("--fourfold requires MiniCPM-V")
     projector = "vision-4x-224.gguf" if args.fourfold else "vision-336.gguf"
+    if args.native_448:
+        projector = "vision-native448.gguf"
+    if args.padded_projector:
+        projector = f"vision-padded-{args.padded_projector}.gguf"
     if args.q8 and args.ocr:
         parser.error("--q8 applies to MiniCPM-V")
     decoder = "decoder-q8.gguf" if args.q8 else "model.gguf"
@@ -338,6 +372,9 @@ def main():
                                     fixture="rocket.jpg",
                                     overview_size=args.overview_size,
                                     compression=4 if args.fourfold else 16,
+                                    native_448=args.native_448,
+                                    threads=threads,
+                                    padded_projector=args.padded_projector,
                                     backend=args.experiment_backend,
                                     width=width,
                                     repeat=repeat,

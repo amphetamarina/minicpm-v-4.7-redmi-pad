@@ -16,14 +16,14 @@ fetch() {
     fi
 }
 set_image_size() {
-python3 - "$device" "$1" "$2" <<'PY'
+python3 - "$device" "$1" "$2" "${3:-448}" <<'PY'
 import struct
 import subprocess
 import sys
-folder, size, destination = sys.argv[1:]
+folder, size, destination, original_size = sys.argv[1:]
 header = subprocess.check_output(['adb', 'exec-out', 'head', '-c', '8192', folder+'/vision.tmp'])
 key = b'clip.vision.image_size'
-field = struct.pack('<Q', len(key)) + key + struct.pack('<II', 4, 448)
+field = struct.pack('<Q', len(key)) + key + struct.pack('<II', 4, int(original_size))
 if not header.startswith(b'GGUF') or header.count(field) != 1:
     raise SystemExit('Unexpected projector metadata. Check the model revision.')
 offset = header.index(field) + len(field) - 4
@@ -37,6 +37,13 @@ vision)
     model_sha=f18f594747e5317ab490cff9c06339c9cfb89acbe2f02ebc48a4e167bc23576d
     projector_file=mmproj-model-f16.gguf
     projector_sha=fb9cc047a3cdad5317fd8433a4aeda2d22f00f02ca4bd93b34ad84165b25a900
+    ;;
+native-448)
+    adb shell "cd $device && test -f vision-336.gguf && mkdir setup.lock"
+    trap 'adb shell "rmdir $device/setup.lock" >/dev/null' EXIT
+    adb shell "cd $device && cp vision-336.gguf vision.tmp"
+    set_image_size 448 vision-native448.gguf 336
+    exit 0
     ;;
 4x-224)
     adb shell "cd $device && test -f model.gguf && test -f vision-4x-q8.gguf && mkdir setup.lock"
@@ -67,7 +74,7 @@ ocr)
     projector_sha=ceed82261b3b1380c3165f8b37c10117a50093be1362cbfeeb692fa036444682
     device=$device-ocr
     ;;
-*) echo 'Usage: ./prepare.sh [vision|q8|ocr|4x-224|thinking]' >&2; exit 2 ;;
+*) echo 'Usage: ./prepare.sh [vision|q8|ocr|4x-224|thinking|native-448]' >&2; exit 2 ;;
 esac
 adb get-state >/dev/null
 fetch runtime.tar.gz https://github.com/ggml-org/llama.cpp/releases/download/b12818/llama-b12818-bin-android-arm64.tar.gz e43759f5180b4c1e61a92799e9963ef2a81f0e10a2cfbf3d9d758a0e7adbfbde

@@ -1,0 +1,12 @@
+STAGE	ffn_down-0_positions	1120
+STAGE	ffn_down-7_positions	280
+STAGE	sync_graph	13274364617
+STAGE	encode_batch	13309725463
+STAGE	ffn_down-0_positions	1120
+STAGE	ffn_down-7_positions	280
+STAGE	sync_graph	13281084539
+STAGE	encode_batch	13310017539
+STAGE	ffn_down-0_positions	1120
+STAGE	ffn_down-7_positions	280
+STAGE	sync_graph	13322199309
+STAGE	encode_batch	13350801309

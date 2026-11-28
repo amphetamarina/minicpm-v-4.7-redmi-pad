@@ -10,6 +10,8 @@ An **exact hand** contains the same five rank-and-suit pairs as the photo, in an
 
 **Current inference benchmark.** Describe one rocket photo in a short sentence. Compare the same image and prompt across runtime changes. Record prompt processing, output generation and complete request latency. Run `python3 benchmark.py image-description` with the prepared tablet.
 
+On the Redmi, padding and quantizing 27 vision matrices reduced the same three-view request from 22.32 s to 16.25 s. Processing one smaller view of the same upload produced a useful rocket caption in 4.89 s. Both timings exclude model load. [Results and reproduction](experiments/006-projector.md)
+
 [Optimization experiment notebook](experiments/README.md)
 
 ## Try it on your tablet
