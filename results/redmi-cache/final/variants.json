@@ -1,0 +1,40 @@
+[
+  {
+    "name": "reference448",
+    "libs": "phase2-lib",
+    "slices": 1
+  },
+  {
+    "libs": "phase2-lib",
+    "workers": 8,
+    "affinity": "",
+    "power": "high",
+    "config": {
+      "little_core_rate": 100
+    },
+    "env": {
+      "REDMI_PIN": 1,
+      "REDMI_SPLIT": 1,
+      "REDMI_TILE_GRAIN": 1
+    },
+    "name": "queue448",
+    "slices": 1
+  },
+  {
+    "libs": "phase2-lib",
+    "workers": 8,
+    "affinity": "",
+    "power": "high",
+    "config": {
+      "little_core_rate": 100,
+      "visual_model": "visual-gelu.mnn"
+    },
+    "env": {
+      "REDMI_PIN": 1,
+      "REDMI_SPLIT": 1,
+      "REDMI_TILE_GRAIN": 1
+    },
+    "name": "final448",
+    "slices": 1
+  }
+]

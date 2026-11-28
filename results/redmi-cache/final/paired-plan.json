@@ -1,0 +1,236 @@
+{
+  "variants": [
+    {
+      "size": 448,
+      "slices": 1,
+      "grammar": true,
+      "natural_grammar": true,
+      "workers": 2,
+      "affinity": "c0",
+      "power": "high",
+      "libs": "phase2-lib",
+      "name": "reference448"
+    },
+    {
+      "size": 448,
+      "slices": 1,
+      "grammar": true,
+      "natural_grammar": true,
+      "workers": 8,
+      "affinity": "",
+      "power": "high",
+      "libs": "phase2-lib",
+      "config": {
+        "little_core_rate": 100
+      },
+      "env": {
+        "REDMI_PIN": 1,
+        "REDMI_SPLIT": 1,
+        "REDMI_TILE_GRAIN": 1
+      },
+      "name": "queue448"
+    },
+    {
+      "size": 448,
+      "slices": 1,
+      "grammar": true,
+      "natural_grammar": true,
+      "workers": 8,
+      "affinity": "",
+      "power": "high",
+      "libs": "phase2-lib",
+      "config": {
+        "little_core_rate": 100,
+        "visual_model": "visual-gelu.mnn"
+      },
+      "env": {
+        "REDMI_PIN": 1,
+        "REDMI_SPLIT": 1,
+        "REDMI_TILE_GRAIN": 1
+      },
+      "name": "final448"
+    }
+  ],
+  "blocks": [
+    {
+      "variant": "reference448",
+      "series": "paired",
+      "items": [
+        [
+          "rocket",
+          "scene"
+        ]
+      ]
+    },
+    {
+      "variant": "queue448",
+      "series": "paired",
+      "items": [
+        [
+          "rocket",
+          "scene"
+        ]
+      ]
+    },
+    {
+      "variant": "final448",
+      "series": "paired",
+      "items": [
+        [
+          "rocket",
+          "scene"
+        ]
+      ]
+    },
+    {
+      "variant": "final448",
+      "series": "paired",
+      "items": [
+        [
+          "rocket",
+          "scene"
+        ]
+      ]
+    },
+    {
+      "variant": "queue448",
+      "series": "paired",
+      "items": [
+        [
+          "rocket",
+          "scene"
+        ]
+      ]
+    },
+    {
+      "variant": "reference448",
+      "series": "paired",
+      "items": [
+        [
+          "rocket",
+          "scene"
+        ]
+      ]
+    },
+    {
+      "variant": "reference448",
+      "series": "paired",
+      "items": [
+        [
+          "rocket",
+          "scene"
+        ]
+      ]
+    },
+    {
+      "variant": "queue448",
+      "series": "paired",
+      "items": [
+        [
+          "rocket",
+          "scene"
+        ]
+      ]
+    },
+    {
+      "variant": "final448",
+      "series": "paired",
+      "items": [
+        [
+          "rocket",
+          "scene"
+        ]
+      ]
+    },
+    {
+      "variant": "final448",
+      "series": "paired",
+      "items": [
+        [
+          "rocket",
+          "scene"
+        ]
+      ]
+    },
+    {
+      "variant": "queue448",
+      "series": "paired",
+      "items": [
+        [
+          "rocket",
+          "scene"
+        ]
+      ]
+    },
+    {
+      "variant": "reference448",
+      "series": "paired",
+      "items": [
+        [
+          "rocket",
+          "scene"
+        ]
+      ]
+    },
+    {
+      "variant": "reference448",
+      "series": "paired",
+      "items": [
+        [
+          "rocket",
+          "scene"
+        ]
+      ]
+    },
+    {
+      "variant": "queue448",
+      "series": "paired",
+      "items": [
+        [
+          "rocket",
+          "scene"
+        ]
+      ]
+    },
+    {
+      "variant": "final448",
+      "series": "paired",
+      "items": [
+        [
+          "rocket",
+          "scene"
+        ]
+      ]
+    },
+    {
+      "variant": "final448",
+      "series": "paired",
+      "items": [
+        [
+          "rocket",
+          "scene"
+        ]
+      ]
+    },
+    {
+      "variant": "queue448",
+      "series": "paired",
+      "items": [
+        [
+          "rocket",
+          "scene"
+        ]
+      ]
+    },
+    {
+      "variant": "reference448",
+      "series": "paired",
+      "items": [
+        [
+          "rocket",
+          "scene"
+        ]
+      ]
+    }
+  ]
+}
