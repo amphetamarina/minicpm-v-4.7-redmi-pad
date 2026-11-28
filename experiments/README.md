@@ -10,5 +10,6 @@ Use one Markdown note per experiment. Start with the hypothesis and control. Aft
 | [004 — Describe a rocket photo](004-image-description.md) | Primary inference benchmark. At fixed 448 px, 22.32 s stock and 19.45 s with the tiled kernel. |
 | [005 — Use one overview for a scene caption](005-overview.md) | 7.62 s with a useful caption at the 336 overview setting. |
 | [006 — Change weight representation and image sizing](006-projector.md) | Padded Q8 takes 16.25 s on three views and 4.89 s with one smaller overview. Native 448 takes 16.16 s on the original weights. |
+| [007 — Audit the proposed optimizations](007-review.md) | Recounts the vision graph and checks each proposed change against measurements and runtime source. |
 
 Earlier work is indexed in the [experiment timeline](../README.md) and [reproduction details](../docs/reproduction-details.md). Raw runs live in [results](../results/).
