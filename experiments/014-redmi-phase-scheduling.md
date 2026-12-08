@@ -1,5 +1,9 @@
 # 014 — Split vision and decode workers on the Redmi CPU
 
+**Status.** Discarded: eight-worker schedules lost to two A76 cores.
+**Headline.** Two A76 workers had the lowest median latency, and every tested eight-worker setting lost in all six paired rounds.
+**Raw results.** [72 paired requests](../results/redmi-scheduling/runs) · [Paired summary](../results/redmi-scheduling/paired-vs-source.tsv) · [Sustained vs SDK](../results/redmi-scheduling/sustained-vs-sdk.tsv)
+
 The source build keeps the same model, resolution, prompt and five-card sampler as the Phase 1 control. Changing from the published SDK to a local source build can change speed or numeric behavior by itself. The matrix includes both two-A76 references and an eight-worker reference with normal OS placement.
 
 Each rate test sets high power and binds physical workers 0 and 1 to CPUs 6 and 7. The six other workers go to CPUs 0 through 5. It changes the existing MNN little-core rate to 25, 33, 40, 50 or 100. The split candidate changes the active workers only during single-token, non-speculative decoding. Two physical workers execute all the original logical work items, including their corresponding scratch ranges. Vision and language prefill retain eight workers. The queue candidates claim complete disjoint output tiles for eligible int8 convolutions with more than two workers and more than one input position. They leave decode, mixed kernels and four-bit post-training quantization dispatch alone. This lets a fast worker take another tile without violating scratch-buffer ownership.

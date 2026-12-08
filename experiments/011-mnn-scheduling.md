@@ -1,5 +1,9 @@
 # 011 — Give little cores a smaller share of the work
 
+**Status.** Discarded: the rate hint and eight workers did not beat two threads overall.
+**Headline.** Equal partitioning sped up eight workers, but two workers still won at overview 280 (2.73 s).
+**Raw results.** [Scheduling logs](../results/mnn-cpu/scheduling)
+
 The MNN source already supports capacity-weighted partitions. We rebuilt only its Android language and vision frontend to expose the existing `CPU_LITTLECORE_DECREASE_RATE` hint before module loading. The CPU library and its assembly kernels came from the published 3.6.2 SDK. Rate 50 is the source default. Rate 33 assigns a lower nominal capacity to the second cluster for eligible operations. Rate 100 disables that weighting. Operators can still select equal division.
 
 The input was the same 448-pixel rocket PNG, overview 280, low memory and precision, greedy decoding, and the published eight-bit vision and four-bit language models. Every reported run used 53 prompt tokens. We excluded the first request per process and repeated the four-thread control at the end.

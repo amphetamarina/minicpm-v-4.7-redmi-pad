@@ -1,5 +1,9 @@
 # 003 — Reuse weights across four image positions
 
+**Status.** Superseded: card validation stopped when the benchmark moved to image description; the kernel continued in 004.
+**Headline.** The tiled projection cut the ten-photo median from 8.23 to 7.53 s; a later audit showed the isolated-corner control had used the stock fallback.
+**Raw results.** [Stock](../results/arm-profile/control.jsonl) · [Tiled](../results/arm-profile/tile.jsonl) · [Corner control](../results/arm-profile/tile-single.jsonl) · [Shape audit](007-review.md)
+
 The [vision trace](001-profile-image-request.md) identified 27 expensive down projections. A single dot product reads a row of weights and one image position. The candidate computes four output features for four positions together. For every four input features it widens four weight vectors into F32 registers and reuses them across the positions. Each activation vector is reused across the four outputs. The result is sixteen F32 accumulators. Every worker writes to its own output columns. Other tensor shapes use the original b12818 backend. [Kernel source](arm-kernel/tile.c)
 
 The experimental loader targets the Redmi CPU library named `libggml-cpu-android_armv8.2_2.so`. It dispatches only for F16 weights, F32 activations, F32 output, 4,304 inputs, 1,152 outputs and either 128 or 512 positions. Model weights and quantization stay fixed.

@@ -1,5 +1,9 @@
 # 015 — Where the Redmi vision encoder spends time
 
+**Status.** Profile kept; output-channel blocking discarded.
+**Headline.** The eight-bit dot kernel took 57.78% of sampled vision cycles, and every output-channel block width regressed, so spatial partitioning was kept.
+**Raw results.** [Reference counters](../results/redmi-cache/profile/reference-counters.txt) · [Blocking pairs](../results/redmi-cache/blocking/paired-vs-source.tsv) · [Sustained blocking](../results/redmi-cache/blocking/sustained-vs-source.tsv)
+
 Phase 2 selected two Cortex-A76 cores. This study profiles the matching MNN 3.6.2 source build on the same native 448 rocket image. It uses the published 8-bit vision weights and 4-bit language weights. The three measured image windows follow an excluded warmup.
 
 ## CPU samples and operator timings

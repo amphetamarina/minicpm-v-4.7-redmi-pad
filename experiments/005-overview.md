@@ -1,5 +1,9 @@
 # 005 — Read the complete scene once
 
+**Status.** Kept as an opt-in planner.
+**Headline.** A single 336 overview described the rocket in 7.62 s; 224, 168 and 112 sometimes described a different scene.
+**Raw results.** [336](../results/overview/336.jsonl) · [224](../results/overview/224.jsonl) · [168](../results/overview/168.jsonl) · [112](../results/overview/112.jsonl)
+
 Keep the 448-pixel rocket upload, prompt and language model fixed. The normal planner sends an overview plus two detail views. For a single-sentence scene description, the experimental planner sends one overview of the entire image. It uses the model's existing aspect-aware resize and patch alignment. The size setting is a target, so neither side necessarily has that exact pixel count. Omitting detail views reduces the work and can lose information.
 
 ## Results

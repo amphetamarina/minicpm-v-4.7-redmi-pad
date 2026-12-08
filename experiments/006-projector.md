@@ -1,5 +1,9 @@
 # 006 — Pad the feed-forward weights and measure native image sizing
 
+**Status.** Kept: padded Q8 projector and native 448 metadata.
+**Headline.** Padding plus Q8 reduced the three-view request from 22.32 to 16.25 s, and native 448 metadata took it to 16.16 s.
+**Raw results.** [Padded full Q8](../results/padded/full-q8.jsonl) · [Native 448](../results/padded/native448.jsonl) · [Overview 280 Q8](../results/padded/overview280-q8.jsonl)
+
 We changed the projector representation on the Redmi Pad 2. The 27 vision feed-forward down matrices originally have 4,304 inputs. A Q8_0 block holds 32 weights. Extending the hidden width to 4,320 adds 16 zeros per down-weight row and 16 zero output channels to each up projection and its bias. This leaves the mathematical result unchanged before quantizing. The conversion preserves the original file and checks its SHA-256. Reading the three output headers confirmed all 27 down matrices were F16, Q8_0 and Q4_0 respectively.
 
 Each row is a median of three requests on the same 448 × 298 rocket upload with b12818, 16× compression, Q4_K_M language model, greedy decoding and six CPU threads unless specified. The column marked prompt includes vision encoding and language prefill. The small timing differences between adjacent settings need a counterbalanced repeat. One scene can establish a useful example but cannot establish recognition quality across scenes.

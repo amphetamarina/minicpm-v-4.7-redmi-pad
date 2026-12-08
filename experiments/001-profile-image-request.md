@@ -1,5 +1,9 @@
 # 001 — Where does the Redmi spend time reading an image?
 
+**Status.** Diagnostic: established the vision-stage profile used by the later kernel work.
+**Headline.** The 27 feed-forward down projections took 2.806 of 6.401 traced graph seconds (43.8%) on photo01.
+**Raw results.** [Node trace](../results/arm-profile/photo01-nodes.tsv) · [Stock CPU samples](../results/arm-profile/simpleperf-stock.txt) · [Ten-photo control](../results/arm-profile/control.jsonl)
+
 **Hypothesis.** The largest opportunity is before the first output token. Measure the image encoder, projector and language prefill separately before choosing an operation to specialize for Arm.
 
 ## Evidence so far

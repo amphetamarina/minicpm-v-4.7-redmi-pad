@@ -1,5 +1,9 @@
 # 019 — Final Redmi caption and five-card verification
 
+**Status.** Final verification.
+**Headline.** The eight-worker queue with GELU was fastest: 4.63 s median for packed hands and 4.604 s sustained, but it missed the strict decode-regression gate.
+**Raw results.** [Paired timings](../results/redmi-cache/final/paired) · [Hand scores](../results/redmi-cache/final/hands.tsv) · [Sustained](../results/redmi-cache/final/sustained.tsv)
+
 All configurations use MNN 3.6.2 on the Redmi Pad 2 CPU, low precision and memory settings, eight-bit visual weights, four-bit language weights, thinking off, and a single 448-pixel view. The screen is on and the tablet is connected by USB. The two-core reference and the queue use the original visual graph. The combined candidate also uses the native GELU graph from experiment 017. All three use MNN's original assembly.
 
 The queue uses eight pinned workers during vision and language prefill. Two A76 workers generate the answer. The reference uses the two A76 cores throughout. The card decoder accepts natural lists and stops after five cards. Each hand is read in one model request. A packed input contains five previously marked corners. An untouched input uses the original photograph. The four angle inputs use the automatic detector and its whole-photo fallback.

@@ -1,5 +1,9 @@
 # 009 — What two CPU threads actually do on the Redmi
 
+**Status.** Kept: the two-thread native reference.
+**Headline.** Native 448 on two pinned A76 cores took 6.05 s median across ten requests; eight scenes took 5.85 s at native, 3.44 s at 336 and 2.82 s at 280.
+**Raw results.** [Sustained requests](../results/mnn-cpu/sustained.tsv) · [Eight scenes](../results/mnn-cpu/scenes-q8.log) · [Worker placement](../results/mnn-cpu/placement.txt)
+
 Use the published eight-bit vision encoder and four-bit language model on CPU. Native 448 took **6.05 s** per rocket caption across ten consecutive requests. Overview 336 is a useful faster candidate for everyday photographs. Overview 280 lost important subjects on three scenes that 336 handled. Input PNGs were always 448 pixels wide.
 
 ## Latency, load and temperature

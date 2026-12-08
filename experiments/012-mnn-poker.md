@@ -1,5 +1,9 @@
 # 012 — Read five poker cards with the optimized MNN CPU runtime
 
+**Status.** Kept: packed corners on MNN.
+**Headline.** Packed corners read 10/10 marked hands at 6.09 s median; untouched photos gave 7/10 at 6.21 s.
+**Raw results.** [Native packed answers](../results/mnn-poker/w8-native.jsonl) · [Reviewed results](../results/mnn-poker/review-summary.tsv) · [Automatic scores](../results/mnn-poker/summary.tsv)
+
 **One image can be enough.** At native 448, giving the Redmi one row of all five enlarged corners produced all five correct cards on 10/10 hands. Median time until the reply was **6.09 seconds per hand**. This uses the ten marked research photos. Reviewing the untouched photos as they came from the camera gave **7/10 exact hands at 6.21 seconds**.
 
 ## Same photographs and same question

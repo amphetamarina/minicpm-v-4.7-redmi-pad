@@ -1,5 +1,9 @@
 # 010 — Does four-bit vision improve latency at the same resolution?
 
+**Status.** Discarded: four-bit vision regressed.
+**Headline.** Four-bit vision reduced external weights by 46% but slowed native vision from 3.83 to 4.23 s and lost scene details.
+**Raw results.** [Four-bit log](../results/mnn-cpu/q4-native.log) · [Eight-bit control](../results/mnn-cpu/sustained.tsv) · [Numeric checks](../results/mnn-cpu/q4-values.tsv)
+
 **Keep the published eight-bit vision encoder.** Converting the 171 visual convolution and linear matrices to four bits reduced the external weights from 591,096,650 to 319,969,274 bytes (46%). On two pinned A76 cores with the native 448 planner, warm visual encoding increased from 3.83 to 4.23 s. The complete rocket caption went from 6.05 to 6.53 s. The new caption called the rocket a tower. [Four-bit timings and captions](../results/mnn-cpu/q4-native.log) · [Eight-bit control](../results/mnn-cpu/sustained.tsv)
 
 Each of the eight scene photos was run at native, 336 and 280 with each encoder. Four-bit native recovered the photographer and camera, but described Grace Hopper as a man and lost the rocket. At 336 it described the astronaut's helmet as a brain-like accessory. At 280 it described the coffee cup as a diagram and the motorcycle as a grid. These results apply to this blockwise min/max export. A calibrated quantizer could behave differently. [All four-bit captions](../results/mnn-cpu/scenes-q4.log) · [Eight-bit captions on the same photos](../results/mnn-cpu/scenes-q8.log)

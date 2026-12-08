@@ -1,5 +1,9 @@
 # 016 — The display changes Redmi inference speed
 
+**Status.** Kept: display state explains the historical timing gap.
+**Headline.** With the same SDK binary, display off changed the request median from 6.08 to 7.56 s while the big cluster still reported 2.20 GHz.
+**Raw results.** [Summary](../results/redmi-cache/power/summary.tsv) · [Raw power records](../results/redmi-cache/power)
+
 The Redmi Pad 2 reproduced the earlier timing gap with the same installed SDK, caption executable, rocket PNG, prompt and CPU affinity. Switching display state and its USB stay-awake policy was enough to move the median from 6.08 to 7.56 seconds. Each of the twelve measured requests returned the same 26-token caption.
 
 | Display | Requests | Caption median | Vision median | Milliseconds per token after first text | Big CPU at 2.20 GHz during vision |

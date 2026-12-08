@@ -1,5 +1,9 @@
 # 007 — Review of the Redmi inference assessment
 
+**Status.** Review: audit of experiments 001–006.
+**Headline.** Projector padding and the native planner were the strongest measured claims; several proposed kernel-level gains remained unproven.
+**Raw results.** [Photo trace](../results/arm-profile/photo01-nodes.tsv) · [Native 448 trace](../results/padded/native448-stages.tsv) · [Ten-photo control](../results/arm-profile/control.jsonl)
+
 The strongest claims concern the projector. Padding its hidden width and quantizing the 27 down matrices saved 6.07 seconds on the unchanged three-view request. Restoring the native image setting independently saved 6.16 seconds with the original weights. A smaller overview with padded weights returned a useful caption in 4.89 seconds. This last result changes the amount of visual work and has been checked on one scene. The proposed 2–3 second target with reliable captions is still open. [Projector measurements](006-projector.md) · [Incorrect fast captions](005-overview.md)
 
 ## Verdict and original experiments

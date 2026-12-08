@@ -1,5 +1,9 @@
 # 018 — Separate A76 and A55 vision dot kernels
 
+**Status.** Discarded: both assembly kernels were slower; dispatch was independently verified.
+**Headline.** The A76 loop was 1.10% slower end to end and the dual-cluster loop 6.53% slower; the original kernel stayed.
+**Raw results.** [Paired rounds](../results/redmi-cache/assembly/paired.tsv) · [Dispatch by cluster](../results/redmi-cache/assembly/dispatch/by-cluster.tsv) · [Embedding comparison](../results/redmi-cache/assembly/embeddings.tsv)
+
 The input is the native 448 rocket PNG on the awake, USB-connected Redmi Pad 2. The MNN 3.6.2 model uses the published eight-bit visual and four-bit language weights. This experiment keeps the same image graph and caption prompt across assembly settings.
 
 ## Measured reason to change the kernel

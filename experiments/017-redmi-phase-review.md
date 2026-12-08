@@ -1,5 +1,9 @@
 # 017 — Review of the Redmi accuracy, scheduling and vision results
 
+**Status.** Mixed: GELU kept, Q/K/V neutral, native attention discarded.
+**Headline.** Native GELU saved 271 ms of vision time and improved scene scores; Q/K/V fusion was neutral, and native attention saved no vision time.
+**Raw results.** [Graph timings](../results/redmi-cache/followup/paired-vs-base.tsv) · [Embedding differences](../results/redmi-cache/graphs/embedding-differences.tsv) · [Attention rounds](../results/redmi-cache/attention/paired.tsv)
+
 ## What the earlier tests establish
 
 - **Five-card accuracy.** Experiment 013 verified ten automatically parsed, exact marked hands in ten single-image requests. Packing all five marked indices into a wide image at one-view 448 took 5.96 s median and 6.25 s maximum. Untouched photos scored 8/10 hands and 48/50 cards. The separate four-angle detector/fallback suite scored 4/4 and 20/20 in 5.72 s median, including the overlapping fan. These are fixture results. On the 18 scene inputs, the native and capped 448 policies each identified 16 main subjects and each made five material caption errors. The Hopper portrait went from 18.11 to 7.12 s. [Accuracy and timing](013-redmi-output-and-resolution.md)

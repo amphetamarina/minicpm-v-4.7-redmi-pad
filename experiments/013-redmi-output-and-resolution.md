@@ -1,5 +1,9 @@
 # 013 — Bound a five-card reply and test the camera input
 
+**Status.** Kept: natural-list grammar with one-view 448.
+**Headline.** The natural-list grammar read 10/10 marked hands, all under eight seconds, with 50/50 cards; one-view 448 later gave 5.96 s median.
+**Raw results.** [Natural quality](../results/redmi-policy/followup/005-natural-quality.jsonl) · [One-view 448](../results/redmi-policy/followup/033-natural448-quality.jsonl) · [Caption audit](../results/redmi-policy/caption-audit.tsv)
+
 **The natural-list grammar read 10/10 marked hands correctly, with every hand under eight seconds.** It accepts face-card initials, capitals and optional list numbering or bullets, and still stops after exactly five card names. The automatic scorer gave full credit to 50/50 cards in a median of 7.31 s, with a 7.75 s maximum. Each hand was one uploaded image and one model request.
 
 | Native 448 input, natural-list grammar | Parsed | Exact hands | Correct cards | Median | Maximum | Exact under 8 s |
