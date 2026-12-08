@@ -2,6 +2,15 @@
 
 Start with the [photo test](../README.md). All commands below run from the repository root after `./prepare.sh`.
 
+## Contents
+
+- [Settings behind the measurements](#settings-behind-the-measurements)
+- [Storage and source versions](#storage-and-source-versions)
+- [What we would test next](#what-we-would-test-next)
+- [OpenBMB Android sample settings](#openbmb-android-sample-settings)
+- [Open-ended answers on whole photos](#open-ended-answers-on-whole-photos)
+- [Recognizing a hand in any order](#recognizing-a-hand-in-any-order)
+
 | Question | Command | Result |
 |---|---|---|
 | Can the default model read corners and five-card rows? | `python3 benchmark.py all` | [Q4 control](../results/vision.jsonl) |
