@@ -1,0 +1,23 @@
+# Progress timeline
+
+Condensed history of the project. The [optimization notebook](../experiments/README.md) records the later work experiment by experiment; this table keeps the earlier steps together.
+
+| Step | What we changed | What happened on the tablet |
+|---|---|---|
+| 1. Start with a full image | Asked the original model to read cards, identify the poker hand and read the table number. | The fresh process reached the 180 s timeout. [Baseline notes](notes/2026-11-27.md) |
+| 2. Make image processing cheaper | Stored eligible vision weights in 8 bits. Repeated step 1 with the same image and prompt. | Image encoding fell from 172.55 s to 33.28 s on the repeat run. The second process finished in 45 s. |
+| 3. Ask for a single card | Used a 336-pixel vision model, stronger image compression, six CPU threads, a loaded server and a cropped corner. | 8/8 corners correct in 7.44–7.67 s. Five-card text rows with the original prompt scored 2/6. [Measurements](../results/vision.jsonl) |
+| 4. Compare OCR and separate corners | Tried MiniCPM-OCR and tried reading one corner at a time. | OCR got 2/8 corners in about 15 s each. Four fresh separate reads got both four-card hands right in about 30 s each. Reusing unchanged corners helped on fixed synthetic frames. [OCR](../results/ocr.jsonl) · [Growing hands](../results/growing.jsonl) |
+| 5. Test precision, retries and layout | Tried a higher-precision language model, one retry on suspect cards, and a different image compressor. | Q8 tied Q4 at 2/6 five-card rows. Three retries repaired three cards but left whole-hand accuracy unchanged. The 224-pixel model also got 2/6 and took over 10 s. [Research controls](reproduction-details.md) |
+| 6. Change the question | Compared nine prompts under identical settings. | “Transcribe the five cards exactly.” got 3/6 printed rows and 2/4 new corner arrangements. The original prompt got 2/6 and 1/4. [Prompt trials](../results/hand-prompts.jsonl) · [Held-out hands](../results/hand-holdout.jsonl) |
+| 7. Test thinking and temperature | Ran the same six printed hands with thinking on and off, at temperatures 0 and 0.7. | Every group scored 0/6 under free-text symbol scoring. Thinking raised median time from about 7 s to 16–17 s. [Measurements](../results/decoding.jsonl) |
+| 8. Try full scenes | Tested ten photo-like hands at two temperatures, using the short five-card prompt. | Both temperatures got 0/10 complete hands. Temperature zero recovered 13/50 cards in position and 0.7 recovered 9/50. [Greedy answers](../results/photos.jsonl) · [Temperature 0.7](../results/photos-warm.jsonl) |
+| 9. Try the two fastest CPU cores | Ran the ten scenes on cores 6 and 7. | All ten predictions matched the six-thread run. Median time rose from 8.24 to 9.48 s. [Measurements](../results/photos-affinity.jsonl) |
+| 10. Give the model more pixels | Uploaded each photo at 672 pixels wide. The encoder used an overview and two detail tiles. | 0/10 hands, 9/50 cards in position, 22.06 s median. We returned to 448 pixels. [Measurements](../results/photos-672.jsonl) |
+| 11. Ask for a short answer | At 448 pixels, asked for one rank and suit per line with thinking off. Allowed up to 1,536 tokens. | 1/10 exact hands (the diamond flush), 8.85 s median. All ten stopped on their own. [Short answers](../results/describe-list.jsonl) |
+| 12. Score in any order and enlarge the labels | Preserved the corner pixels and tested the same photos with different layouts. | One enlarged row got 6/10 hands and 43/50 cards, 8.30 s median. [Compare layouts](reproduction-details.md#recognizing-a-hand-in-any-order) |
+| 13. Read each located card separately | Made five fresh requests from the same photo. | 10/10 hands and 50/50 cards in 38.19 s median. [Individual answers](../results/single-indices.jsonl) |
+| 14. Repeat the poker test after CPU optimization | Used the published MNN encoder at native 448, two CPU workers, and one image of five enlarged corners. | The model named all five on 10/10 hands, 6.09 s median, with 8/10 under eight seconds. The automatic list scorer accepted 7/10. [Poker benchmark](../experiments/012-mnn-poker.md) |
+| 15. Require five compact codes | Sent the five enlarged corners together and constrained the answer to five rank-and-suit codes. | 4/10 hands and 42/50 cards in 8.18 s median. Two hands were correct in under eight seconds. [Answers and timings](../results/packed-codes.jsonl) |
+
+The seven-second single-card result and the original 180-second timeout involved different tasks. Steps 1 and 2 are the matched comparison. For exact commands, runtime settings and known limits, see the [reproduction details](reproduction-details.md).
